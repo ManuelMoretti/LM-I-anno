@@ -968,4 +968,44 @@ where we have used the definitions of the Mandelstam's variables in the high-ene
 which is a constant real quantity. This is not the case in the low-energies limit. 
 
 \section{Cross-section}
+The objective now is to link $|\mybraket{\rem{out}}{\rem{in}}|^2$ to a physical quantity that we can measure. For this purpose, consider a more general process of the kin $2 \to n$, whose Feynman's diagram is 
+\begin{equation}
+    +FD,
+\end{equation}
+and whose amplitude is $\mybraket{\rem{out}}{\rem{in}} = \rsm(2\pi)^4\delta^4(\sum p_{\rem{in}} - \sum p_{\rem{out}})$. Thus, the scattering probability is given by 
+\begin{eqnarray}
+    |\mybraket{\rem{out}}{\rem{in}}|^2 = |\rsm|^2(2\pi)^8\delta^4\bigg(\sum p_{\rem{in}} - \sum p_{\rem{out}}\bigg)\delta^4(0).
+\end{eqnarray}
+To give meaning to $\delta^4(0)$, we can consider 
+\begin{equation}
+    \mybraket{p}{p'} = \delta(p - p') = \int dx\,\mybraket{p}{x}\mybraket{x}{p'} = \int \frac{dx}{2\pi}e^{-i(p - p')x} \equiv \frac{L}{2\pi},
+\end{equation}
+where $\{\ket{x}\}$ is a set of complete states, and, therefore, we can define 
+\begin{equation}
+    \delta^4(0) = \frac{VT}{(2\pi)^4},
+\end{equation}
+where $V$ is the volume in coordinate-space and $T$ is the finite time interval in which the system is considered, consequently, $VT$ is the spacetime volume occupied by the system. The probability is then 
+\begin{equation}
+    |\mybraket{\rem{out}}{\rem{in}}|^2 = |\rsm|^2(2\pi)^4\delta^4\bigg(\sum p_{\rem{in}} - \sum p_{\rem{out}}\bigg)VT.
+\end{equation}
+However, to define a proper probability we need to normalize the previous result, thus defining  
+\begin{equation}
+    \fan{P} := \frac{|\mybraket{\rem{out}}{\rem{in}}|^2}{\mybraket{\rem{out}}{\rem{out}}\mybraket{\rem{in}}{\rem{in}}}.
+\end{equation}
+Typically, in QFT we normalize single particle states through
+\begin{eqnarray}
+    \mybraket{p}{p'} = 2E_p(2\pi)^3\delta^3(p - p') = 2E_pV,
+\end{eqnarray}
+thus we have 
+\begin{equation}
+    \fan{P} = \frac{|\rsm|^2(2\pi)^4\delta^4(p - p')VT}{(2E_{p_1}V)(2E_{p_2}V)\prod_{j=1}^n(2E_{p_j'}V)}
+\end{equation}
+From here, we can finally define the physical quantity desired, which is the \emph{cross-section}. The cross-section is generally defined as the scattering probability per unit of time per unit of incoming particle's flux. The latter quantity is more easily defined, for a $2 \to n$ process, in the \emph{laboratory frame of reference}, where, for example, $\v{p}_2 = \v{0}$. Therefore, to define the flux of incoming particles we just need to consider the particle with momentum $\v{p}_1$, thus the flux $\Phi$ in the laboratory frame of reference is 
+\begin{equation}
+    \Phi = \frac{|\v{v}_1|}{V} = \frac{|\v{p}_1|_{\rem{lab}}}{E_{p_1}V}.
+\end{equation}
+Hence, the cross-section is 
+\begin{equation}
+    d\sigma := \frac{\fan{P}}{T\Phi} = \frac{E_{p_1}V}{|\v{p}_1|_{\rem{lab}}}\frac{|\rsm|^2(2\pi)^4\delta^4(p - p')}{4E_{p_1}E_{p_2}}\prod_{j=1}^n\t{dp_j'},\quad \t{dp_j'} \equiv \frac{d^3p_j'}{(2\pi)^32E_{p_j'}}
+\end{equation}
 ...
