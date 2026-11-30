@@ -745,7 +745,7 @@ which, since we are dealing with matrices, corresponds to the trace of the produ
         &\times \tr{(\sl{p}_2 - M)(\sl{p}_1 + M)(\sl{p}_1 - \sl{k}_1 + M)(\sl{p}_1 - \sl{k}_1 - M)}.
     \end{split}
 \end{equation} 
-Similarly, the squared modulus fo $\rsm_2$ is 
+Similarly, the squared modulus of $\rsm_2$ is 
 \begin{equation}
     \begin{split}
         \sum_{s,s'}|\rsm_1|^2 &= \frac{g^4}{[(p_1 - k_1)^2 - M^2]^2} \\
@@ -778,14 +778,14 @@ Therefore, since the product $\rsm_1^\dg\rsm_2$ yields to a real quantity, we si
         &\times \tr{(\sl{p}_2 - M)(\sl{p}_1 - \sl{k}_1 + M)(\sl{p_1} + M)(\sl{p}_1 - \sl{k}_1 + M)}
     \end{split}
 \end{equation}
-Looking at the latter expression, it becomes obvious that we need a way to compute traces of products of $\gamma$ matrices. 
+Looking at the latter expression, it becomes obvious that we need a way to compute traces of products of $\gamma$-matrices. 
 
-\subsubsection{Properties of \texorpdfstring{$\gamma$}{gamma} matrices}
-We already know that the $\gamma$ matrices follow the Clifford algebra
+\subsubsection{Properties of \texorpdfstring{$\gamma$}{gamma}-matrices}
+We already know that the $\gamma$-matrices follow the Clifford algebra
 \begin{equation}
     \acomm{\gamma^\mu}{\gamma^\nu} = 2\eta^{\mu\nu}\IM_4,
 \end{equation}
-and that $\gamma^\mu\gamma_5\gamma^\mu = -\gamma^\mu$, where $\gamma^5$ is the \emph{chirality matrix}, such that $\gamma_5^2 = \IM_4$. So, we can start by simplest example, which is the trace of the product of two $\gamma$ matrices. This is 
+and that $\gamma^\mu\gamma_5\gamma^\mu = -\gamma^\mu$, where $\gamma^5$ is the \emph{chirality matrix}, such that $\gamma_5^2 = \IM_4$. So, we can start by simplest example, which is the trace of the product of two $\gamma$-matrices. This is 
 \begin{equation}
     \begin{split}
         \tr{\gamma^\mu\gamma^\nu} &= \frac{1}{2}(\tr{\gamma^\mu\gamma^\nu} + \tr{\gamma^\nu\gamma^\mu}) \\
@@ -795,7 +795,7 @@ and that $\gamma^\mu\gamma_5\gamma^\mu = -\gamma^\mu$, where $\gamma^5$ is the \
         &= 4\eta^{\mu\nu}.
     \end{split}
 \end{equation} 
-We can immediately geenralize to a product of a generic odd number of $\gamma$ matrices. This results in
+We can immediately generalize to a product of a generic odd number of $\gamma$-matrices. This results in
 \begin{equation}
     \begin{split}
         \tr{\gamma^{\alpha_1}\cdots\gamma^{\alpha_{2n + 1}}} &= \tr{\gamma^{\alpha_1}\gamma_5^2\cdots\gamma_5^3\gamma^{\alpha_{2n + 1}}\gamma_5^2} \\
@@ -804,7 +804,7 @@ We can immediately geenralize to a product of a generic odd number of $\gamma$ m
         &= -\tr{\gamma^{\alpha_1}\cdots\gamma^{\alpha_{2n + 1}}},
     \end{split}
 \end{equation}
-which is a contradition, implying that 
+which is a contradiction, implying that 
 \begin{equation}
     \tr{\gamma^{\alpha_1}\cdots\gamma^{\alpha_{2n + 1}}} = 0,\quad \forall n \in \bb{N}.
 \end{equation}
@@ -820,11 +820,152 @@ We can go back to a less general example, namely $\tr{\gamma^\mu\gamma^\nu\gamma
         &- 8\eta^{\mu\sigma}\eta^{\nu\rho} - \tr{\gamma^\sigma\gamma^\mu\gamma^\nu\gamma^\rho}.
     \end{split}
 \end{equation}
-Completing the computation by moving $\tr{\gamma^\sigma\gamma^\mu\gamma^\nu\gamma^\rho}$ on the left hand side and using the fact that the trace is cyclic, we finally obtain 
+Completing the computation by moving $\tr{\gamma^\sigma\gamma^\mu\gamma^\nu\gamma^\rho}$ on the left-hand side and using the fact that the trace is cyclic, we finally obtain 
 \begin{equation}
     \tr{\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma} = 4(\eta^{\rho\sigma}\eta^{\mu\nu} - \eta^{\nu\sigma}\eta^{\mu\rho} + \eta^{\mu\sigma}\eta^{\nu\rho}).
 \end{equation}
 
-\subsection{\texorpdfstring{$e^- + e^- \to e^- + e^-$}{2e- in 2e-} interaction}
-...
+So, going back to the squared moduli computed previously, for $\rsm_1$ we have 
+\begin{equation}
+    \begin{split}
+        \sum_{s,s'} |\rsm_1|^2 &= \frac{g^4}{[(p_1 - k_1)^2 - M^2]^2} \\
+        &\times \tr{(\sl{p}_2 - M)(\sl{p}_1 - \sl{k}_1 + M)(\sl{p_1} + M)(\sl{p}_1 - \sl{k}_1 + M)} \\
+        &= \frac{g^4}{[(p_1 - k_1)^2 - M^2]^2} \\
+        &\times [\tr{\sl{p}_2\sl{\ell}\sl{p}_1\sl{\ell}} - 4M^2 + M^2(-\tr{\sl{p_1}\sl{\ell}} - \tr{\sl{\ell}\sl{\ell}} - \tr{\sl{\ell}\sl{p}_1} \\
+        &+ \tr{\sl{p}_2}\sl{\ell} + \tr{\sl{p}_2\sl{p}_1} + \tr{\sl{p}_2}\sl{\ell})] \\
+        &= \frac{g^4}{[(p_1 - k_1)^2 - M^2]^2} \\
+        &\times [-M^4 + M^2(-2p_{1\mu}\ell^\mu + 2p_{2\mu}\ell^\mu + p_{1\mu}p_2^\mu - \ell_\mu\ell^\mu) \\
+        &+ 2(p_{2\mu}\ell^\mu)(p_{1\mu}\ell^\mu) - (p_{1\mu}p_2^\mu)(\ell_\mu\ell^\mu)],
+    \end{split}
+\end{equation}
+where we have set $\ell \equiv p_1 - k_1 \mapsto \ell_1$. An analogous result can be found for $\sum_{s,s'}|\rsm_2|^2$, where now $\ell \equiv p_1 - k_2 \mapsto \ell_2$. If we now neglect the masses, we have 
+\begin{equation}
+    \begin{split}
+        \sum_{s,s'}|\rsm|^2 &= \frac{4g^4}{(p_1 - k_1)^4} [2(p_{1\mu}\ell_1^\mu)(p_{1\mu}\ell_2^\mu) - (p_{1\mu}p_2^\mu)(\ell_{1\mu}\ell_1^\mu)] \\
+        &+ \frac{4g^4}{(p_1 - k_2)^4}[2(p_{1\mu}\ell_2^\mu)(p_{2\mu}\ell_2^\mu) - (p_{1\mu}p_2^\mu)(\ell_{1\mu}\ell_2^\mu)] \\
+        &- \frac{8g^4}{(p_1 - k_1)^2(p_1 - k_2)^2} \\
+        &\times [(p_{1\mu}\ell_2^\mu)(p_{2\mu}\ell_1^\mu) - (p_{1\mu}p_2^\mu)(\ell_{1\mu}\ell_2^\mu) + (p_{1\mu}\ell_1^\mu)(p_{2\mu}\ell_2^\mu)].
+    \end{split}
+\end{equation}
+Now, since the probability amplitude is a relativistic invariant, it is convenient to introduce Mandelstam's variables. They are 
+\begin{equation}
+    s := (p_1 + p_2)^2,\quad t := (p_1 - k_1)^2, \quad u := (p_1 - k_2)^2. 
+\end{equation}
+Moreover, because of the momenta conservation, these can also be written as 
+\begin{equation}
+    s = (k_1 + k_2)^2,\quad t = (k_1 - p_1)^2, \quad u = (k_1 - p_2)^2. 
+\end{equation}
+By looking at them, we can see that they are not independent of one another; in fact, we can compute 
+\begin{equation}
+    \begin{split}
+        s + t + u &= p_1^2 + p_2^2 + 2p_{1\mu}p_2^\mu + p_1^2 + k_1^2 - 2p_{1\mu}k_1^\mu + p_1^2 + k_2^2 - 2p_{1\mu}k_2^\mu \\
+        &= 3p_1^2 + p_2^2 + k_1^2 + k_2^2 + 2p_{1\mu}(p_2 - k_1 - k_2)^\mu \\
+        &= 3p_1^2 + p_2^2 + k_1^2 + k_2^2  -2p_1^2 \\
+        &= p_1^2 + p_2^2 + k_1^2 + k_2^2 \\
+        &\equiv \sum_{i=1}^2 (p_i^2 + k_i^2),
+    \end{split}
+\end{equation}
+which, by using the mass-shell equations $p_i^2 = m_i^2$ and $k_i^2 = \t{m}_i^2$, becomes 
+\begin{equation}
+    s + t + u = \sum_{i=1}^2 (m_i^2 + \t{m}_i^2).
+\end{equation}
+In our case, the masses are negligible (high-energy limit), thus
+\begin{equation}
+    s + t + u = 2M^2 + 2m^2 = 0.
+\end{equation} 
+Moreover, in this limit, Mandelstam's variables become 
+\begin{equation}
+    \frac{s}{2} = p_{1\mu}p_2^\mu = k_{1\mu}k_2^\mu,\quad -\frac{t}{2} = p_{1\mu}k_1^\mu = p_{2\mu}k_2^\mu,\quad -\frac{u}{2} = p_{1\mu}k_2^\mu = p_{2\mu}k_1^\mu.
+\end{equation}
+With these variables, we can write $\sum_{s,s'}|\rsm|^2$ as 
+\begin{equation}
+    \begin{split}
+        \sum_{s,s'}|\rsm|^2 &= \frac{g^4}{t^2}(-2t^2 - 2st) + \frac{g^4}{u^2}(-2u^2 - 2su) + \frac{g^4}{tu}(-ut + 0 - ut) \\
+        &= \frac{2g^4u}{t} + \frac{2g^4t}{u} - 4g^4.
+    \end{split}
+\end{equation}
+Therefore, the probability turns out to be 
+\begin{equation}
+    |\mybraket{\rem{out}}{\rem{in}}|^2 = \bigg(\frac{2g^4u}{t} - \frac{2g^4t}{u} - 4g^4\bigg)(2\pi)^4\delta^4(p_1 + p_2 - k_1 - k_2),
+\end{equation}
+but we still need to renormalize it. 
 
+\subsection{\texorpdfstring{$e^- + e^- \to e^- + e^-$}{2e- in 2e-} interaction}
+The Feynman's diagrams for this interaction are 
+\begin{equation}
+    +FD,
+\end{equation}
+whose matrix elements, recalling the rule for the fermionic line, are  
+\begin{equation}
+    \rsm_1 = \frac{i(-ig)^2}{(p_2 - p_3)^2 - m^2}[\b{u}_{s_3}(p_3)u_{s_1}(p_1)][\b{u}_{s_4}(p_4)u_{s_2}(p_2)],
+\end{equation}
+\begin{equation}
+    \rsm_2 = \frac{i(-ig)^2}{(p_1 - p_4)^2 - m^2}[\b{u}_{s_3}(p_3)u_{s_2}(p_2)][\b{u}_{s_4}(p_4)u_{s_1}(p_1)].
+\end{equation}
+To define the total $\rsm$, we need to determine if there is a relative sign between $\rsm_1$ and $\rsm_2$. Using Gell-Mann--Low, the correlation function is
+\begin{multline}
+    \mybrakett{\Omega}{\TO{\b{\psi}_{x_1}\b{\psi}_{x_2}\psi_{x_3}\psi_{x_4}}}{\Omega} = \\
+    = \mybrakett{0}{\TO{\wick{\c1 {\b{\psi}_{x_1}} \c2 {\b{\psi}_{x_2}}  \c3 {\psi_{x_3}} \c4 {\psi_{x_4}} \c5 {\psi_{u}} \c3 {\b{\psi}_{u}} \c1 {\psi_{u}} \c5 {\psi_{v}} \c4 {\b{\psi}_{v}} \c2 {\psi_{v}}}}}{0} + {} \\
+    + \mybrakett{0}{\TO{\wick{\c1 {\b{\psi}_{x_1}} \c2 {\b{\psi}_{x_2}}  \c3 {\psi_{x_3}} \c4 {\psi_{x_4}} \c5 {\psi_{u}} \c4 {\b{\psi}_{u}} \c1 {\psi_{u}} \c5 {\psi_{v}} \c3 {\b{\psi}_{v}} \c2 {\psi_{v}}}}}{0}.
+\end{multline}
+This can be written as 
+\begin{multline}
+    \mybrakett{\Omega}{\TO{\b{\psi}_{x_1}\b{\psi}_{x_2}\psi_{x_3}\psi_{x_4}}}{\Omega} = \\
+    = \mybrakett{0}{\TO{\wick{\c1 {\psi_{x_3}} \c2 {\psi_{x_4}} \c1 {\b{\psi}_{u}} \c2 {\b{\psi}_{v}}}} S(u - x_1)S(v - x_2)\Delta(u - v)}{0} + {} \\
+    + \mybrakett{0}{\TO{\wick{\c1 {\psi_{x_3}} \c2 {\psi_{x_4}} \c2 {\b{\psi}_{u}} \c1 {\b{\psi}_{v}}}} S(u - x_1)S(v - x_2)\Delta(u - v)}{0},
+\end{multline}
+where for the first contribution we gain a relative minus sign from the swap between $\psi_{x_4}$ and $\b{\psi}_u$, while in the second one we gain relative plus sign from the swapping $\b{\psi}_v$ two times. Therefore, we have found that the relative sign between $\rsm_1$ and $\rsm_2$ is minus, hence 
+\begin{equation}
+    \rsm = \rsm_1 - \rsm_2.
+\end{equation}
+This result can also be determined by simply looking at the diagrams: in the end, the difference is just the swap between the two final fermions, which in fact results in a relative minus sign. We are interested in computing $\nsum_{s_{\rem{in}}}|\rsm|^2$, where the sum is done over all the possible initial polarization, since we can prepare the initial states, but we also need to average over all the possible final polarization, which are $s = \pm 1/2$ for each particle. Therefore, we need to compute
+\begin{equation}
+    \frac{1}{4}\sum_{s_{\rem{in}}}|\rsm|^2.
+\end{equation}
+The squared term for the first diagram is given by
+\begin{equation}
+    \begin{split}
+        \frac{1}{4}\nsum_s|\rsm_1|^2 &= \frac{g^4}{4(t - m^2)^2}\nsum_s[\b{u}_{s_3,\alpha}(p_3)u_{s_1,\alpha}(p_1)][\b{u}_{s_4,\beta}(p_4)u_{s_2,\beta}(p_2)] \\
+        &\times [\b{u}_{s_1,\gamma}(p_1)u_{s_3,\gamma}(p_3)][\b{u}_{s_2,\delta}(p_2)u_{s_4,\delta}(p_4)] \\
+        &= \frac{g^4}{4(t - m^2)^2}\nsum_s[u_{s_1,\alpha}(p_1)\b{u}_{s_1,\gamma}(p_1)u_{s_3,\gamma}(p_3)\b{u}_{s_3,\alpha}(p_3) \\
+        &\times u_{s_2,\beta}(p_2)\b{u}_{s_2,\delta}(p_2)u_{s_4,\delta}(p_4)\b{u}_{s_4,\beta}(p_4)] \\
+        &= \frac{g^4}{4(t - m^2)^2}(\sl{p}_1 + M)_{\alpha\gamma}(\sl{p}_3 + M)_{\gamma\alpha}(\sl{p}_2 + M)_{\beta\delta}(\sl{p}_4 + M)_{\delta\beta} \\
+        &= \frac{g^4}{4(t - m^2)^2}\tr{(\sl{p}_1 + M)(\sl{p}_3 + M)}\tr{(\sl{p}_2 + M)(\sl{p}_4 + M)},
+    \end{split}
+\end{equation}
+while the squared term for the second diagram is 
+\begin{equation}
+    \frac{1}{4}\nsum_s|\rsm_2|^2 = \frac{g^4}{4(u - m^2)^2}\tr{(\sl{p}_1 + M)(\sl{p}_4 + M)}\tr{(\sl{p}_2 + M)(\sl{p}_3 + M)},
+\end{equation}
+where we have simply replaced $p_3$ with $p_4$ from the previous result. The mixed term instead is given by 
+\begin{equation}
+    \begin{split}
+        \frac{1}{4}\nsum_s\rsm_1^\dg\rsm_2 &= \frac{g^4}{4(t - m^2)(u - m^2)}\nsum_s[\b{u}_{s_3,\alpha}(p_3)u_{s_1,\alpha}(p_1)] \\
+        &\times [\b{u}_{s_4,\beta}(p_4)u_{s_2,\beta}(p_2)][\b{u}_{s_1,\gamma}(p_3)u_{s_4,\gamma}(p_4)][\b{u}_{s_2,\delta}(p_2)u_{s_1,\delta}(p_1)] \\
+        &= \frac{g^4}{4(t - m^2)(u - m^2)}(\sl{p}_1 + M)_{\alpha\gamma}(\sl{p}_2 + M)_{\gamma\beta} \\
+        &\times (\sl{p}_2 + M)_{\beta\delta}(\sl{p}_3 + M)_{\delta\alpha} \\
+        &= \frac{g^4}{4(t - m^2)(u - m^2)} \\
+        &\times \tr{(\sl{p}_1 + M)(\sl{p}_2 + M)(\sl{p}_2 + M)(\sl{p}_3 + M)}.
+    \end{split}
+\end{equation}
+Neglecting the masses, these terms become 
+\begin{equation}
+    \frac{1}{4}\nsum_s|\rsm_1|^2 \simeq \frac{4g^4}{t^2}(p_{1\mu}p_3^\mu)(p_{2\mu}p_4^\mu) = g^4,
+\end{equation}
+\begin{equation}
+    \frac{1}{4}\nsum_s|\rsm_2|^2 \simeq \frac{4g^4}{u^2}(p_{1\mu}p_4^\mu)(p_{3\mu}p_2^\mu) = g^4,
+\end{equation}
+\begin{equation}
+    \begin{split}
+        \frac{1}{4}\nsum_s\rsm_1^\dg\rsm_2 &\simeq \frac{4g^4}{t^2}[(p_{1\mu}p_4^\mu)(p_{2\mu}p_3^\mu) - (p_{1\mu}p_2^\mu)(p_{4\mu}p_3^\mu) + (p_{1\mu}p_2^\mu)(p_{3\mu}p_4^\mu)] \\
+        &= -\frac{g^4}{2},
+    \end{split}
+\end{equation}
+where we have used the definitions of the Mandelstam's variables in the high-energies limit and the result for the trace of the product of four $\gamma$-matrices. Finally, always in the limit of high-energies, we obtain 
+\begin{equation}
+    \frac{1}{4}\nsum_s|\rsm|^2 = \frac{1}{4}\nsum_s|\rsm_1|^2 + |\rsm_2|^2 - 2\Re\{\rsm_1^\dg\rsm_2\} = g^4 + g^4 + g^4 = 3g^4,
+\end{equation}
+which is a constant real quantity. This is not the case in the low-energies limit. 
+
+\section{Cross-section}
+...
