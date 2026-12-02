@@ -1004,8 +1004,126 @@ From here, we can finally define the physical quantity desired, which is the \em
 \begin{equation}
     \Phi = \frac{|\v{v}_1|}{V} = \frac{|\v{p}_1|_{\rem{lab}}}{E_{p_1}V}.
 \end{equation}
-Hence, the cross-section is 
+Moreover, we need to multiply the right-hand side of the expression of $\fan{P}$ by $\prod_{j=1}^n d^3p\,[V/(2\pi)^3]$, since we are interested in final states with momentum $\v{p} \in [\v{p},\v{p} + d\v{p}]$. Hence, the cross-section is 
 \begin{equation}
-    d\sigma := \frac{\fan{P}}{T\Phi} = \frac{E_{p_1}V}{|\v{p}_1|_{\rem{lab}}}\frac{|\rsm|^2(2\pi)^4\delta^4(p - p')}{4E_{p_1}E_{p_2}}\prod_{j=1}^n\t{dp_j'},\quad \t{dp_j'} \equiv \frac{d^3p_j'}{(2\pi)^32E_{p_j'}}
+    d\sigma := \frac{\fan{P}}{T\Phi} = \frac{E_{p_1}V}{|\v{p}_1|_{\rem{lab}}}\frac{|\rsm|^2(2\pi)^4\delta^4(p - p')}{4E_{p_1}E_{p_2}}\prod_{j=1}^n\t{dp_j'},\quad \t{dp_j'} \equiv \frac{d^3p_j'}{(2\pi)^32E_{p_j'}}.
 \end{equation}
-...
+Now, we focus for a process with $n = 2$, in this case we have 
+\begin{equation}
+    \prod_{j=1}^{n = 2}\t{dp_j'} = \frac{d^3p'_1\,d^3p'_2}{(2\pi)^64E_{p_1'}E_{p_2'}},
+\end{equation}
+and 
+\begin{equation}
+    \delta^4(p - p') = \delta(E_{p_1} + E_{p_2} - E_{p'_1} - E_{p'_2})\delta^4(\v{p}_1 + \v{p}_3 - \v{p}'_1 - \v{p}_2').
+\end{equation}
+Switching frame of reference from the laboratory frame to the \emph{centre of mass frame of reference}, we have that $\v{p}_1 + \v{p}_2 = \v{0}$, therefore the Mandelstam's variable $s$ becomes 
+\begin{equation}
+    s = (p_1 + p_2)^2 = (E_{p_1} + E_{p_2})^2,
+\end{equation}
+and the Dirac's delta can be rewritten as 
+\begin{equation}
+    \delta^4(p - p') = \delta(\sqrt{s} - E_{p_1'} - E_{p_2'})\delta^3(\v{p}'_1 + \v{p}_2'),
+\end{equation}
+where the three-dimensional delta can be used to kill $d^3p_2'$, so that we remain with 
+\begin{equation}
+    \prod_{j=1}^{n = 2}\t{dp_j'} = \frac{d^3p'_1}{(2\pi)^64E_{p_1'}E_{p_2'}},
+\end{equation}
+where, since $E_{p_i'} = \sqrt{|p_i'|^2 + m_i^2}$ and that $\v{p}_2' = -\v{p}_1'$, $E_{p_2'}$ can be written as 
+\begin{equation}
+    E_{p_2'} = \sqrt{|\v{p}_1'|^2 + m_2^2}.
+\end{equation}
+Therefore, the cross-section becomes 
+\begin{equation}
+    \begin{split}
+        d\sigma_{2 \to 2} &= \frac{|\rsm|^2(2\pi)^4}{4|\v{p}_1|_{\rem{CoM}}E_{p_2}}\frac{d^3p_1'}{(2\pi)^64E_{p_1'}E_{p_2'}}\delta(\sqrt{s} - E_{p_1'} - E_{p_2'}) \\
+        &= \frac{|\rsm|^2}{16|\v{p}_1|_{\rem{CoM}}E_{p_2}}\frac{|\v{p}_1'|_{\rem{CoM}}\,dp_1'\,d\Omega}{(2\pi)^2E_{p_1'}E_{p_2'}}\delta(\sqrt{s} - E_{p_1'} - E_{p_2'}),
+    \end{split}
+\end{equation}
+where we have changed to spherical coordinates in the last step. Now, the one dimensional delta is a function of $p_1'$, so we can use the general property
+\begin{equation}
+    \delta(f(x)) = \frac{\delta(x - x_0)}{|f'(x_0)|},\quad f(x_0) = 0,
+\end{equation}
+provided that we find the zeroes of the function 
+\begin{equation}
+    f(p_1') := \sqrt{s} - E_{p_1'} - E_{p_2'},
+\end{equation}
+whose derivative is 
+\begin{equation}
+    f'(p_1') = -\frac{E_{p_1'}}{p_1'} - \frac{E_{p_2'}}{p_2'} = -\frac{(E_{p_1'} + E_{p_2'})p_1'}{E_{p_1'}E_{p_2'}}.
+\end{equation}
+Using the fact that $\sqrt{s} = E_{p_1'} + E_{p_2'}$ because of the Dirac's delta and that $E_{p_1'} + E_{p_2'} = s = E_{p_1} + E_{p_2}$ for the conservation of the total energy,  the zeroes are determined by computing 
+\begin{equation}
+    \begin{split}
+        \sqrt{s} &= \sqrt{|\v{p}_1|^2 + m_1^2} + \sqrt{|\v{p}_2|^2 + m_2^2} \\
+        s - (p_1^2 + m_1^2 + p_2^2 + m_2^2) &= 2\sqrt{|\v{p}_1|^2 + m_1^2}\sqrt{|\v{p}_2|^2 + m_2^2} \\
+        s - 2p_1^2 - (m_1^2 + m_2^2) &= 2\sqrt{|\v{p}_1|^2 + m_1^2}\sqrt{|\v{p}_1|^2 + m_2^2} \\
+        [s - 2p_1^2 - (m_1^2 + m_2^2)]^2 &= 2(|\v{p}_1|^2 + m_1^2)(|\v{p}_1|^2 + m_2^2),
+    \end{split}
+\end{equation}
+from where in the end we can derive 
+\begin{equation}
+\label{eq: momentum p_1 in the laboratory frame of reference}
+    |\v{p}_1|_{\rem{CoM}} = \frac{1}{2\sqrt{s}}\sqrt{s^2 - 2s(m_1^2 + m_2^2) + (m_1^2 - m_2^2)}.
+\end{equation}
+Then, substituting this in the cross-section expression through the Dirac's delta property, we have 
+\begin{equation}
+    \begin{split}
+        d\sigma_{2 \to 2} &= \frac{|\rsm|^2}{64\pi^2}\frac{|\v{p}_1'|_{\rem{CoM}}}{|\v{p}_1|_{\rem{CoM}}E_{p_2}}\frac{1}{E_{p_1'}E_{p_2'}}\frac{E_{p_1'}E_{p_2'}}{E_{p_1'} + E_{p_2'}}\delta(p_1' - |\v{p}_1'|_{\rem{CoM}})\,dp_1'\,d\Omega \\
+        &= \frac{|\rsm|^2}{64\pi^2}\frac{|\v{p}_1'|_{\rem{CoM}}}{|\v{p}_1|_{\rem{CoM}}E_{p_2}}\frac{1}{E_{p_1'} + E_{p_2'}}\delta(p_1' - |\v{p}_1'|_{\rem{CoM}})\,dp_1'\,d\Omega \\
+        &= \frac{|\rsm|^2}{64\pi^2}\frac{|\v{p}_1'|_{\rem{CoM}}}{|\v{p}_1|_{\rem{CoM}}}\frac{1}{s}\,d\Omega.
+    \end{split}
+\end{equation}
+In the laboratory frame of reference, $\v{p}_2 = 0$ and $E_{p_2} = m_2$, therefore we have
+\begin{equation}
+    \begin{split}
+        s = (p_1 + p_2)^2 &= (E_{p_1} + m_2)^2 - |\v{p}_1|^2 \\
+        &= E_{p_1}^2 - |\v{p}_1|^2 + m_2^2 + 2m_2E_{p_1} \\
+        &= m_1^2 + m_2^2 + 2m_2E_{p_1},
+    \end{split}
+\end{equation}
+which can be rearranged and squared both sides,
+\begin{equation}
+    (s - m_1^2 - m_2^2)^2 ) (2m_2E_{p_1})^2 = 4m_2^2E_{p_1}^2 = 4m_2^2(|\v{p}_1|^2 + m_1^2),
+\end{equation}
+to derive 
+\begin{equation}
+\label{eq: momentum p_1 in the centre of mass frame of reference}
+    |\v{p}_1|_{\rem{lab}} = \frac{1}{2m_2}\sqrt{s^2 - 2s(m_1^2 + m_2^2) + (m_1^2 - m_2^2)}.
+\end{equation}
+In this way, comparing equations \eqref{eq: momentum p_1 in the laboratory frame of reference} and \eqref{eq: momentum p_1 in the centre of mass frame of reference}, we have found a way to switch between the laboratory and the centre of mass frames of reference, namely the relation
+\begin{equation}
+\label{eq: lab and CoM relation}
+    m_2|\v{p}_1|_{\rem{lab}} = \sqrt{s}|\v{p}_1|_{\rem{CoM}}.
+\end{equation}
+Going back to the cross-section we have found that 
+\begin{equation}
+    d\sigma_{2 \to 2} = \frac{|\rsm|^2}{64\pi^2}\frac{|\v{p}_1'|_{\rem{CoM}}}{|\v{p}_1|_{\rem{CoM}}}\frac{1}{s}\,d\Omega.
+\end{equation}
+However, the right-hand side is independent of the angle $\phi \in [0,2\pi]$, therefore we can integrate on said variable to get 
+\begin{equation}
+    d\sigma_{2 \to 2} = \frac{|\rsm|^2}{32\pi}\frac{|\v{p}_1'|_{\rem{CoM}}}{|\v{p}_1|_{\rem{CoM}}}\frac{1}{s}\sin{(\theta)}\,d\theta.
+\end{equation}
+Now, considering the Mandelstam's variable $t$, we can compute 
+\begin{equation}
+    \begin{split}
+         t = (p_1 - p_1')^2 &= p_1^2 + (p_1')^2 - 2p_1p_1' \\
+         &= m_1^2 + m_{1'}^2 - 2E_{p_1}E_{p_1'} + 2|p_1||p_1'|\cos{\theta},
+    \end{split}
+\end{equation}
+from where we get 
+\begin{equation}
+    dt = -2|p_1||p_1'|\sin{(\theta)}\,d\theta.
+\end{equation}
+Using this in the cross-section's expression, we have 
+\begin{equation}
+    d\sigma_{2 \to 2} = -\frac{|\rsm|^2}{32\pi s}\frac{|\v{p}_1'|_{\rem{CoM}}}{|\v{p}_1|_{\rem{CoM}}}\frac{dt}{2|p_1|_{\rem{CoM}}|p_1'|_{\rem{CoM}}},
+\end{equation}
+thus in the end the cross-section can be rewritten as
+\begin{equation}
+    d\sigma_{2 \to 2} = -\frac{1}{64\pi s}\frac{|\rsm|^2}{|p_1|^2_{\rem{CoM}}}\,dt.
+\end{equation}
+Moreover, recalling the relation \eqref{eq: lab and CoM relation}, we can see that if the initial and final states are identical, then the ratio $|\v{p}_1'|_{\rem{CoM}}/|\v{p}_1|_{\rem{CoM}}$ is equal to one and the cross-section simplifies to 
+\begin{equation}
+    d\sigma_{2 \to 2} = \frac{|\rsm|^2}{32\pi s}\sin{(\theta)}\,d\theta.
+\end{equation}
+This simplification also takes place if we are dealing with massless particles.

@@ -1,0 +1,142 @@
+\chapter{QED}
+Quantum Electrodynamics (QED) is the quantum theory that describes the interaction between electrically charged particles through the exchange of massless bosons, which are the photons. Because of this, QED is said to be an Abelian gauge theory with gauge group $U(1)$. Photons are described by a different kind of field with respect to the ones encountered until now, which are spin-1 fields, also called vector fields. 
+
+To talk about spin-1 fields and QED, the starting point is the Dirac's Lagrangian $\Lag_{\rem{D}} = \b{\psi}(i\sl{\p} - m)\psi$, which is invariant under the transformation
+\begin{equation}
+    \begin{cases}
+        \psi \mapsto \psi' \equiv e^{i\alpha}\psi \\
+        \psi^\dg \mapsto (\psi^\dg)' \equiv \psi^\dg e^{-i\alpha}
+    \end{cases},\quad \alpha \in \bb{R},
+\end{equation}
+and therefore is said to have a global symmetry $U(1)$. At the infinitesimal level, this means that the variation of the spinor field $\psi$ is $\delta\psi = i\alpha\psi$. Clearly, the $U(1)$ global symmetry is an Abelian symmetry, since given two transformations, the order in which they are applied does not change the result. Since there is a symmetry, Noether's theorem tells us that there is a conserved current, this is given by
+\begin{equation}
+    -\alpha J^\mu = \frac{\delta\Lag}{\delta(\p_\mu\psi)}\delta\psi = i\b{\psi}\gamma^\mu i \alpha\psi = -\alpha\b{\psi}\gamma^\mu\psi,
+\end{equation}
+which is indeed conserved, as one can check, therefore $\p_\mu J^\mu = 0$. However, all of this is true for $\alpha \in \bb{R}$, but what happens if $\alpha \equiv \alpha(x)$? If that is the case, the variation of the Lagrangian becomes 
+\begin{equation}
+    \begin{split}
+        \delta \Lag &= \delta\b{\psi}(i\sl{\p} - m)\psi + \b{\psi}(i\sl{\p} - m)\delta\psi \\
+        &= -i\alpha(x)\b{\psi}(i\sl{\p} - m)\psi + \b{\psi}(i\sl{\p} - m)i\alpha(x)\psi \\
+        &= -\b{\psi}\gamma^\mu\psi\p_\mu\alpha(x) \\
+        &= -J^\mu \p_\mu\alpha(x),
+    \end{split}
+\end{equation}
+and therefore the Lagrangian is no longer Lorentz-invariant. The transformation that we just did is a \emph{local} $U(1)$ transformation, where ``local'' refers to the fact that the transformation's parameter $\alpha$ is a function of spacetime $\alpha(x)$. 
+
+To fix the disappearance of Lorentz invariance, we need to introduce new degrees of freedom, or, in other words, new fields. In particular, we introduce a spin-1 field $A_\mu$ by defining the Lagrangian 
+\begin{equation}
+    \Lag = \b{\psi}(i\sl{\p} - m)\psi + cA_\mu J^\mu,
+\end{equation}
+where $A_\mu$ is more generally called a \emph{gauge field} and $c$ is a real coefficient to be determined yet. Clearly, we need to define a transformation's rule for the field $A_\mu$. To do this, we compute 
+\begin{equation}
+    \begin{split}
+        \delta\Lag &= \delta[\b{\psi}(i\sl{\p} - m)\psi] + (\delta A_\mu)J^\mu + A_\mu(\delta J^\mu) \\
+        &= -J^\mu\p_\mu\alpha(x) + (\delta A_\mu)J^\mu.
+    \end{split}
+\end{equation}
+Therefore, in order to have $\delta \Lag = 0$, we need to impose the transformation's rule
+\begin{equation}
+    \delta A_\mu := \p_\mu\alpha(x).
+\end{equation}
+Hence, by combining the results, the Lagrangian can be written as 
+\begin{equation}
+    \Lag = \b{\psi}[i\gamma^\mu(\p_\mu - iA_\mu) - m]\psi.
+\end{equation}
+For the latter expression, we can see that the introduction of the gauge field corresponds to a modification of the derivative operator in the Lagrangian; thus, we define the \emph{covariant derivative} $D_\mu$ as the operator
+\begin{equation}
+    D_\mu := \p_\mu - iA_\mu.
+\end{equation}
+This way of reasoning is more general: every time we consider a local transformation, in order to maintain invariance, we need to define the covariant derivative of the theory. 
+
+The next step is to see if it is possible to give a dynamic to the gauge field. To do this (without really motivating the geometric reason of why we do this), we compute the commutator between two covariant derivatives, this is
+\begin{equation}
+    \begin{split}
+        \comm{D_\mu}{D_\nu} &= [(\p_\mu - iA_\mu)(\p_\nu - iA_\nu) - (\p_\nu - iA_\nu)(\p_\mu - iA_\mu)]\phi \\
+        &= (\p_\mu\p_\nu - iA_\mu\p_\nu - A_\mu A_\nu - i\p_\mu A_\nu \\
+        & - \p_\nu\p_\mu + iA_\nu\p_\mu + A_\nu A_\mu + i\p_\nu A_\mu)\phi \\
+        &= (-iA_\mu \p_\nu + iA_\nu\p_\mu - i\p_\mu A_\nu - iA_\nu\p_\mu + iA_\mu\p_\nu + i\p_\nu A_\mu)\phi \\
+        &= -i(\p_\mu A_\nu - \p_\nu A_\mu)\phi \\
+        &\equiv -iF_{\mu\nu}\phi,
+    \end{split}
+\end{equation}
+where we have defined the completely antisymmetric and gauge-invariant rank two tensor 
+\begin{equation}
+    F_{\mu\nu} := \p_\mu A_\nu - \p_\nu A_\mu,
+\end{equation}
+also called the \emph{field strength}. It is indeed antisymmetric since one can easily check that $F_{\mu\nu} = -F_{\nu\mu}$, and it is gauge-invariant since 
+\begin{equation}
+    \delta F_{\mu\nu} = \p_\mu[\p_\nu\alpha(x)] - \p_\nu[\p_\mu\alpha(x)] = 0.
+\end{equation}
+Because of these properties, the field strength seems (and it is) a good candidate to construct a term in the Lagrangian in order to give dynamics to $A_\mu$. The Lagrangian that is suited for this purpose is the QED Lagrangian, namely 
+\begin{equation}
+\label{eq: QED Lagrangian}
+    \Lag_{\rem{QED}} = \b{\psi}(i\sl{\p} - m)\psi - \frac{1}{4}F_{\mu\nu}F^{\mu\nu}.
+\end{equation}
+Obtained the Lagrangian, we can derive the equations of motion. Using the Euler-Lagrange equations for the fields $\b{\psi}$ and $A_\mu$, for the first field we obviously find again Dirac's equation 
+\begin{equation}
+    (i\sl{\p} - m)\psi = 0,
+\end{equation}
+while for the second field we have 
+\begin{equation}
+    \p_\mu\bigg(\frac{\delta\Lag_{\rem{QED}}}{\delta(\p_\mu A_\nu)}\bigg) - \frac{\delta\Lag_{\rem{QED}}}{\delta A_\nu} = 0,
+\end{equation}
+which, since one can check that 
+\begin{equation}
+    \frac{\delta\Lag_{\rem{QED}}}{\delta A_\nu} = J^\nu,
+\end{equation}
+\begin{equation}
+    \frac{\delta\Lag_{\rem{QED}}}{\delta(\p_\mu A_\nu)} = -F^{\rho\sigma}\frac{\delta F_{\rho\sigma}}{\delta(\p_\mu A_\nu)} = -F^{\rho\sigma}\delta^\mu_\rho\delta^\nu_\sigma= -F^{\mu\nu},
+\end{equation}
+gives us 
+\begin{equation}
+    -\p_\mu F^{\mu\nu} = J^\nu.
+\end{equation}
+The latter equations, if we identify the field strength as the Electromagnetic tensor that is usually defined in Electromagnetism, are just four of the Maxwell's equations. The remaining two, which are technically identities, naturally arise from the fact that $F_{\mu\nu} \propto \comm{D_\mu}{D_\nu}$ and that the commutator for definition satisfies the Jacobi identity 
+\begin{equation}
+    \comm{D_\rho}{\comm{D_\mu}{D_\nu}} + \comm{D_\mu}{\comm{D_\nu}{D_\rho}} + \comm{D_\nu}{\comm{D_\rho}{D_\mu}} = 0,
+\end{equation}
+from which we find the remaining Maxwell's equations in the form
+\begin{equation}
+    \p_\mu F_{\nu\rho} + \p_\rho F_{\mu\nu} + \p_\nu F_{\rho\mu} = 0,
+\end{equation}
+or, written in a more compact way, in the form 
+\begin{equation}
+    \epsilon^{\mu\nu\rho\sigma}\p_\nu F_{\rho\sigma} = 0,
+\end{equation}
+where $\epsilon^{\mu\nu\rho\sigma}$ is the 4-dimensional generalization of the Levi-Civita tensor $\epsilon_{ijk}$ in three dimensions. Since, the term $-F_{\mu\nu}F^{\mu\nu}/4$ gives rise to Maxwell's equations, we define \emph{Maxwell's Lagrangian} to be 
+\begin{equation}
+    \Lag_{\rem{M}} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu}.
+\end{equation}
+
+\section{A first approach to QED's quantization}
+The canonical way to quantize a theory consist in promoting the fields to the role of operators and defining the commutation relations. Following this approach, we compute the adjoint momentum 
+\begin{equation}
+    \pi_\nu(x) = \frac{\delta\Lag}{\delta(\p_0A_\nu)} = -\frac{1}{2}F^{\mu\rho}\frac{\delta F_{\mu\rho}}{\delta(\p_0 A_\nu)} = -F^{0\nu},
+\end{equation}
+and define its commutation relation at equal time with the gauge field as
+\begin{equation}
+    \comm{A_\mu(x)}{\pi_\nu(y)} = -i\eta_{\mu\nu}\delta^3(\v{x} - \v{y}).
+\end{equation}
+Unfortunately, this definition is not well-defined. In fact, since $\pi_0 = -F_00 = 0$, the latter commutator should be equal to zero, but this contradicts the definition. There is also another problem. The Green's function of the kinetic operator is defined through
+\begin{equation}
+    (\square \eta^{\rho\sigma} - \p^\rho\p^\sigma)G_{\rho\lambda}(x,y) = -i\delta^\sigma_\lambda\delta^4(x - y),
+\end{equation}
+which in Fourier-space becomes
+\begin{equation}
+    (k^2\eta^{\rho\sigma} - k^\rho k^\sigma)\t{G}_{\rho\lambda}(k,k') = i\delta^\sigma_\lambda.
+\end{equation}
+Deriving $\t{G}_{\rho\lambda}$ means finding the inverse of the kinetic operator. To do this, we can factor $k^2$ and square the rest, obtaining
+\begin{equation}
+    \bigg(\eta^{\rho\sigma} - \frac{k^\rho k^\sigma}{k^2}\bigg)\bigg(\eta^{\lambda}_\sigma - \frac{k_\sigma k^\lambda}{k^2}\bigg) = \eta^{\rho\lambda} - \frac{k^\rho k^\lambda}{k^2} - \frac{k^\rho k^\lambda}{k^2} + \frac{k^\rho k^2 k^\sigma}{k^4} = \eta^{\rho\lambda} - \frac{k^\rho k^\lambda}{k^2}.
+\end{equation}
+From this result, we can see that the square of this operator is equal to itself, therefore, since it is different from the identity, it must be a \emph{projector}. This kind of operators can only have as eigenvalues 0 or 1, and in general the trace of a projector is equal to the dimension of the subspace on which it projects the states, if the result is less than the dimension of the space where the states live, then the difference is the number of zero eigenvalues. In this case, we have 
+\begin{equation}
+    \bigtr{\eta^{\rho\lambda} - \frac{k^\rho k^\lambda}{k^2}} \equiv \eta_{\sigma}\bigg(\eta^{\rho\lambda} - \frac{k^\rho k^\lambda}{k^2}\bigg) = 4 - 1 = 3.
+\end{equation}
+Since the trace gives a result of three, it means that there is one zero eigenvalue, consequently, the matrix that represents this operator is not invertible. Thus, the Green's function of the kinetic operator can not be defined. 
+
+\section{Gupta-Bleuler quantization}
+Since the canonical quantization approach is not suited to quantize the theory described by the Lagrangian in \eqref{eq: QED Lagrangian}, we need a different method of quantization. There is not only one way to quantize this theory, but the one that we will study here is due to Suraj Gupta and Konrad Bleuler\footnote{It is pronounced ``Bloiler'', [\textipa{"}bl\textopeno\textsci lər].}, and therefore called the \emph{Gupta-Bleuler quantization}.
+
+The two problems with the canonical quantization method that we previously encountered are due to the gauge invariance, or gauge symmetry. However, this symmetry should not be intended as a real symmetry of the system, but as a redundancy in the theory. In fact, from classical Electromagnetism we know that light has two polarization, and this still holds for the photon. However, now the photon is described by the gauge field $A_\mu$ which has four components, but if the photon has two possible polarizations, then the components of the gauge field are not all independent: this is the redundancy that we need to remove, only two of $A_\mu$'s components are independent, and describes the photon's polarizations. 
+
