@@ -138,5 +138,226 @@ Since the trace gives a result of three, it means that there is one zero eigenva
 \section{Gupta-Bleuler quantization}
 Since the canonical quantization approach is not suited to quantize the theory described by the Lagrangian in \eqref{eq: QED Lagrangian}, we need a different method of quantization. There is not only one way to quantize this theory, but the one that we will study here is due to Suraj Gupta and Konrad Bleuler\footnote{It is pronounced ``Bloiler'', [\textipa{"}bl\textopeno\textsci lər].}, and therefore called the \emph{Gupta-Bleuler quantization}.
 
-The two problems with the canonical quantization method that we previously encountered are due to the gauge invariance, or gauge symmetry. However, this symmetry should not be intended as a real symmetry of the system, but as a redundancy in the theory. In fact, from classical Electromagnetism we know that light has two polarization, and this still holds for the photon. However, now the photon is described by the gauge field $A_\mu$ which has four components, but if the photon has two possible polarizations, then the components of the gauge field are not all independent: this is the redundancy that we need to remove, only two of $A_\mu$'s components are independent, and describes the photon's polarizations. 
+The two problems with the canonical quantization method that we previously encountered are due to the gauge invariance, or gauge symmetry. However, this symmetry should not be intended as a real symmetry of the system, but as a redundancy in the theory. In fact, from classical Electromagnetism we know that light has two polarization, and this still holds for the photon in QFT. However, now the photon is described by the gauge field $A_\mu$ which has four components, but if the photon has two possible polarizations, then the components of the gauge field are not all independent: this is the redundancy that we need to remove, only two of $A_\mu$'s components are independent, and describes the photon's polarizations. 
 
+The approach consists in changing the conjugate momentum expression. To do this, we add a quadratic term in the Maxwell's Lagrangian 
+\begin{equation}
+\label{eq: Lagrangian for G-B quantization}
+    \Lag_{\rem{M}}' = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} + \frac{\lambda}{2}(\p \cdot A)^2.
+\end{equation}
+From this, we can derive the conjugate momentum as
+\begin{equation}
+    \pi^\mu(x) = \frac{\delta\Lag}{\delta\dot{A_\mu}} = -F^{0\mu} + \lambda(\p \cdot A)\eta^{0\mu},
+\end{equation}
+where we have used that 
+\begin{equation}
+    \frac{\delta(\p \cdot A)}{\delta(\p_0 A_\mu)} = \frac{\delta(\p_\rho A_\sigma)}{\delta(\p_0 A_\mu)}\eta^{\rho\sigma} = \eta^{\rho\sigma}\eta^\mu_\sigma\eta_{\rho0} = \eta^{0\mu}.
+\end{equation}
+Therefore, the time component of $\pi^\mu(x)$ is 
+\begin{equation}
+    \pi^0(x) = \lambda(\p \cdot A).
+\end{equation}
+Now, the Euler-Lagrange equations for the new Lagrangian in \eqref{eq: Lagrangian for G-B quantization} gives us 
+\begin{equation}
+    -\p_\mu F^{\mu\nu} + \lambda\p^\nu(\p \cdot A) = 0.
+\end{equation}
+Making explicit the $F_{\mu\nu}$ definition, the latter equation can be written as 
+\begin{equation}
+    -[\square \eta_{\mu\nu} - (1 + \lambda)\p_\nu\p_\mu]A^\mu = 0,
+\end{equation}
+where we defined the kinetic operator to be 
+\begin{equation}
+    K_{\mu\nu} \equiv \square \eta_{\mu\nu} - (1 + \lambda)\p_\nu\p_\mu.
+\end{equation}
+As we did before, we now want to find the inverse $C_{\rho\mu}$ of this operator, such that $K^{\mu\rho}C_{\rho\nu} = \delta^\mu_\nu$. For this purpose, we switch to Fourier-space where we have 
+\begin{equation}
+    \t{K}^{\mu\nu} = -k^2\eta^{\mu\nu} + (1 - \lambda)k^\mu k^\nu.
+\end{equation}
+We can then propose an ansatz for its inverse, this is 
+\begin{equation}
+    \t{C}_{\mu\nu} := A(k^2)\eta_{\mu\nu} + B(k^2)k_\mu k_\nu,
+\end{equation}
+which is justified by the fact that this is the only symmetric combination of the fields that we can work with. With this we can compute 
+\begin{equation}
+    \begin{split}
+        \t{K}^{\mu\nu}\t{C}_{\nu\rho} &= [-k^2\eta^{\mu\nu} + (1 + \lambda)k^\mu k^\nu]
+        (A\eta_{\nu\rho} + Bk_\nu k_\rho) \\
+        &= -k^2A\delta^\mu_\rho - k^2Bk^\mu k_\rho + (1 + \lambda)Ak^\mu k_\rho + (1 + \lambda)Bk^2k^\mu k_\rho,
+    \end{split}
+\end{equation}
+which in order to be equal to $\delta^\mu_\rho$, the following conditions must be satisfied:
+\begin{equation}
+    \begin{cases}
+        -k^2A(k^2) = 1 \\
+        -k^2B(k^2) + (1 + \lambda)(A + Bk^2) = 0
+    \end{cases};
+\end{equation}
+from which we determine that 
+\begin{equation}
+    \begin{cases}
+        A = -\dfrac{1}{k^2} \\[2ex]
+        B = \dfrac{1 + \lambda}{\lambda k^4}
+    \end{cases}.
+\end{equation}
+Therefore, substituting these quantities in the ansatz for the inverse of the kinetic operator, yields to 
+\begin{equation}
+    \t{C}_{\mu\nu} = -\frac{1}{k^2}\eta_{\mu\nu} + \frac{1 + \lambda}{\lambda k^4}k_\mu k_\nu = -\frac{1}{k^2}\bigg[\eta_{\mu\nu} - (1 - \lambda^{-1})\frac{k_\mu k_\nu}{k^2}\bigg].
+\end{equation}
+In the latter expression remains undefined the parameter $\lambda$. We now fix it by choosing $\lambda := -1$. We will see that this choice is justified by the fact that physical observables do not depend on this parameter. If $\lambda := -1$, then $B(k^2) = 0$ and the inverse of the kinetic operator simplifies to 
+\begin{equation}
+    \t{C}_{\mu\nu} = -\frac{1}{k^2}\eta_{\mu\nu}.
+\end{equation}
+With this choice, the equation of motion for $A_\mu(x)$ is $\square A_\mu(x) = 0$, therefore its solution is 
+\begin{equation}
+    A_\mu(x) = \sum_{\lambda = 0}^3\int\frac{d^3k}{(2\pi)^3}\frac{1}{2k^2}[\epsilon^{(\lambda)}_\mu(\v{k})a_{(\lambda)}(\v{k})e^{-ikx} + \epsilon^{(\lambda)*}_\mu(\v{k})a^\dg_{(\lambda)}(\v{k})e^{ikx}],
+\end{equation}
+where $\epsilon^{(\lambda)}_\mu$ is the polarization vector. The polarization vectors must form a basis. We introduce a time-like vector $n_\mu$ such that $n_\mu n^\mu = \IM$. The vectors $n_\mu$ and $\epsilon^{(\lambda)}_\mu$ span a plane, hence we can choose two components, say $\epsilon_\mu^{(1)}$ and $\epsilon_\mu^{(2)}$ that lives in the orthogonal plane with respect to $n_\mu$, namely 
+\begin{equation}
+    \begin{cases}
+        \epsilon_\mu^{(1)}k^\mu = \epsilon_\mu^{(1)}n^\mu = 0 \\
+        \epsilon_\mu^{(2)}k^\mu = \epsilon_\mu^{(2)}n^\mu = 0
+    \end{cases},
+\end{equation}
+and we choose them to be orthogonal between themselves, namely such that 
+\begin{equation}
+    \epsilon_\mu^{(i)}\epsilon^{(j)\mu} = \delta^{ij},\quad i,j = \{1,2\}.
+\end{equation}
+Moreover, we can choose 
+\begin{equation}
+    \epsilon^{(0)}_\mu \equiv n_\mu,
+\end{equation}
+therefore 
+\begin{equation}
+    \begin{cases}
+        \epsilon^{(0)}_\mu\epsilon^{(0)^\mu} = 0 \\
+        \epsilon^{(3)}_\mu\epsilon^{(3)^\mu} = -1
+    \end{cases}.
+\end{equation}
+For example, in the frame of reference where $k^\mu = (k,0,0,k)$, we can choose the polarizations of the polarization vector to be
+\begin{equation}
+    \epsilon^{(0)}_\mu = 
+    \begin{pmatrix}
+        1 \\
+        0 \\
+        0 \\
+        0
+    \end{pmatrix},\quad 
+    \epsilon^{(1)}_\mu = 
+    \begin{pmatrix}
+        0 \\
+        1 \\
+        0 \\
+        0
+    \end{pmatrix},\quad
+    \epsilon^{(2)}_\mu = 
+    \begin{pmatrix}
+        0 \\
+        0 \\
+        1 \\
+        0
+    \end{pmatrix},\quad
+    \epsilon^{(3)}_\mu = 
+    \begin{pmatrix}
+        0 \\
+        0 \\
+        0 \\
+        1
+    \end{pmatrix},
+\end{equation}
+where typically the $\epsilon^{(0)}_\mu$ is called the \emph{scalar polarization}, $\epsilon^{(3)}_\mu$ is called the \emph{longitudinal polarization}, while $\epsilon^{(1)}_\mu$ and $\epsilon^{(2)}_\mu$ are called the \emph{transverse polarizations}. 
+
+Finally, we have all the ingredients to try and quantize the theory. The commutation relation which before was problematic, now is satisfied 
+\begin{equation}
+    \comm{A_\mu(x)}{\pi_\nu(y)} = -i\eta_{\mu\nu}\delta^3(\v{x} - \v{y}),
+\end{equation}
+which implies 
+\begin{equation}
+    \comm{a_{(\lambda)}(\v{k})}{a^\dg_{\lambda'}(\v{k}')} = -\eta^{(\lambda\lambda')}2k^0\delta^3(\v{k} - \v{k}'),
+\end{equation}
+where $\eta^{(\lambda\lambda')}$ is not to be confused with the Minkowski metric, however it is defined as $\eta^{(\lambda\lambda')} \equiv \diag{(1,-1,-1,-1)}$. The latter commutation relation is precisely the same as the one for scale operator for the harmonic oscillator. Thus, with $a_{(\lambda)}(\v{k})$ and $a_{(\lambda)}^\dg(\v{k})$ we can define a Fock's space. The single photon is defined as 
+\begin{equation}
+    a^\dg_{(\lambda)}(\v{k})\ko.
+\end{equation}
+Let's then compute its braket with $\bo a_{(\lambda')}(\v{k}')$. This is 
+\begin{equation}
+    \mybrakett{0}{a_{(\lambda')}(\v{k}')a^\dg_{(\lambda)}(\v{k})}{0} = -\eta^{(\lambda\lambda')}2k^0\delta^{3}(\v{k} - \v{k}').
+\end{equation}
+Therefore, the norm of $a^\dg_{(\lambda)}(\v{k})\ko$ is 
+\begin{equation}
+    ||a^\dg_{(\lambda)}(\v{k})\ko||^2 = -\eta^{(\lambda\lambda)}\frac{V}{(2\pi)^3},
+\end{equation}
+where the indices $\lambda$ are not intended to be summed over. From this latter result, we can see however that we have found a new problem: for $\lambda = 0$, the norm of the state is not positively defined, as it should happen in QFT. 
+
+To tackle this inconvenience, we need to recall the Lagrangian in \eqref{eq: Lagrangian for G-B quantization} and the fact that we have added the term proportional to $(\p \cdot A)^2$. In order to go back to Maxwell's Lagrangian, one should make a gauge choice, namely impose that
+\begin{equation}
+    \p \cdot A = 0.
+\end{equation}
+Of course, this is not really convenient since we will return to Maxwell's Lagrangian which is indeed problematic to quantize. Thus, this gauge choice must be imposed in a ``weak'' way. In particular, we can suppose that there is a physical subspace of the total Hilbert space where 
+\begin{equation}
+    \mybrakett{\phi}{\p \cdot A}{\phi} = 0,
+\end{equation}
+where $\ket{\phi}$ are the physical states. One could argue the gauge choice $(\p \cdot A)\ket{\phi}$ to be also valid; however, we would have 
+\begin{equation}
+    \sum_{\lambda = 0}^3[k\cdot \epsilon^{(\lambda)}a_{(\lambda)}(\v{k}) - k\cdot \epsilon^{(\lambda)*}a^\dg_{(\lambda)}(\v{k})]\ket{0} = 0,
+\end{equation}
+which would imply that 
+\begin{equation}
+    \begin{cases}
+        \ket{\lambda = 0} = a^\dg_{(\lambda = 0)}\ket{0} = 0 \\
+        \ket{\lambda = 1} = a^\dg_{(\lambda = 1)}\ket{0} = 0
+    \end{cases},
+\end{equation}
+which of course can not be true. The condition $\mybrakett{\phi}{\p \cdot A}{\phi} = 0$ is also equivalent to ask
+\begin{equation}
+    (\p \cdot A^{(+)})\ket{\phi} = 0,\quad A^{(+)} \equiv \epsilon^{(\lambda)}_\mu(\v{k})a_{(\lambda)}(\v{k}),
+\end{equation}
+and so to ask that
+\begin{equation}
+    i\sum_{\lambda=0}^3 k_\mu\epsilon^{(\lambda)\mu}(\v{k})a_{(\lambda)}(\v{k})\ket{\phi} = 0,
+\end{equation}
+which in the frame of reference where $k_\mu = (k,0,0,k)$, looking only at the transverse polarizations' part, yields to 
+\begin{equation}
+    [a^{(0)}(\v{k}) - a^{(3)}(\v{k})]\ket{\phi} = 0.
+\end{equation}
+To summarize, we have that 
+\begin{equation}
+\label{eq: G-B gauge fixing}
+    \mybrakett{\phi}{\p \cdot A}{\phi} = 0 \quad \Longleftrightarrow \quad [a^{(0)}(\v{k}) - a^{(3)}(\v{k})]\ket{\phi} = 0.
+\end{equation}
+Moreover, the physical states can be decomposed in $\ket{\phi} = \ket{\psi}_T\ket{\Phi}$, where $\ket{\psi}_T$ are physical states with transverse polarization, and we can define the number operator 
+\begin{equation}
+    N = \int \frac{d^3k}{(2\pi)^3}\,\frac{1}{2k^0}[a^{(0)\dg}(\v{k})a^{(0)}(\v{k}) - a^{(3)\dg}(\v{k})a^{(3)}(\v{k})],
+\end{equation}
+such that
+\begin{equation}
+    N\ket{\Phi_n} = n\ket{\Phi_n},\quad \ket{\Phi} = \nsum_n c_n\ket{\Phi_n}.
+\end{equation}
+Therefore, we obtain 
+\begin{equation}
+    \begin{split}
+        \mybrakett{\Phi_n}{N}{\Phi_n} &= n\mybraket{\Phi_n}{\Phi_n} \\
+        &= -\int\frac{d^3k}{(2\pi)^3}\,\frac{1}{2k^0}\mybrakett{\Phi_n}{a^{(0)\dg}(\v{k})a^{(0)}(\v{k}) - a^{(3)\dg}(\v{k})a^{(3)}(\v{k})}{\Phi_n} \\
+        &= 0,
+    \end{split}
+\end{equation}
+because of the condition \eqref{eq: G-B gauge fixing}. Hence, we find that 
+\begin{equation}
+    \mybraket{\Phi_n}{\Phi_n} = 0,\quad \forall n \neq 0.
+\end{equation}
+Then, the Hamiltonian (density) would be 
+\begin{equation}
+    \begin{split}
+    \Ham &=  \int\frac{d^3k}{(2\pi)^3}\,\frac{1}{2k^0}2k^0 \\
+    &\times [a^{(0)\dg}(\v{k})a^{(0)}(\v{k}) - a^{(1)\dg}(\v{k})a^{(1)}(\v{k}) - a^{(2)\dg}(\v{k})a^{(2)}(\v{k}) - a^{(3)\dg}(\v{k})a^{(3)}(\v{k})],
+    \end{split}
+\end{equation}
+whose (normalized) vacuum expectation value (VEV) is 
+\begin{equation}
+    \begin{split}
+        \frac{\mybrakett{\phi}{\Ham}{\phi}}{\mybraket{\phi}{\phi}} &= \frac{1}{\mybraket{\psi}{\psi}_T\mybraket{\Phi}{\Phi}}\bigg[\mybraket{\Phi}{\Phi}\mybrakett{\psi}{- a^{(1)\dg}(\v{k})a^{(1)}(\v{k}) - a^{(2)\dg}(\v{k})a^{(2)}(\v{k})}{\psi}_T \\
+        &+ \mybraket{\psi}{\psi}_T\mybrakett{\Phi}{a^{(0)\dg}(\v{k})a^{(0)}(\v{k}) - a^{(3)\dg}(\v{k})a^{(3)}(\v{k})}{\Phi}\bigg] \\
+        &= \frac{\cancel{\mybraket{\Phi}{\Phi}}\mybrakett{\psi}{- a^{(1)\dg}(\v{k})a^{(1)}(\v{k}) - a^{(2)\dg}(\v{k})a^{(2)}(\v{k})}{\psi}_T}{\mybraket{\psi}{\psi}_T\cancel{\mybraket{\Phi}{\Phi}}} \\
+        &= -\frac{\mybrakett{\psi}{a^{(1)\dg}(\v{k})a^{(1)}(\v{k}) + a^{(2)\dg}(\v{k})a^{(2)}(\v{k})}{\psi}_T}{\mybraket{\psi}{\psi}_T}.
+    \end{split}
+\end{equation}
+From this result, we can see that the longitudinal polarizations do not contribute to physical states. Hence, the gauge field $A_\mu$ has only to physical components, and therefore only two degrees of freedom. 
