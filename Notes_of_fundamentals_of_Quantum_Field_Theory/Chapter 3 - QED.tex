@@ -136,7 +136,7 @@ From this result, we can see that the square of this operator is equal to itself
 Since the trace gives a result of three, it means that there is one zero eigenvalue, consequently, the matrix that represents this operator is not invertible. Thus, the Green's function of the kinetic operator can not be defined. 
 
 \section{Gupta-Bleuler quantization}
-Since the canonical quantization approach is not suited to quantize the theory described by the Lagrangian in \eqref{eq: QED Lagrangian}, we need a different method of quantization. There is not only one way to quantize this theory, but the one that we will study here is due to Suraj Gupta and Konrad Bleuler\footnote{It is pronounced ``Bloiler'', [\textipa{"}bl\textopeno\textsci lər].}, and therefore called the \emph{Gupta-Bleuler quantization}.
+Since the canonical quantization approach is not suited to quantize the theory described by the Lagrangian in \eqref{eq: QED Lagrangian}, we need a different method of quantization. There is not only one way to quantize this theory, but the one that we will study here is due to Suraj Gupta and Konrad Bleuler\footnote{It is pronounced ``Bloiler'', [\textipa{"}bl\textopeno\textsci l\textschwa r].}, and therefore called the \emph{Gupta-Bleuler quantization}.
 
 The two problems with the canonical quantization method that we previously encountered are due to the gauge invariance, or gauge symmetry. However, this symmetry should not be intended as a real symmetry of the system, but as a redundancy in the theory. In fact, from classical Electromagnetism we know that light has two polarization, and this still holds for the photon in QFT. However, now the photon is described by the gauge field $A_\mu$ which has four components, but if the photon has two possible polarizations, then the components of the gauge field are not all independent: this is the redundancy that we need to remove, only two of $A_\mu$'s components are independent, and describes the photon's polarizations. 
 
@@ -361,3 +361,154 @@ whose (normalized) vacuum expectation value (VEV) is
     \end{split}
 \end{equation}
 From this result, we can see that the longitudinal polarizations do not contribute to physical states. Hence, the gauge field $A_\mu$ has only to physical components, and therefore only two degrees of freedom. 
+
+\section{\texorpdfstring{$\group{U}{N}$}{U(N)} symmetry}
+Consider a system of $N$ fermions, its Lagrangian is 
+\begin{equation}
+    \Lag = \sum_{i=1}^N \b{\psi}_i(i\sl{\p} - m)\psi_i.
+\end{equation}
+Focusing on just one element, its Lagrangian, under the transformation $\psi \to \psi' \equiv U\psi$, transforms as  
+\begin{equation}
+    \Lag \mapsto \Lag' \equiv \b{\psi}U^\dg(i\sl{\p} - m)U\psi = \b{\psi}U^\dg U(i\sl{\p} - m)\psi.
+\end{equation}
+Therefore, in order for $\Lag$ to be invariant, the matrix $U$ must be unitary, namely $U^\dg U = \IM$. In other words, $U$ is an element of the \emph{unitary group} $\group{U}{1}$. For the system of $N$ fermions, then the matrix $U$ is an element of $\group{U}{N}$. Moreover, if the determinant of $U$ is $\det{U} = 1$, then $U$ is an element of the \emph{special unitary group} $\group{SU}{N}$. This is useful to notice since in general, given $U \in \group{U}{N}$, one can always write 
+\begin{equation}
+    U = (e^{i\alpha}\IM)\t{U},\quad \t{U} \in \group{SU}{N},
+\end{equation}
+making explicit a global phase factor which is irrelevant. As always, the transformation $U$ can be written through the exponential map in terms of the group's generators $T^a$ like 
+\begin{equation}
+    U = e^{iT^a\omega^a},
+\end{equation}
+where the generators are hermitian and satisfy an algebra 
+\begin{equation}
+    \comm{T^a}{T^b} = if^{abc}T^c,
+\end{equation}
+where the coefficients $f^{abc}$ are called \emph{structure constants}. Infinitesimally, the $\psi \to U\psi$ transformation is 
+\begin{equation}
+    \psi \to \psi' = U\psi \simeq (1 + iT^a\omega^a)\psi,
+\end{equation}
+thus the variation of the field is $\delta\psi = i\omega\psi$, where $\omega \equiv \omega^aT^a$. Since we are dealing with a symmetry, the corresponding Noether current is 
+\begin{equation}
+    J^\mu = \frac{\delta\Lag}{\delta(\p_\mu\psi)}\delta\psi = -\b{\psi}\gamma^\mu\omega\psi = -\b{\psi}\gamma^\mu T^a\psi\omega^a \equiv J^{a,\mu}\omega^a,
+\end{equation}
+where we identified $J^{a,\mu} \equiv -\b{\psi}\gamma^\mu T^a\psi$, which of course is conserved, just like $J^\mu$. 
+
+Now, the $U(N)$ global symmetry that we briefly looked at, can be made local by considering $U \in \group{U}{N}$ as a function of spacetime coordinate, so $U \equiv U(x)$. As we did see before, the Lagrangian is no longer invariant; in fact 
+\begin{equation}
+    \begin{split}
+        \Lag \mapsto \Lag' &\equiv \b{\psi}U(x)^\dg(i\sl{\p} - m)U(x)\psi \\
+        &= \b{\psi}U(x)^\dg i\gamma^\mu\{[i\p_\mu U(x)]\psi + U(x)\p_\mu\psi\} \\
+        &= \Lag + i\psi^\dg\gamma^\mu[U(x)^\dg\p_\mu U(x)\psi].
+    \end{split}
+\end{equation}
+In order to remove the additional term and maintaining the Lagrangian invariant, we need to introduce new degrees of freedom. In this case, we introduce a gauge field $A_\mu^a$ by coupling it to the Noether current; this is called \emph{minimal coupling}. Therefore, the new Lagrangian is 
+\begin{equation}
+    \Lag = \b{\psi}(i\sl{\p} - m)\psi - \b{\psi}\gamma^\mu A_\mu \psi,\quad A_\mu \equiv A_\mu^aT^a.
+\end{equation}
+This transforms as 
+\begin{equation}
+    \begin{split}
+        \Lag \mapsto \Lag' &\equiv \b{\psi}'(i\sl{\p} - m)\psi' - \b{\psi}'\gamma^\mu A_\mu'\psi' \\
+        &= \b{\psi}(i\sl{\p} - m)\psi + i\b{\psi}\gamma^\mu[U^\dg(x)\p_\mu U(x)]\psi - \b{\psi}\gamma^\mu U(x)^\dg A_\mu' U\psi,
+    \end{split}
+\end{equation}
+therefore to have $\Lag = \Lag'$, we need to impose 
+\begin{equation}
+    \begin{split}
+        i\b{\psi}\gamma^\mu[U^\dg(x)\p_\mu U(x)]\psi - \b{\psi}\gamma^\mu U(x)^\dg A_\mu' U(x)\psi + \b{\psi}\gamma^\mu A_\mu \psi &= 0 \\
+        \b{\psi}\gamma^\mu\{i[U^\dg(x)\p_\mu U(x)] - U(x)^\dg A_\mu' U(x) + A_\mu\}\psi &= 0,
+    \end{split}
+\end{equation}
+which implies that the quantity in the square brackets is zero, yielding to the transformation rule
+\begin{equation}
+    A_\mu' =  U(x)A_\mu U(x)^\dg + i[\p_\mu U(x)] U(x)^\dg.
+\end{equation}
+Infinitesimally, the latter expression is
+\begin{equation}
+    A_\mu' \simeq (1 + i\omega)A_\mu(1 - i\omega) - \p_\mu(1 - i\omega) \simeq A_\mu + i(\omega A_\mu - A_\mu\omega) - \p_\mu\omega,
+\end{equation}
+from which we can find the variation of the gauge field to be 
+\begin{equation}
+    \begin{split}
+        \delta A_\mu &= -\p_\mu\omega + i\comm{\omega}{A_\mu} \\
+        \delta A_\mu^aT^a &= -\p_\mu\omega^aT^a + i\comm{\omega^bT^b}{A_\mu^aT^a} \\
+        &= -\p_\mu\omega^aT^a + i\omega^bA_\mu^c\comm{T^b}{T^c} \\
+        &= -\p_\mu\omega^aT^a - f^{abc}\omega^bA^c_\mu T^a,
+    \end{split}
+\end{equation}
+therefore 
+\begin{equation}
+    \delta A_\mu^a = -\p_\mu \omega^a - f^{abc}\omega^bA_\mu^c.
+\end{equation}
+To define the field strength for this theory, we first need to define the covariant derivative 
+\begin{equation}
+    D_\mu := \p_\mu + iA_\mu,
+\end{equation}
+and compute 
+\begin{equation}
+    \begin{split}
+        \comm{D_\mu}{D_\nu} &= [(\p_\mu + iA_\mu)(\p_\nu + iA_\nu) - (\p_\nu + iA_\nu)(\p_\mu + iA_\mu)] \\
+        &= [\p_\mu\p_\nu + A_\mu\p_\nu + i\p_\mu(A_\nu \cdot {}) - A_\mu A_\nu \\
+        &- \p_\nu\p_\mu + i\p_\nu(A_\mu \cdot {}) - iA_\nu\p_\mu + A_\mu A_\nu]\phi \\
+        &= [i\p_\mu A_\nu - A_\mu A_\nu - A_\nu A_\mu]\phi \\
+        &\equiv iF_{\mu\nu}\phi,
+    \end{split}
+\end{equation}
+where we have defined the field strength as 
+\begin{equation}
+    F_{\mu\nu} \equiv \p_\mu A_\nu + i\comm{A_\mu}{A_\nu},
+\end{equation}
+and where the ``$\cdot$'' is understood to be the field $\phi$ in the argument of the derivative operator. We now need to understand what is the variation of the field strength. To do this, we can just look at the covariant derivative part of the Lagrangian, namely the term $i\b{\psi}\sl{D}\psi$, which transforms as 
+\begin{equation}
+    i\b{\psi}\sl{D}\psi \mapsto i\b{\psi}'\sl{D'}\psi' \equiv i\b{\psi}U(x)^\dg\sl{D'}U\psi,
+\end{equation}
+from where we can see that 
+\begin{equation}
+    D_\mu \mapsto D_\mu' \equiv U(x)D_\mu U^\dg(x).
+\end{equation}
+Therefore, the commutator that we have computed in order to define the field strength transforms like 
+\begin{equation}
+    \begin{split}
+        \comm{D_\mu}{D_\nu}\phi \mapsto \comm{D_\mu'}{D_\nu'}\phi &\equiv [U(x)D_\mu U(x)^\dg U(x)D_\nu U(x)^\dg \\
+        &- U(x)D_\nu U(x)^\dg U(x)D_\mu U(x)^\dg]\phi \\
+        &= [U(x)D_\mu D_\nu U(x)^\dg - U(x)D_\nu D_\mu U(x)^\dg]\phi \\
+        &= [U(x)\comm{D_\mu}{D_\nu}U(x)^\dg]\phi.
+    \end{split}
+\end{equation}
+Thus, we can now see that 
+\begin{equation}
+    F_\mu \mapsto F_{\mu\nu}' \equiv U(x)F_{\mu\nu}U(x)^\dg,
+\end{equation}
+and so that the field strength is no longer invariant under $\group{U}{N}$ transformation. This can not be accepted since it breaks gauge invariance, to retain it, we need to again modify the Lagrangian. We see that now $F_{\mu\nu}F^{\mu\nu}$ is no longer invariant, but it is a matrix. In general, a matrix has two invariant quantities: its determinant and its trace. In this case, the appropriate quantity to add in the Lagrangian is proportional to $\tr{F_{\mu\nu}F^{\mu\nu}}$, which indeed is gauge invariant. The Lagrangian then is 
+\begin{equation}
+    \Lag = \b{\psi}(i\sl{\p} - m)\psi - \frac{1}{2g^2}\tr{F_{\mu\nu}F^{\mu\nu}}.
+\end{equation}
+The parameter $g$ can then be absorbed in the field strength by defining
+\begin{equation}
+    \h{F}_{\mu\nu} = \p_\mu A_\nu - \p_\nu A_\mu +ig\comm{A_\mu}{A_\nu},
+\end{equation}
+which lets us write 
+\begin{equation}
+    \frac{1}{2g^2}\tr{F_{\mu\nu}F^{\mu\nu}} = \frac{1}{2}\tr{\h{F}_{\mu\nu}\h{F}^{\mu\nu}},
+\end{equation}
+where the $1/2$ coefficient comes from 
+\begin{equation}
+    \begin{split}
+        \tr{F_{\mu\nu}F^{\mu\nu}} = \tr{F_{\mu\nu}^aT^aF^{\mu\nu b}T^b} &= \tr{F_{\mu\nu}^aF^{\mu\nu b}}\tr{T^aT^b} \\
+        &= \frac{1}{2}\tr{F_{\mu\nu}^aF^{\mu\nu a}},
+    \end{split}
+\end{equation}
+since the generators satisfy
+\begin{equation}
+    \tr{T^aT^b} = \frac{1}{2}\delta^{ab},
+\end{equation}
+where 
+\begin{equation}
+    F_{\mu\nu}^a = \p_\mu A_\nu^a - \p_\nu A_\mu^a - gA_\mu^bA_\nu^cf^{abc}.
+\end{equation}
+\begin{notz}
+    In the following, we always write $F_{\mu\nu}$ meaning $\h{F}_{\mu\nu}$.
+\end{notz}
+\begin{obs}
+    The parameter $g$ is technically not a novelty of this theory. In fact, considering Maxwell's Lagrangian, one could add the term $(1/2g^2)F_{\mu\nu}F^{\mu\nu}$ instead of $F_{\mu\nu}F^{\mu\nu}$, but since $\comm{A_\mu}{A_\nu} = 0$, there is no difference between $F_{\mu\nu}$ and $\h{F}_{\mu\nu}$. 
+\end{obs}
