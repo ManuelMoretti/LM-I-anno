@@ -91,7 +91,7 @@ gives us
 \begin{equation}
     -\p_\mu F^{\mu\nu} = J^\nu.
 \end{equation}
-The latter equations, if we identify the field strength as the Electromagnetic tensor that is usually defined in Electromagnetism, are just four of the Maxwell's equations. The remaining two, which are technically identities, naturally arise from the fact that $F_{\mu\nu} \propto \comm{D_\mu}{D_\nu}$ and that the commutator for definition satisfies the Jacobi identity 
+The latter equations, if we identify the field strength as the electromagnetic tensor that is usually defined in Electromagnetism, are just four of the Maxwell's equations. The remaining two, which are technically identities, naturally arise from the fact that $F_{\mu\nu} \propto \comm{D_\mu}{D_\nu}$ and that the commutator for definition satisfies the Jacobi identity 
 \begin{equation}
     \comm{D_\rho}{\comm{D_\mu}{D_\nu}} + \comm{D_\mu}{\comm{D_\nu}{D_\rho}} + \comm{D_\nu}{\comm{D_\rho}{D_\mu}} = 0,
 \end{equation}
@@ -512,3 +512,225 @@ where
 \begin{obs}
     The parameter $g$ is technically not a novelty of this theory. In fact, considering Maxwell's Lagrangian, one could add the term $(1/2g^2)F_{\mu\nu}F^{\mu\nu}$ instead of $F_{\mu\nu}F^{\mu\nu}$, but since $\comm{A_\mu}{A_\nu} = 0$, there is no difference between $F_{\mu\nu}$ and $\h{F}_{\mu\nu}$. 
 \end{obs}
+In the end, the Lagrangian that we obtain is the \emph{Yang-Mills' Lagrangian}
+\begin{equation}
+    \Lag_{\rem{YM}} = -\frac{1}{2}\tr{F_{\mu\nu}F^{\mu\nu}},
+\end{equation}
+thus the generating functional is 
+\begin{equation}
+    \PF[J^\mu] = \norm\int \pathd A_\mu\,\exp{\bigg\{i\int d^4x\,(\Lag_{\rem{YM}} + J^\mu A_\mu)\bigg\}}.
+\end{equation}
+However, this partition function is not well-defined since it diverges because of the gauge invariance. In fact, we are integrating over all possible configuration of the gauge field weighted by the corresponding action, but because of gauge invariance we have infinitely many potentials $\omega$ that describe the same physics through the gauge fields $A'_\mu = A_\mu + D_\mu\omega$, therefore we are essentially integrating the same object infinitely many times, yielding to a divergent result. 
+\begin{obs}
+    The longitudinal polarization is $A_\mu^{(L)} \propto p_\mu$. The integrand of $\PF[J^\mu]$ does not depend on the longitudinal component since $\Lag_{\rem{YM}} \simeq K_{\mu\nu}p^\nu = 0$, while in the source term we have $\t{J}^\mu\t{A}^{(L)}_\mu \propto p_\mu \t{J}^\mu = 0$ since the current is conserved ($\p_\mu J^\mu = 0\,\Rightarrow\,p_\mu \t{J}^\mu = 0$), thus when we integrate on the longitudinal polarization we have 
+    \begin{equation}
+        \int \pathd A^{(L)}_\mu\,(1) = \infty.
+    \end{equation}
+\end{obs}
+
+\section{Faddeev-Popov quantization}
+We have seen how the Yang-Mills's Lagrangian yields to a divergent partition function. However, there is a way to not throw away what we have found. The objective is to quantize the theory while not breaking Lorentz and gauge invariance. 
+
+Consider the configuration-space of the gauge field $A_\mu$, where each point is a value for such field, and where two points related by a gauge transformation are said to be on the same  \emph{gauge orbit}. At each orbit, it is associated a value of $\omega$, also two gauge orbits never intersect. To avoid the divergence, we need to impose a direction in the integration-space such that only one representative will be chosen for each gauge orbit. This is equivalent to impose a gauge condition at the beginning, in practice then we set
+\begin{equation}
+\label{eq: general gauge-fixing}
+    G^a(A_\mu) := 0,    
+\end{equation}
+where $G^a$ is called a \emph{gauge-fixing function}, which is an arbitrary function that chooses each gauge orbit only one time. In this way, we do not have any more a redundancy, and thus by integrating on the curve $G^a(A_\mu)$ we do not have infinitely many equivalent elements, but we integrate only on the representatives of each orbit. Just to be clear, the index $a$ refers to the group's elements, in other words, $a \in \{1,\dots,N\}$, where $N$ is the dimension of the gauge group $G$. If the theory is Abelian, then $N = 1$ and we can omit the gauge index. Having said this, we define 
+\begin{equation}
+\label{eq: inverse Delta function F-P quantization}
+    \Delta_G^{-1}[A_\mu] = \int \pathd U\,\delta[G^a(A_\mu^U)],\quad U = e^{i\omega^a(x)T^a},
+\end{equation}
+where $U$ is an element of the gauge group, and $A_\mu^U$ is the transformed field
+\begin{equation}
+    A_\mu^U = UA_\mu U^\dg - iU\p_\mu U^\dg.
+\end{equation}
+The Dirac's delta in \eqref{eq: inverse Delta function F-P quantization} is to impose \eqref{eq: general gauge-fixing} and tells us that the choice on the orbit is not relevant. We observe that \eqref{eq: inverse Delta function F-P quantization} is gauge-invariant since if we consider $A' = (A^U)'$, we have 
+\begin{equation}
+    \Delta_G^{-1}[A_\mu'] = \int \pathd U\,\delta[G^a(A_\mu^{\prime U})] =  \int \pathd U\,\delta[G^a(A_\mu^{U'U})],
+\end{equation}
+but the product of two elements of a group is itself an element of the group, and since we are integrating over all the elements we can impose $U'U = U''$ and $\pathd U = \pathd U''$, thus by renaming $U'' \to U$, we obtain 
+\begin{equation}
+    \Delta_G^{-1}[A_\mu'] = \Delta_G^{-1}[A_\mu'],\quad \forall A',A,
+\end{equation}
+where $A'$ and $A$ are connected by a gauge transformation. Now, supposing that $G^a$ is a function of $U$, we can do the following change of variables:
+\begin{equation}
+    U \to G^a : \pathd U = \pathd G^a\,\det\bigg\{\frac{\delta U}{\delta G^a}\bigg\} \equiv \pathd G^a\,\bigg|\frac{\delta U}{\delta G^a}\bigg|;
+\end{equation}
+and thus obtaining 
+\begin{equation}
+    \Delta_G^{-1}[A_\mu] = \int \pathd G^a\,\bigg|\frac{\delta U}{\delta G^a}\bigg|\delta[G^a] = \bigg|\frac{\delta U}{\delta G^a}\bigg|\bigg|_{G^a = 0}.
+\end{equation}
+Therefore, we also have 
+\begin{equation}
+\label{eq: Delta function F-P quantization}
+    \Delta_G[A_\mu] = \bigg|\frac{\delta G^a}{\delta U}\bigg|\bigg|_{G^a = 0} = \bigg|\frac{\delta G^a}{\delta \omega^b}\bigg|\bigg|_{G^a = 0},
+\end{equation}
+since $U$ only depends on the transformation's parameters $\omega$, while the generators $T^a$ are fixed. 
+
+All of this is useful since we can use the fact that $\Delta_G[A_\mu]\Delta_{G}^{-1}[A_\mu] = 1$ to rewrite the ill-defined partition function in question as 
+\begin{equation}
+    \begin{split}
+        \PF &= \int \pathd A_\mu\,\Delta_G^{-1}[A_\mu]\Delta_G[A_\mu]e^{iS_{\rem{YM}}[A_\mu]} \\
+        &= \int \pathd A_\mu\int \pathd U\,\delta[G^a(A_\mu^U)]\Delta_G[A_\mu]e^{iS_{\rem{YM}}[A_\mu]} \\
+        &= \int \pathd U\int \pathd A_\mu\,\delta[G^a(A_\mu^U)]\bigg|\frac{\delta G^a}{\delta \omega^b}\bigg|\bigg|_{G^a = 0}e^{iS_{\rem{YM}}[A_\mu]},
+    \end{split}
+\end{equation}
+where the integrand does not depend on the particular group's element $U$, but it is the same for every $U$. Therefore, since we are dealing with compact groups whose dimension is finite, we can define the integral over the group's elements as a normalization $\norm = \int \pathd U$, thus having 
+\begin{equation}
+    \PF = \norm\int \pathd A_\mu\,\delta[G^a(A_\mu)]\bigg|\frac{\delta G^a}{\delta \omega^b}\bigg|\bigg|_{G^a = 0}e^{iS_{\rem{YM}}[A_\mu]}.
+\end{equation}
+Since the choice of $G^a{A_\mu}$ is arbitrary, with the only requirement that it selects a representative, we can write 
+\begin{equation}
+    G^a[A_\mu] := \xi^a(x),
+\end{equation}
+where $\xi^a(x)$ are constant functions with respect to $A_\mu$, which is equivalent to \eqref{eq: general gauge-fixing}. Additionally, we can also decide to mediate over the $\xi^a$ functions with a Gaussian weight without changing the physics that we are describing since we are still selecting a single representative for each orbit. In this way, we have 
+\begin{equation}
+    \begin{split}
+    \PF &= \norm \int d^N\xi^a\int \pathd A_\mu\,\bigg|\frac{\delta G^a}{\delta \omega^b}\bigg|\bigg|_{G^a = 0}\delta[G^a(A_\mu) - \xi^a] \\
+    &\times \exp{\bigg\{iS_{\rem{YM}}[A_\mu] -\frac{i\lambda}{2}\int d^4x\,\xi^a\xi^a\bigg\}} \\ 
+    &= \norm \int \pathd A_\mu\,\bigg|\frac{\delta G^a}{\delta \omega^b}\bigg|\bigg|_{G^a = 0}\exp{\bigg\{\int d^4x\,\bigg(iS_{\rem{YM}}[A_\mu] - \frac{i\lambda}{2}G^aG^a\bigg)\bigg\}},
+    \end{split}
+\end{equation}
+we can then make the Lorentz-invariant gauge choice 
+\begin{equation}
+    G^a[A_\mu] := \p \cdot A^a,
+\end{equation}
+and obtain 
+\begin{equation}
+    \PF = \norm \int \pathd A_\mu\,\bigg|\frac{\delta G^a}{\delta \omega^b}\bigg|\bigg|_{G^a = 0}\exp{\bigg\{\int d^4x\,\bigg(iS_{\rem{M}}[A_\mu] - \frac{i\lambda}{2}(\p \cdot A^a)^2\bigg)\bigg\}},
+\end{equation}
+where $S_{\rem{YM,\,Abelian}} \equiv S_{\rem{M}}$. To continue with the solution for $\PF$, we need to distinguish between the case of an Abelian and a non-Abelian theory. This is because the determinant in the latter equation is 
+\begin{equation}
+    \frac{\delta G^a}{\delta U} = \frac{\delta G^a}{\delta \omega ^b} = \frac{\p(\delta A_\mu^a)}{\delta \omega^b},
+\end{equation}
+but $\delta A_\mu^a$ depends on the group's nature. 
+
+\paragraph{Abelian theory.} For an Abelian theory that has $\group{U}{1}$ as the gauge group, we have that $N = 1$ and $f^{abc} = 0$. By making imposing the Lorenz's gauge, which implies 
+\begin{equation}
+    G^a = \p^\mu A_\mu^{\prime a} = \p^\mu(A_\mu^a + \p_\mu\omega^a),
+\end{equation}
+we see that $\delta A_\mu^a = \p_\mu \omega^a$. Therefore, we have 
+\begin{equation}
+    \frac{\delta G^a}{\delta \omega ^b} = \p_\mu \p^\mu \equiv \square,
+\end{equation}
+which does not depend on the field $A_\mu$. Hence, $\Delta_G = \det{(\square)}$ is a number which can be factorized out of the integral over $A_\mu$, yielding to 
+\begin{equation}
+    \PF_{\rem{Abelian}} = \norm'\int \pathd A_\mu\,\exp{\bigg\{iS_{\rem{M}}[A_\mu] - \frac{i\lambda}{2}\int d^4x\,(\p \cdot A)^2\bigg\}},
+\end{equation}
+which is exactly the starting point for the Gupta-Bleuler quantization process that we introduced in \eqref{eq: Lagrangian for G-B quantization}. 
+
+\paragraph{Non-Abelian theory.} For a non-Abelian theory, we have that $N \neq 1$ and $f^{abc} \neq 0$. In fact, in this case the variation of the gauge field is 
+\begin{equation}
+    \delta A_\mu^a = D_\mu \omega^a = \p_\mu \omega^a + i\comm{\omega}{A_\mu} = \p_\mu \omega^a - f^{abc}\omega^b A_\mu^c,
+\end{equation}
+which implies that $\delta G^a = \p_\mu(\delta A^{\mu a}) = \square \omega^a - f^{bca}\p_\mu(\omega^b A^{\mu c})$, and therefore 
+\begin{equation}
+    \begin{split}
+        \frac{\delta G^a}{\delta \omega^d} = \square \delta^{ad} - \p_\mu(f^{bca}\delta^{bd}A^{\mu c}) = \square \delta^{ad} - \p_\mu(f^{dca}A^{\mu c}) \equiv \fan{O}^a_d.
+    \end{split}
+\end{equation}
+From the latter expression, we can observe that now $\Delta_G$ depends on the field $A_\mu$, and we can not factorize it any more. Hence, we write 
+\begin{equation}
+    \begin{split}
+        \PF_{\rem{non-Abelian}} &= \norm \int \pathd A_\mu\,\det{[\p^\mu(\p_\mu\delta^{ad} - f^{dca}A^{\mu c})]} \\
+        &\times \exp{\bigg\{iS_{\rem{M}} - \frac{i\lambda}{2}\int d^4x\,(\p \cdot A)^2\bigg\}}.
+    \end{split}
+\end{equation}
+The determinant that appears in the latter equation can be rewritten in a more convenient way. To do this, we recall that for c-numbers we have found that 
+\begin{equation}
+    \int d^4z\,d^4\b{z}\,e^{-\b{z}Az} \propto \frac{1}{\det{A}},
+\end{equation}
+while for G-numbers we have found that 
+\begin{equation}
+    \int d^4\eta\,d^4\b{\eta}\,e^{-\b{\eta}A\eta} \propto \det{A}.
+\end{equation}
+Therefore, we can introduce the Grassmann variables $c^a(x)$ and $\b{c}^a(x)$ in order to write the partition function for a non-Abelian theory as 
+\begin{equation}
+    \begin{split}
+        \PF_{\rem{non-Abelian}} &= \int \pathd A_\mu\,\pathd c_a\,\pathd \b{c}_a\, \exp{\bigg\{iS_{\rem{YM}}[A_\mu] - \frac{i\lambda}{2}\int d^4x\,(\p \cdot A)^2\bigg\}} \\
+        &\times \exp{\{i\b{c}^a\fan{O}^a_d c^d\}}.
+    \end{split}
+\end{equation} 
+We can then integrate by parts after making explicit the second exponential, thus obtaining
+\begin{equation}
+    \begin{split}
+        \PF_{\rem{non-Abelian}} &= \int \pathd A_\mu\,\pathd c_a\,\pathd \b{c}_a\,\exp{\bigg\{iS_{\rem{YM}}[A_\mu] - \frac{i\lambda}{2}\int d^4x\,(\p \cdot A)^2} \\
+        &- \p_\mu\b{c}^a\p^\mu c^a + \p_\mu \b{c}^ac^df^{bca}A^{\mu c}\bigg\} \\
+        &= \int \pathd A_\mu\,\pathd c_a\,\pathd \b{c}_a\,\exp{\bigg\{-\frac{i}{2}\tr{F_{\mu\nu}F^{\mu\nu}} - \frac{i\lambda}{2}\int d^4x\,(\p \cdot A)^2} \\
+        &- \p_\mu\b{c}^a\p^\mu c^a + \p_\mu \b{c}^ac^df^{bca}A^{\mu c}\bigg\}
+    \end{split}
+\end{equation}
+The partition function that we have obtained describes a field theory where the dynamical fields are the gauge fields $A_\mu$, but that contains also the fields $c^a$. From the point of view of the Lorentz group they are scalars, since they do not carry a Lorentz's index, but they have the peculiar characteristic of being anti-commuting variables, thus satisfying the ``incorrect'' statistic, which is the Fermi-Dirac statistic. Moreover, we can see that the normalization of the kinetic term in $\PF_{\rem{non-Abelian}}$ is wrong because of the minus sign in front of it. The fields $c^a$ and $\b{c}^a$ are then anti-commuting complex scalar fields called the \emph{ghost fields of Faddeev-Popov}, or more simply \emph{ghosts}. The process that we have followed is in fact called the \emph{Faddeev-Popov quantization}. As the name suggests, the ghosts do not correspond to physical particles, and they do not exist as physical states in the asymptotic limit. However, they appear in loops of Feynman's diagrams and are essential to quantize Yang-Mill's theory. A hypothetical process that contains them should have vanishing amplitude. 
+\begin{ex}
+    To understand the contribution of the ghosts, we can consider a $\phi^3$ Yukawa's theory...
+\end{ex}
+
+\subsection{Photon's propagator}
+Considering the free partition function of $A_\mu$ for the Abelian theory, we can add the source term $J_\mu A^\mu$ in order to obtain 
+\begin{equation}
+    \PF_{0,\rem{Abelian}}[J^\mu] = \norm'\int \pathd A_\mu\,\exp{\bigg\{iS_{\rem{M}}[A_\mu] - \frac{i\lambda}{2}\vmedio{(\p \cdot A)^2}_x + \vmedio{J_\mu A^\mu}_x\bigg\}},
+\end{equation}
+and we focus on computing the integral 
+\begin{equation}
+    I \equiv iS_{\rem{M}}[A_\mu] - \frac{i\lambda}{2}\vmedio{(\p \cdot A)^2}_x + \vmedio{J_\mu A^\mu}_x.
+\end{equation}
+Going in momentum-space, this is 
+\begin{equation}
+    \begin{split}
+        I &= i\int d^4x\,\bigg[-\frac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{\lambda}{2}(\p \cdot A)^2 + J_\mu A^\mu\bigg] \\
+        &= \int d^4x\,\frac{d^4k}{(2\pi)^4}\frac{d^4k'}{(2\pi)^4}\,e^{-i(k + k')x}\bigg\{-\frac{1}{2}[-ik_\mu'\t{A}_\nu(k') + ik_\nu'\t{A}_\mu(k')] \\
+        &-\frac{\lambda}{2}[-ik_\mu'\t{A}^\nu(k)][-ik_\nu\t{A}^\mu(k)] + \frac{1}{2}[\t{J}_\mu(k')\t{A}^\mu(k) + \t{A}^\mu(k')\t{J}_\mu(k)]\bigg\} \\
+        &= \int d^4k\,\bigg\{-\frac{1}{2}[-k^2\t{A}_\nu(-k)\t{A}^\nu(k) - k_\mu k_\nu \t{A}^\mu(-k)\t{A}^\nu(k) \\
+        &- \lambda k_\mu k_\nu \t{A}^\mu(-k)\t{A}^\nu(k) - \t{J}_\mu(-k)\t{A}^\mu(k) - \t{A}_\mu(-k)\t{J}^\mu(k)]\bigg\} \\
+        &= -\frac{1}{2}\int d^4x\,\{\t{A}_\mu(-k)[k^2\eta^{\mu\nu} - (1 + \lambda)k^\mu k^\nu]\t{A}_\nu(k) \\
+        &- \t{J}_\mu(-k)\t{A}^\mu(k) - \t{A}_\mu(-k)\t{J}^\mu(k)\} \\
+        &= -\frac{1}{2}\int d^4x\,\{[\t{A}_\mu(-k) - \t{J}_\rho(-k)(K^{-1})^\rho_\mu]K^{\mu\nu}[\t{A}_\nu(k) - (K^{-1})^\sigma_\nu\t{J}_\sigma(k)] \\
+        &- \t{J}_\rho(-k)(K^{-1})^{\rho\sigma}\t{J}_\sigma(k)\},
+    \end{split}
+\end{equation}
+where we have defined the kinetic operator as 
+\begin{equation}
+    K_{\mu\nu} \equiv k^2\eta_{\mu\nu} - (1 + \lambda)k_\mu k_\nu.
+\end{equation}
+To find its inverse, we can suppose that its structure is 
+\begin{equation}
+    (K^{-1})^{\rho\sigma} := A(k^2)\eta^{\rho\sigma} + B(k^2)k^\rho k^\sigma,
+\end{equation}
+so that $K_{\mu\nu}(K^{-1})^{\nu\sigma} = \delta^\sigma_\mu$. Therefore, we have 
+\begin{equation}
+    \begin{split}
+        \delta^\sigma_\mu &= [k^2\eta_{\mu\nu} - (1 + \lambda)k_\mu k_\nu][A(k^2)\eta^{\nu\sigma} + B(k^2)k^\nu k^\sigma] \\
+        &= k^2 A\delta^\sigma_\mu + Bk^2k_\mu k^\sigma - (1 + \lambda)A k_\mu k^\sigma - (1 + \lambda)B k^2 k_\mu k^\sigma,
+    \end{split}
+\end{equation}
+which holds if and only if 
+\begin{equation}
+    \begin{cases}
+        k^2 A = 1 \\
+        Bk^2 - (1 + \lambda)(A + Bk^2) = 0,
+    \end{cases}
+\end{equation}
+which is equivalent to 
+\begin{equation}
+    \begin{cases}
+        A = \dfrac{1}{k^2} \\[2ex] \\
+        B = -\frac{(1 + \lambda^{-1})}{k^4}
+    \end{cases}.
+\end{equation}
+Using the latter result, we find that the kinetic operator in momentum-space, apart from a $-i$ factor, is the Maxwell's propagator for the photon, namely
+\begin{equation}
+    \t{K}_{\mu\nu} \equiv -i\t{G}_{\mu\nu}(k) = -\frac{i}{k^2}\bigg[\eta_{\mu\nu} - (1 + \lambda^{-1})\frac{k_\mu k_\nu}{k^2}\bigg].
+\end{equation}
+
+
+
+
+% The QED's Lagrangian is 
+% \begin{equation}
+%     \begin{split}
+%         \Lag_{\rem{QED}} &= -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{\lambda}{2}(\p \cdot A)^2 + \b{\psi}(i\sl{D} - m)\psi \\
+%         &= -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{\lambda}{2}(\p \cdot A)^2 + \b{\psi}(i\sl{\p} - m)\psi + A_\mu\b{\psi}\gamma^\mu\psi,
+%     \end{split}
+% \end{equation}
+% where the first two terms describes Maxwell's free theory, the third one describes Dirac's free theory, and the last one describes the electro-magnetic interaction between photons and fermions. 
