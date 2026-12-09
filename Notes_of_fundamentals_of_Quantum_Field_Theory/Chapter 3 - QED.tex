@@ -663,8 +663,28 @@ We can then integrate by parts after making explicit the second exponential, thu
 \end{equation}
 The partition function that we have obtained describes a field theory where the dynamical fields are the gauge fields $A_\mu$, but that contains also the fields $c^a$. From the point of view of the Lorentz group they are scalars, since they do not carry a Lorentz's index, but they have the peculiar characteristic of being anti-commuting variables, thus satisfying the ``incorrect'' statistic, which is the Fermi-Dirac statistic. Moreover, we can see that the normalization of the kinetic term in $\PF_{\rem{non-Abelian}}$ is wrong because of the minus sign in front of it. The fields $c^a$ and $\b{c}^a$ are then anti-commuting complex scalar fields called the \emph{ghost fields of Faddeev-Popov}, or more simply \emph{ghosts}. The process that we have followed is in fact called the \emph{Faddeev-Popov quantization}. As the name suggests, the ghosts do not correspond to physical particles, and they do not exist as physical states in the asymptotic limit. However, they appear in loops of Feynman's diagrams and are essential to quantize Yang-Mill's theory. A hypothetical process that contains them should have vanishing amplitude. 
 \begin{ex}
-    To understand the contribution of the ghosts, we can consider a $\phi^3$ Yukawa's theory...
+    To understand the contribution of the ghosts, we can consider a $\phi^3$ theory and Yukawa's theory, in particular the Feynman's diagrams
+    \begin{equation}
+        +FD.
+    \end{equation}
+    The fermionic loop with $n$ external legs is proportional to
+    \begin{equation}
+        \prod_{i=1}^n\int d^4y_i\,\mybrakett{0}{\TO{\phi_1\cdots\phi_n\phi_{y_1}\b{\psi}_{y_1}\psi_{y_1}\cdots\phi_{y_n}\b{\psi}_{y_n}\psi_{y_n}}}{0},
+    \end{equation}
+    similarly the bosonic loop with $n$ external legs is proportional to
+    \begin{equation}
+        \prod_{i=1}^n\int d^4y_i\,\mybrakett{0}{\TO{\phi_1\cdots\phi_n\phi_{y_1}\phi_{y_1}\phi_{y_1}\cdots\phi_{y_n}\phi_{y_n}\phi_{y_n}}}{0},
+    \end{equation}
+    whose respective contractions are schematically
+    \begin{equation}
+        \wick{\c1 \phi_1 \c2 \phi_2\cdots \c3 \phi_n \c1 \phi_{y_1} \c4 {\b{\psi}_{y_1}} \c5 \psi_{y_1} \c2 \phi_{y_2} \c5 {\b{\psi}_{y_2}}\psi_{y_2}\cdots\phi_{y_{n - 1}}\b{\psi}_{y_{n - 1}} \c1 \psi_{y_{n - 1}} \c3 \phi_{y_n} \c1 {\b{\psi}_{y_n}} \c4 \psi_{y_n}},
+    \end{equation}
+    \begin{equation}
+        \wick{\c1 \phi_1 \c2 \phi_2\cdots \c3 \phi_n \c1 \phi_{y_1} \c4 \phi_{y_1} \c5 \phi_{y_1} \c2 \phi_{y_2} \c4 \phi_{y_2} \phi_{y_2}\cdots\phi_{y_{n - 1}}\phi_{y_{n - 1}} \c1 \phi_{y_{n - 1}} \c3 \phi_{y_n} \c1 \phi_{y_n} \c5 \phi_{y_n}}.
+    \end{equation}
+    In the case of $\phi^3$, the fields can be rearranged in any way while still no difference in sign, however in the case of Yukawa's theory, changing the order of the fermionic fields results in minus signs. Therefore, we can observe that fermionic loops have associated to them a minus sign with respect to their bosonic counterpart: there is a relative sign between the two theories.
 \end{ex}
+Looking at the latter example, we can extend the reasoning to theories where gauge fields appear in loops and similar theories where ghosts appear in loops, where the latter create a sign difference since ghosts satisfy the fermionic statistic. However, the ghosts' role is to cancel all the non-physical polarizations of the gauge fields. We can also see the analogy with the Faddeev-Popov quantization. In fact, we started from the Yang-Mills's partition function distinguishing between Abelian and non-Abelian groups, and we can see the results obtained as two faces of the same coin. The final objective of both theories is to quantize the gauge field $A_\mu$, and to do this, each with its methods, they have to remove non-physical polarizations. 
 
 \subsection{Photon's propagator}
 Considering the free partition function of $A_\mu$ for the Abelian theory, we can add the source term $J_\mu A^\mu$ in order to obtain 
