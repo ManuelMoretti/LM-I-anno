@@ -734,23 +734,116 @@ which holds if and only if
 which is equivalent to 
 \begin{equation}
     \begin{cases}
-        A = \dfrac{1}{k^2} \\[2ex] \\
-        B = -\frac{(1 + \lambda^{-1})}{k^4}
+        A = \dfrac{1}{k^2} \\[2ex]
+        B = -\dfrac{(1 + \lambda^{-1})}{k^4}
     \end{cases}.
 \end{equation}
 Using the latter result, we find that the kinetic operator in momentum-space, apart from a $-i$ factor, is the Maxwell's propagator for the photon, namely
 \begin{equation}
     \t{K}_{\mu\nu} \equiv -i\t{G}_{\mu\nu}(k) = -\frac{i}{k^2}\bigg[\eta_{\mu\nu} - (1 + \lambda^{-1})\frac{k_\mu k_\nu}{k^2}\bigg].
 \end{equation}
+The QED's Lagrangian is 
+\begin{equation}
+    \begin{split}
+        \Lag_{\rem{QED}} &= -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{\lambda}{2}(\p \cdot A)^2 + \b{\psi}(i\sl{D} - m)\psi \\
+        &= -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{\lambda}{2}(\p \cdot A)^2 + \b{\psi}(i\sl{\p} - m)\psi - eA_\mu\b{\psi}\gamma^\mu\psi,
+    \end{split}
+\end{equation}
+where the first two terms describes Maxwell's free theory, the third one describes Dirac's free theory, and the last one describes the electro-magnetic interaction between photons and fermions. The Feynman's rules for this theory include the rules previously seen in Yukawa's theory for fermions, but now instead of scalar fields we have vector fields that interact with fermions, in particular:
+\begin{enumerate}
+    \item for every incoming photon, we associate $\epsilon_\mu^{(\lambda)}(p)$;
+    \item for every outgoing photon, we associate $\epsilon_\mu^{(\lambda)*}(p)$.
+\end{enumerate}
+Additionally, we need to determine the weight associated to each QED vertex. To do this, we consider 
+\begin{equation}
+    \mybrakett{\Omega}{\TO{A_\mu(x_1)\psi(x_2)\b{\psi}(x_3)}}{\Omega},
+\end{equation}
+which, using Gell-Mann--Low's formula and doing the Wick contractions (in this case they are forced), becomes
+\begin{multline}
+    \mybrakett{0}{\TO{\wick{ \c2 A_\mu(x_1) \c3 \psi_\alpha(x_2) \c4 {\b{\psi}}_\beta(x_3)(-i)\int d^4y\, \c2 A_\rho(y) \c3 {\b{\psi}}_\gamma(y)(\gamma^\rho)_{\gamma\delta} \c4 \psi_\delta(y)}}}{0} = \\
+    = \int d^4y\,(-i)\Delta_{\mu\rho}(x_1 - y)S_{\alpha\gamma}(y - x_2)S_{\delta\beta}(x_3 - y)(\gamma^\rho)_{\gamma\delta}.
+\end{multline}
+Therefore, to each QED vertex we need to associate $-i(\gamma^\mu)_{\alpha\beta}$, and glue the vertex to the three external legs using the spinor indices.
 
-
-
-
-% The QED's Lagrangian is 
+We can arrive at the same conclusion from the path integral. The generating functional in this case is 
+\begin{equation}
+    \PF[J_\mu,\eta,\b{\eta}] = \frac{\int \pathd A_\mu\,\pathd \psi\,\pathd\b{\psi}\,e^{iS_{\rem{QED}} + i\vmedio{J_\mu A^\mu}_x + i\vmedio{\b{\eta}\psi} + i\vmedio{\b{\psi}\eta}_x}}{\int \pathd A_\mu\,\pathd \psi\,\pathd\b{\psi}\,e^{iS_{0,\rem{QED}}}},
+\end{equation}
+where $S_{0,\rem{QED}}$ is the free QED Lagrangian 
+\begin{equation}
+    S_{0,\rem{QED}} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{\lambda}{2}(\p \cdot A)^2 + \b{\psi}(i\sl{\p} - m)\psi.
+\end{equation}
+% So, dropping the integral denominator integral for the moment, we have 
 % \begin{equation}
 %     \begin{split}
-%         \Lag_{\rem{QED}} &= -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{\lambda}{2}(\p \cdot A)^2 + \b{\psi}(i\sl{D} - m)\psi \\
-%         &= -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{\lambda}{2}(\p \cdot A)^2 + \b{\psi}(i\sl{\p} - m)\psi + A_\mu\b{\psi}\gamma^\mu\psi,
+%         (-i)^2i\frac{\delta^3}{\delta J^\mu(x_1)\delta\eta_\beta(x_3)\delta\b{\eta}_\alpha(x_2)}\PF = 
 %     \end{split}
 % \end{equation}
-% where the first two terms describes Maxwell's free theory, the third one describes Dirac's free theory, and the last one describes the electro-magnetic interaction between photons and fermions. 
+The Green's function can be obtained through functional derivatives with respect to the sources. As an example, for the bosonic field we have 
+\begin{equation}
+    \mybrakett{\Omega}{\TO{A_\mu(x)}}{\Omega} = \frac{1}{i} \frac{\delta \PF}{\delta J^\mu(x)} \bigg|_{J,\eta,\bar{\eta} = 0}.
+\end{equation}
+We can express the generating functional in terms of its form for the free theory as
+\begin{equation}
+    \PF[J_\mu,\eta,\bar{\eta}] = \exp\bigg\{ -ie\int d^4x\, \frac{\delta}{\delta J_\mu(x)} \frac{\delta}{\delta\eta_\alpha(x)} (\gamma^\mu)_{\alpha\beta} \frac{\delta}{\delta\bar{\eta}_\beta(x)}\bigg\} \PF_0[J_\mu,\eta,\bar{\eta}].
+\end{equation}
+Since the free theory is Gaussian, the integrals can be computed separately. The result factorizes in a bosonic and a fermionic contribution
+\begin{equation}
+    Z_0[J_\mu,\eta,\bar{\eta}] = Z_0[J_\mu]Z_0[\eta,\bar{\eta}],
+\end{equation}
+where
+\begin{equation}
+    Z_0[J_\mu] = \exp\bigg\{-\frac{1}{2}\int d^4x\,d^4y\,J^\mu(x)\Delta_{\mu\nu}(x-y)J^\nu(y)\bigg\}
+\end{equation}
+\begin{equation}
+    Z_0[\eta,\bar{\eta}] = \exp\bigg\{-\int d^4x\,d^4y\, \bar{\eta}(x)S(x-y)\eta(y) \bigg\}.
+\end{equation}
+To find the vertex contribution, we can consider the expansion at first order in $e$ the exponential of $\PF[J_\mu,\eta,\b{\eta}]$, this is 
+\begin{multline}
+    -ie\int d^4x\, \frac{\delta}{\delta J_\mu(x)} \frac{\delta}{\delta\eta_\alpha(x)} (\gamma^\mu)_{\alpha\beta} \frac{\delta}{\delta\bar{\eta}_\beta(x)} = \\
+    = -ie\vmedio{(-1)\Delta_{\mu\nu}(x - y)J^\nu(y)(-1)^3\b{\eta}_\gamma(z)S_{\gamma\alpha}(z - x)(\gamma^\mu)_{\alpha\beta} \times {} \\
+    \times [(-1)\Delta_{\mu\nu}(x - y)J^\nu(y)(-1)S_{\beta\alpha}(x - x) + {} \\
+    + (-1)^2S_{\beta\delta}(x - w)\eta_{\delta}(w)]}_{xyzw},
+\end{multline}
+where we can see that the term coming from the derivative with respect to $\b{\eta}$, namely 
+\begin{multline}
+    -ie\vmedio{(-1)\Delta_{\mu\nu}(x - y)J^\nu(y)(-1)^3\b{\eta}_\gamma(z)S_{\gamma\alpha}(z - x)(\gamma^\mu)_{\alpha\beta} \times {} \\
+    \times (-1)\Delta_{\mu\nu}(x - y)J^\nu(y)(-1)S_{\beta\alpha}(x - x)}_{xyzw} = \\
+    = +FD,
+\end{multline}
+is not really of our interest. We could in principle derive the Feynman rules from this diagram, however, it is more convenient to derive them from the second term. Therefore, we consider
+\begin{multline}
+    -ie\vmedio{(-1)\Delta_{\mu\nu}(x - y)J^\nu(y)(-1)^3\b{\eta}_\gamma(z)S_{\gamma\alpha}(z - x)(\gamma^\mu)_{\alpha\beta} \times {} \\
+    \times (-1)^2S_{\beta\delta}(x - w)\eta_{\delta}(w)}_{xyzw}
+\end{multline}
+from which we can compute the following Green's function 
+\begin{equation}
+    \begin{split}
+        G^{(3)}(x) &= (-i)^2i\frac{\delta^3}{\delta J^\lambda(a)\delta\eta_\rho(b)\delta\b{\eta}_\sigma(c)}\PF[J_\mu,\eta,\b{\eta}]\bigg|_{J,\eta,\b{\eta}=0} \\
+        &= -ie\vmedio{\Delta_{\mu\lambda}(x - a)S_{\sigma \alpha}(c - x)(\gamma^\mu)_{\alpha\beta}S_{\beta\rho}(x - b)}_x \\
+        &= +FD.
+    \end{split}
+\end{equation}
+Thus, considering the amputated Green's function, we can see that the vertex contribution is $-ie\gamma^\mu$. We can now define the QED Feynman's rules in momentum-space:
+\begin{enumerate}
+    \item for each internal and external fermionic line one must associate the fermionic propagator
+    \begin{equation}
+        \t{S}(p) = \frac{i}{\sl{p} - m};
+    \end{equation}
+    \item for each internal and external photonic line one must associate the fermionic propagator
+    \begin{equation}
+        \t{\Delta}_{\mu\nu}(p) = -\frac{i}{p^2}\bigg[\eta_{\mu\nu} - (1 - \lambda^{-1})\frac{p_\mu p_\nu}{p^2}\bigg]:
+    \end{equation}
+    \item for each vertex one must associate the term $(-ie\gamma^\mu)$ and impose conservation of the 4-momentum;
+    \item each diagram must be divided with their symmetry factor;
+    \item every undetermined momentum must be integrated upon.
+\end{enumerate}
+If we would like to compute scattering amplitude, we must amputate all the external legs and:
+\begin{enumerate}
+    \item for each fermion in the initial state associate $u(p)$, while for each fermion in the final state associate $\b{u}(p)$;
+    \item for each anti-fermion in the initial state associate $\b{v}(p)$, while for each anti-fermion in the final state associate $v(p)$;
+    \item for each photon in the initial state associate $\epsilon_\mu^{(\lambda)*}(k)$, while for each photon in the final state associate $\epsilon_\mu^{(\lambda)}(k)$.
+\end{enumerate}
+
+\section{BhaBha scattering}
+...
