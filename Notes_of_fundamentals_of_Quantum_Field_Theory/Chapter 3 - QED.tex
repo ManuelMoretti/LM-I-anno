@@ -845,5 +845,73 @@ If we would like to compute scattering amplitude, we must amputate all the exter
     \item for each photon in the initial state associate $\epsilon_\mu^{(\lambda)*}(k)$, while for each photon in the final state associate $\epsilon_\mu^{(\lambda)}(k)$.
 \end{enumerate}
 
-\section{BhaBha scattering}
-...
+\section{Bhabha scattering}
+\emph{Bhabha scattering} is a $2 \to 2$ scattering process that consist in $e^+ + e^- \to e^+ + e^-$, which we have already seen previously studying Yukawa's theory, even though now we need to account for the new Feynman's rules in QED. There are two channels that make up the scattering amplitude, these are
+\begin{equation}
+    +FD.
+\end{equation}
+The first diagram corresponds to the $s$-channel, while the other corresponds to the $t$-channel. We start by writing the element matrix for the former one using the fermionic line principle. In momentum-space, this is 
+\begin{equation}
+    \rsm_1 = (-i)^2\b{v}(p_2)\gamma^\mu u(p_1)\t{\Delta}{\mu\rho}(p_1 + p_2)\b{u}(p_3)\gamma^\rho v(p_1).
+\end{equation}
+Focusing just on the part of $\t{\Delta}_{\mu\rho}$ that is $\lambda$-dependent, we have 
+\begin{equation}
+    \v{v}(p_2)\gamma^\mu u(p_1)p_\mu p_\nu \b{u}(p_3)\gamma^\rho v(p_4) = \v{v}(p_2)(\sl{p}_2 + \sl{p}_1)u(p_1)\b{u}(p_3)(\sl{p}_3 + \sl{p}_4)v(p_4).
+\end{equation}
+However, since initial and final particles must be physical, therefore on-shell, $u(p)$ and $v(p)$ spinors satisfy Dirac's equations
+\begin{equation}
+    \begin{cases}
+        (\sl{p} - m)u(p) = 0 \\
+        (\sl{p} + m)v(p) = 0
+    \end{cases},
+\end{equation}
+with their adjoint counterpart. Thus, the term in question is identically zero, and consequently the value of $\lambda$ does not affect the final result. Hence, for convenience, we can choose $\lambda := -1$ so that the photon propagator simplifies to 
+\begin{equation}
+    \t{\Delta}_{\mu\rho}(p_1 + p_2) = -\frac{i\eta_{\mu\rho}}{(p_1 + p_2)^2}.
+\end{equation}
+Therefore, the matrix element $\rsm_1$ becomes
+\begin{equation}
+    \rsm_1 = \frac{i}{s}\v{v}(p_2)\gamma^\mu u(p_1)\b{u}(p_3)\gamma_\mu v(p_4),
+\end{equation}
+similarly, $\rsm_2$ is given by 
+\begin{equation}
+    \rsm_2 = \frac{i}{t}\v{u}(p_3)\gamma^\mu u(p_1)\b{v}(p_2)\gamma_\mu v(p_4).
+\end{equation}
+We now check what is the relative sign between $\rsm_1$ and $\rsm_2$. Doing the appropriate contractions, we get 
+\begin{equation}
+    \frac{(-i)^2}{2}\int d^4y\,d^4z\,\mybrakett{0}{\TO{\wick{\c1 {\b{\psi}}_1 \c2 \psi_2 \c3 \psi_3 \c4 {\b{\psi}}_4 A_\mu(y) \c2 {\b{\psi}}(y)\gamma^\mu \c1 \psi(y) A_\rho(z) \c3 {\b{\psi}}(z)\gamma^\rho \c4 \psi(z)}}}{0},
+\end{equation}
+\begin{equation}
+    \frac{(-i)^2}{2}\int d^4y\,d^4z\,\mybrakett{0}{\TO{\wick{\c1 {\b{\psi}}_1 \c2 \psi_2 \c3 \psi_3 \c4 {\b{\psi}}_4 A_\mu(y) \c3 {\b{\psi}}(y)\gamma^\mu \c1 \psi(y) A_\rho(z) \c2 {\b{\psi}}(z)\gamma^\rho \c4 \psi(z)}}}{0},
+\end{equation}
+for $\rsm_1$ and $\rsm_2$ respectively. As we can see, we obtain a relative minus sign, therefore we need to compute $\rsm = \rsm_1 - \rsm_2$, which we need to sum over all initial polarizations and consider its average over all final polarization, namely
+\begin{equation}
+    \frac{1}{4}\nsum_s|\rsm|^2 = \frac{1}{4}\nsum_s(|\rsm_1|^2 + |\rsm_2|^2 - 2\Re{\{\rsm_1^\dg\rsm_2\}}).
+\end{equation}
+We start by computing the first term of the latter expression, namely 
+\begin{equation}
+    \begin{split}
+        \frac{1}{4}\nsum_s|\rsm_1|^2 &= \frac{1}{4s^2}\nsum_s[\v{v}_{\alpha_1}(p_4)(\gamma^\mu)_{\alpha_1\alpha_2}u_{\alpha_2}(p_3)][\b{u}_{\beta_1}(p_1)(\gamma_\mu)_{\beta_1\beta_2}v_{\beta_2}(p_2)] \\
+        &\times [\v{v}_{\gamma_1}(p_2)(\gamma^\rho)_{\gamma_1\gamma_2}u_{\gamma_2}(p_1)][\v{u}_{\delta_1}(p_3)(\gamma_\rho)_{\delta_1\delta_2}v_{\delta_2}(p_4)] \\
+        &= \frac{1}{4s^2}[(\sl{p}_3)_{\alpha_2\delta_1}(\gamma_\rho)_{\delta_1\delta_2}(\sl{p}_4)_{\delta_2\alpha_1}(\gamma^\mu)_{\alpha_1\alpha_2} \\
+        &\times (\sl{p}_2)_{\beta_
+        2\gamma_1}(\gamma^\rho)_{\gamma_1\gamma_2}(\sl{p}_1)_{\gamma_2\beta_1}(\gamma_\mu)_{\beta_1\beta_2}] \\
+        &= \frac{1}{4s^2}\tr{\sl{p}_3\gamma_\rho\sl{p}_4\gamma^\mu}\tr{\sl{p}_2\gamma^\rho\sl{p}_1\gamma_\mu} \\
+        &= \frac{16}{4s^2}[(p_{3\rho}p_4^\mu) - (p_3p_4)\delta^\mu_\rho + p_3^\mu p_{4\rho}][p2^{\rho}p_{1\mu} - (p_1p_2)\delta_\mu^\rho + p_1^\rho p_{2\mu}] \\
+        &= \frac{4}{s^2}[(p_2p_3)(p_4p_1) - (p_1p_2)(p_3p_4) + (p_1p_3)(p_2p_4) \\
+        &- (p_3p_4)(p_1p_2) + 4(p_1p_2)(p_3p_4) - (p_3p_4)(p_1p_2) \\
+        &+ (p_1p_3)(p_2p_4) - (p_1p_2)(p_3p_4) + (p_1p_4)(p_2p_3)] \\
+        &= \frac{8}{s^2}[(p_1p_4)(p_2p_3) + (p_1p_3)(p_2p_4)] \\
+        &= \frac{8}{s^2}\bigg(\frac{u^2}{4} + \frac{t^2}{4}\bigg) \\
+        &= \frac{2(u^2 + t^2)}{s^2},
+    \end{split}
+\end{equation}
+where in the second step we considered the high-energy limit, and so we exploited the relations \eqref{eq: spinor's completeness relations}. Similarly, for the second term we  have 
+\begin{equation}
+    \begin{split}
+        \frac{1}{4}\nsum_s|\rsm_2|^2 &= \frac{1}{4t^2}\nsum_s[\b{u}(p_1)\gamma^\mu u(p_3)][\v{v}(p_4)\gamma_\mu v(p_2)] \\
+        &\times [\b{u}(p_3)\gamma^\rho u(p_1)][\v{v}(p_2)\gamma_\rho v(p_4)] \\
+        &= \frac{1}{4t^2}\tr{\sl{p}_3\gamma^\rho\sl{p}_1\gamma_\mu}\tr{\sl{p}_2\gamma_\rho\sl{p}_4\gamma_\mu} \\
+        &= ...
+    \end{split}
+\end{equation}
