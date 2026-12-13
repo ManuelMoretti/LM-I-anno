@@ -856,7 +856,7 @@ The first diagram corresponds to the $s$-channel, while the other corresponds to
 \end{equation}
 Focusing just on the part of $\t{\Delta}_{\mu\rho}$ that is $\lambda$-dependent, we have 
 \begin{equation}
-    \v{v}(p_2)\gamma^\mu u(p_1)p_\mu p_\nu \b{u}(p_3)\gamma^\rho v(p_4) = \v{v}(p_2)(\sl{p}_2 + \sl{p}_1)u(p_1)\b{u}(p_3)(\sl{p}_3 + \sl{p}_4)v(p_4).
+    \b{v}(p_2)\gamma^\mu u(p_1)p_\mu p_\nu \b{u}(p_3)\gamma^\rho v(p_4) = \b{v}(p_2)(\sl{p}_2 + \sl{p}_1)u(p_1)\b{u}(p_3)(\sl{p}_3 + \sl{p}_4)v(p_4).
 \end{equation}
 However, since initial and final particles must be physical, therefore on-shell, $u(p)$ and $v(p)$ spinors satisfy Dirac's equations
 \begin{equation}
@@ -871,11 +871,11 @@ with their adjoint counterpart. Thus, the term in question is identically zero, 
 \end{equation}
 Therefore, the matrix element $\rsm_1$ becomes
 \begin{equation}
-    \rsm_1 = \frac{i}{s}\v{v}(p_2)\gamma^\mu u(p_1)\b{u}(p_3)\gamma_\mu v(p_4),
+    \rsm_1 = \frac{i}{s}\b{v}(p_2)\gamma^\mu u(p_1)\b{u}(p_3)\gamma_\mu v(p_4),
 \end{equation}
 similarly, $\rsm_2$ is given by 
 \begin{equation}
-    \rsm_2 = \frac{i}{t}\v{u}(p_3)\gamma^\mu u(p_1)\b{v}(p_2)\gamma_\mu v(p_4).
+    \rsm_2 = \frac{i}{t}\b{u}(p_3)\gamma^\mu u(p_1)\b{v}(p_2)\gamma_\mu v(p_4).
 \end{equation}
 We now check what is the relative sign between $\rsm_1$ and $\rsm_2$. Doing the appropriate contractions, we get 
 \begin{equation}
@@ -891,13 +891,13 @@ for $\rsm_1$ and $\rsm_2$ respectively. As we can see, we obtain a relative minu
 We start by computing the first term of the latter expression, namely 
 \begin{equation}
     \begin{split}
-        \frac{1}{4}\nsum_s|\rsm_1|^2 &= \frac{1}{4s^2}\nsum_s[\v{v}_{\alpha_1}(p_4)(\gamma^\mu)_{\alpha_1\alpha_2}u_{\alpha_2}(p_3)][\b{u}_{\beta_1}(p_1)(\gamma_\mu)_{\beta_1\beta_2}v_{\beta_2}(p_2)] \\
-        &\times [\v{v}_{\gamma_1}(p_2)(\gamma^\rho)_{\gamma_1\gamma_2}u_{\gamma_2}(p_1)][\v{u}_{\delta_1}(p_3)(\gamma_\rho)_{\delta_1\delta_2}v_{\delta_2}(p_4)] \\
+        \frac{1}{4}\nsum_s|\rsm_1|^2 &= \frac{1}{4s^2}\nsum_s[\b{v}_{\alpha_1}(p_4)(\gamma^\mu)_{\alpha_1\alpha_2}u_{\alpha_2}(p_3)][\b{u}_{\beta_1}(p_1)(\gamma_\mu)_{\beta_1\beta_2}v_{\beta_2}(p_2)] \\
+        &\times [\b{v}_{\gamma_1}(p_2)(\gamma^\rho)_{\gamma_1\gamma_2}u_{\gamma_2}(p_1)][\b{u}_{\delta_1}(p_3)(\gamma_\rho)_{\delta_1\delta_2}v_{\delta_2}(p_4)] \\
         &= \frac{1}{4s^2}[(\sl{p}_3)_{\alpha_2\delta_1}(\gamma_\rho)_{\delta_1\delta_2}(\sl{p}_4)_{\delta_2\alpha_1}(\gamma^\mu)_{\alpha_1\alpha_2} \\
         &\times (\sl{p}_2)_{\beta_
         2\gamma_1}(\gamma^\rho)_{\gamma_1\gamma_2}(\sl{p}_1)_{\gamma_2\beta_1}(\gamma_\mu)_{\beta_1\beta_2}] \\
         &= \frac{1}{4s^2}\tr{\sl{p}_3\gamma_\rho\sl{p}_4\gamma^\mu}\tr{\sl{p}_2\gamma^\rho\sl{p}_1\gamma_\mu} \\
-        &= \frac{16}{4s^2}[(p_{3\rho}p_4^\mu) - (p_3p_4)\delta^\mu_\rho + p_3^\mu p_{4\rho}][p2^{\rho}p_{1\mu} - (p_1p_2)\delta_\mu^\rho + p_1^\rho p_{2\mu}] \\
+        &= \frac{16}{4s^2}[(p_{3\rho}p_4^\mu) - (p_3p_4)\delta^\mu_\rho + p_3^\mu p_{4\rho}][p_2^{\rho}p_{1\mu} - (p_1p_2)\delta_\mu^\rho + p_1^\rho p_{2\mu}] \\
         &= \frac{4}{s^2}[(p_2p_3)(p_4p_1) - (p_1p_2)(p_3p_4) + (p_1p_3)(p_2p_4) \\
         &- (p_3p_4)(p_1p_2) + 4(p_1p_2)(p_3p_4) - (p_3p_4)(p_1p_2) \\
         &+ (p_1p_3)(p_2p_4) - (p_1p_2)(p_3p_4) + (p_1p_4)(p_2p_3)] \\
@@ -906,12 +906,179 @@ We start by computing the first term of the latter expression, namely
         &= \frac{2(u^2 + t^2)}{s^2},
     \end{split}
 \end{equation}
-where in the second step we considered the high-energy limit, and so we exploited the relations \eqref{eq: spinor's completeness relations}. Similarly, for the second term we  have 
+where in the second step we considered the high-energy limit, and so we exploited the relations \eqref{eq: spinor's completeness relations}. Similarly, for the second term we have 
 \begin{equation}
     \begin{split}
-        \frac{1}{4}\nsum_s|\rsm_2|^2 &= \frac{1}{4t^2}\nsum_s[\b{u}(p_1)\gamma^\mu u(p_3)][\v{v}(p_4)\gamma_\mu v(p_2)] \\
-        &\times [\b{u}(p_3)\gamma^\rho u(p_1)][\v{v}(p_2)\gamma_\rho v(p_4)] \\
+        \frac{1}{4}\nsum_s|\rsm_2|^2 &= \frac{1}{4t^2}\nsum_s[\b{u}(p_1)\gamma^\mu u(p_3)][\b{v}(p_4)\gamma_\mu v(p_2)] \\
+        &\times [\b{u}(p_3)\gamma^\rho u(p_1)][\b{v}(p_2)\gamma_\rho v(p_4)] \\
         &= \frac{1}{4t^2}\tr{\sl{p}_3\gamma^\rho\sl{p}_1\gamma_\mu}\tr{\sl{p}_2\gamma_\rho\sl{p}_4\gamma_\mu} \\
-        &= ...
+        &= \frac{4}{t^2}[p_{2\rho}p_{4\mu} - (p_2p_4)\eta_{\rho\mu} + p_{2\mu}p_{4\rho}][p_1^\mu p_3^\rho - (p_1p_3)\eta^{\mu\rho} + p_1^\rho p_3^\mu] \\
+        &= \frac{4}{t^2}[(p_1p_3)(p_4p_1) - (p_1p_3)(p_2p_4) + (p_1p_1)(p_3p_4) \\
+        &- (p_1p_3)(p_2p_4) + 4(p_1p_3)(p_2p_4) - (p_1p_3)(p_2p_4) \\
+        &+ (p_1p_2)(p_3p_4) - (p_1p_3)(p_2p_4) + (p_1p_4)(p_2p_3)] \\
+        &= \frac{8}{t^2}[(p_1p_2)(p_3p_4) + (p_1p_4)(p_2p_3)] \\
+        &= \frac{2}{t^2}(s^2 + u^2).
     \end{split}
 \end{equation}
+On the other hand, the mixed term is 
+\begin{equation}
+    \begin{split}
+        \frac{1}{4}\nsum_s\rsm_1^\dg\rsm_2 &= \frac{1}{4st}\nsum_s\b{u}(p_1)v(p_2)\gamma^\mu\b{v}(p_4)\gamma_\mu u(p_3) \\
+        &\times \b{u}(p_3)\gamma^\rho u(p_1)\b{v}(p_2)\gamma_\rho v(p_4) \\
+        &= \frac{1}{4st}\tr{\sl{p}_3\gamma^\rho\sl{p}_1\gamma^\mu\sl{p}_2\gamma_\rho\sl{p}_4\gamma_\mu}.
+    \end{split}
+\end{equation}
+To compute this, we see that the trace obtained is proportional to 
+\begin{equation}
+    \tr{\gamma_\alpha \gamma^\rho \gamma_\beta \gamma^\mu \gamma_\sigma \gamma_\rho \gamma_\tau \gamma_\mu}.
+\end{equation}
+We then consider the product $\gamma^\mu \gamma_\sigma \gamma_\rho \gamma_\tau \gamma_\mu$. In general, a product of five $\gamma$ matrices can be rewritten using the Clifford algebra as 
+\begin{equation}
+    \begin{split}
+        \gamma^\mu \gamma_\alpha \gamma_\beta \gamma_\sigma \gamma_\mu &= -\gamma^\mu\gamma_\alpha\gamma_\beta(\gamma_\mu\gamma_\sigma - 2\eta_{\mu\sigma}) \\
+        &= 2\gamma_\sigma\gamma_\alpha\gamma_\beta - \gamma^\mu\gamma_\alpha(\gamma_\beta\gamma_\mu)\gamma_\sigma \\
+        &= 2\gamma_\sigma\gamma_\alpha\gamma_\beta - \gamma^\mu\gamma_\alpha(-\gamma_\mu\gamma_\beta + 2\eta_{\mu\beta})\gamma_\sigma \\
+        &= 2\gamma_\sigma\gamma_\alpha\gamma_\beta - 2\gamma_\beta\gamma_\alpha\gamma_\sigma + \gamma^\mu(\gamma_\alpha\gamma_\mu)\gamma_\beta\gamma_\sigma \\
+        &= 2\gamma_\sigma\gamma_\alpha\gamma_\beta - 2\gamma_\beta\gamma_\alpha\gamma_\sigma + \gamma^\mu(-\gamma_\mu\gamma_\alpha + 2\eta_{\alpha\mu})\gamma_\sigma \\
+        &= 2\gamma_\sigma\gamma_\alpha\gamma_\beta - 2\gamma_\beta\gamma_\alpha\gamma_\sigma + 2\gamma_\alpha\gamma_\beta\gamma_\sigma - \gamma_\mu\gamma^\mu\gamma_\alpha\gamma_\beta\gamma_\sigma \\
+        &= 2\gamma_\sigma\gamma_\alpha\gamma_\beta - 2\gamma_\beta\gamma_\alpha\gamma_\sigma + 2\gamma_\alpha\gamma_\beta\gamma_\sigma - 4\gamma_\alpha\gamma_\beta\gamma_\sigma \\
+        &= 2\gamma_\sigma\gamma_\alpha\gamma_\beta - 2\acomm{\gamma_\alpha}{\gamma_\beta}\gamma_\sigma \\
+        &= 2\gamma_\sigma\gamma_\alpha\gamma_\beta - 4\eta_{\alpha\beta}\gamma_\sigma \\
+        &= 2\gamma_\sigma\gamma_\alpha\gamma_\beta - 2\gamma_\sigma\eta_{\alpha\beta} \\
+        &= 2\gamma_\sigma\gamma_\alpha\gamma_\beta - 2\gamma_\sigma\gamma_\alpha\gamma_\beta - 2\gamma_\sigma\gamma_\beta\gamma_\alpha \\
+        &= -2\gamma_\sigma\gamma_\beta\gamma_\alpha,
+    \end{split}
+\end{equation}
+where we have also used the property $\gamma_\mu\gamma^\mu = 4$. In this way, we can write 
+\begin{equation}
+    \tr{\gamma_\alpha \gamma^\rho \gamma_\beta \gamma^\mu \gamma_\sigma \gamma_\rho \gamma_\tau \gamma_\mu} = -2\tr{\gamma_\alpha\gamma^\rho\gamma_\beta\gamma_\tau\gamma_\rho\gamma_\sigma}.
+\end{equation}
+Now we can consider fact that 
+\begin{equation}
+    \begin{split}
+        \gamma^\mu\gamma_\alpha\gamma_\beta\gamma_\mu &= \gamma^\mu\gamma_\alpha(2\eta_{\beta\mu} - \gamma_\mu\gamma_\beta) \\
+        &= 2\gamma_\beta\gamma_\alpha - \gamma^\mu\gamma_\alpha\gamma_\mu\gamma_\beta\\
+        &= 2\gamma_\beta\gamma_\alpha - \gamma^\mu(2\eta_{\alpha\mu} - \gamma_\mu\gamma_\alpha)\gamma_\beta \\
+        &= 2\gamma_\beta\gamma_\alpha - 2\gamma_\alpha\gamma_\beta + \gamma^\mu\gamma_\mu\gamma_\alpha\gamma_\beta\\
+        &= 2\gamma_\beta\gamma_\alpha - 2\gamma_\alpha\gamma_\beta \\
+        &= 2\acomm{\gamma_\alpha}{\gamma_\beta} \\
+        &= 4\eta_{\alpha\beta},
+    \end{split}
+\end{equation}
+which allows us to write 
+\begin{equation}
+    -2\tr{\gamma_\alpha\gamma^\rho\gamma_\beta\gamma_\tau\gamma_\rho\gamma_\sigma} = -8\eta_{\beta\tau}\tr{\gamma_\alpha\gamma_\sigma} = -32\eta_{\beta\tau}\eta_{\alpha\sigma},
+\end{equation}
+since 
+\begin{equation}
+    \tr{\gamma_\alpha\gamma_\sigma} = \frac{1}{2}\tr{\gamma_\alpha\gamma_\sigma + \gamma_\sigma\gamma_\alpha} = \eta_{\alpha\sigma}\tr{\IM_4} = 4\eta_{\alpha\sigma}.
+\end{equation}
+Therefore, we have found that 
+\begin{equation}
+    \tr{\gamma_\alpha \gamma^\rho \gamma_\beta \gamma^\mu \gamma_\sigma \gamma_\rho \gamma_\tau \gamma_\mu} = -32\eta_{\beta\tau}\eta_{\alpha\sigma}.
+\end{equation}
+Using the latter result, the mixed term that we were calculating is
+\begin{equation}
+    \begin{split}
+        \frac{1}{4}\nsum_s\rsm_1^\dg\rsm_2 &= -\frac{32}{4st}p_{3\alpha}p_{1\beta}p_{2\sigma}p_{4\tau}\eta_{\beta\tau}\eta_{\alpha\sigma} \\
+        &= -\frac{8}{st}(p_2p_3)(p_1p_4) \\
+        &= -\frac{2u^2}{st},
+    \end{split}
+\end{equation}
+which is a real number. Hence, putting together the result found, we obtain 
+\begin{equation}
+    \frac{1}{4}\nsum_s|\rsm|^2 = \frac{2(s^2 + t^2)}{s^2} + \frac{2(s^2 + u^2)}{t^2} + \frac{2u^2}{st}.
+\end{equation}
+The differential cross-section (integrated over $d\phi$) is 
+\begin{equation}
+    d\sigma = -\frac{\pi s^2}{32}|\rsm|^2\,d(\cos{\theta}),
+\end{equation}
+where $|\v{k}|/|\v{k}'| = 1$ since initial and final particles are the same. To obtain the cross-section, we then need to integrate over $d(\cos{\theta})$, recalling that $u$ and $t$ depend on $\cos{\theta}$. 
+
+\section{Compton scattering}
+\emph{Compton scattering} is another $2 \to 2$ scattering process that consist in $e^- + \gamma \to e^- + \gamma$. Also in this case, there are two channels that make up the scattering amplitude, these are 
+\begin{equation}
+    +FD.
+\end{equation}
+The fermionic contractions are the same for both diagrams, we just need to permute the contraction of the vector fields $A_\mu$, but since they are bosons, the sign does not change. Therefore, we have $\rsm = \rsm_1 + \rsm_2$, with
+\begin{equation}
+    \rsm_1 = \b{u}(p_2)\gamma_\mu(\sl{p} - m)^{-1}\gamma_\mu u(p_1)\epsilon^{\mu}_{(\lambda)}(\v{k}_1)\epsilon^{\nu *}_{(\lambda')}(\v{k}_2),\quad p \equiv k_1 + p_1,
+\end{equation}
+\begin{equation}
+    \rsm_2 = \b{u}(p_2)\gamma_\nu(\sl{p} - m)^{-1}\gamma_\mu u(p_1)\epsilon^{\nu}_{(\lambda)}(\v{k}_1)\epsilon^{\mu *}_{(\lambda')}(\v{k}_2),\quad p \equiv p_1 - k_2,
+\end{equation}
+where $\rsm_2$ is obtained from $\rsm_1$ by simply swapping the indices $\mu$ and $\nu$ of the photons. Therefore, we can write $\rsm$ as 
+\begin{equation}
+    \rsm = \rsm_{\mu\nu}\epsilon^{\mu}_{(\lambda)}(\v{k}_1)\epsilon^{\nu *}_{(\lambda')}(\v{k}_2),
+\end{equation}
+where we have defined 
+\begin{equation}
+    \rsm_{\mu\nu} := \b{u}(p_2)[\gamma_\nu(\sl{p}_1 + \sl{k}_1 - m)^{-1}\gamma_\mu + \gamma_\mu(\sl{p}_1 + \sl{k}_2 - m)^{-1}\gamma_\nu]u(p_1).
+\end{equation}
+We should now ask ourselves if the observable remains gauge-invariant. In QED, the answer is yes, but thanks to the \emph{Ward identity}.
+
+\paragraph{Ward identity.} Consider the gauge transformation $A_\mu(x) \to A_\mu(x) + \p_\mu\alpha(x)$, which in momentum-space is $\t{A}_\mu(k) \to \t{A}_\mu(k) + ik_\mu\t{\alpha}(k)$. This is equivalent to the transformation $\epsilon_\mu^{(\lambda)}(\v{k}) \to \epsilon_{\mu}^{(\lambda)}(\v{k}) - ik_\mu\t{\alpha}(k)$. If we apply this latter transformation to the first photon, we have 
+\begin{equation}
+    \begin{split}
+        \rsm_{\mu\nu}\epsilon^{\mu}_{(\lambda)}(\v{k}_1)\epsilon^{\nu *}_{(\lambda')}(\v{k}_2) &\to \rsm_{\mu\nu}[\epsilon_{\mu}^{(\lambda)}(\v{k}_1) - ik_{1\mu}\t{\alpha}(k_1)]\epsilon^{\nu *}_{(\lambda')}(\v{k}_2) \\
+        &\to \rsm_{\mu\nu}\epsilon^\mu_{(\lambda)}(\v{k}_1)\epsilon^{\nu *}_{(\lambda')}(\v{k}_2) - i\t{\alpha}(k_1)\rsm_{\mu\nu}k_1^\mu\epsilon^{\nu *}_{(\lambda')}(\v{k}_2),
+    \end{split}
+\end{equation}
+which in order to be gauge-invariant, we must prove that $k^\mu_1\rsm_{\mu\nu} = 0$, and, extending the reasoning to the second photon, also that $k_2^\nu\rsm_{\mu\nu} = 0$. Therefore, we explicitly compute 
+\begin{equation}
+    \begin{split}
+        k_1^\mu \rsm_{\mu\nu} &= \b{u}(p_2)[\gamma_\nu(\sl{p}_1 + \sl{k}_1 - m)^{-1}\sl{k}_1 + \sl{k}_1(\sl{p}_1 - \sl{k}_1 - m)^{-1}\gamma_\nu]u(p_1) \\
+        &= \b{u}(p_2)[\gamma_\nu(\sl{p}_1 + \sl{k}_1 - m)^{-1}(\sl{k_1} +\sl{p}_1 -m) + \\
+        &+ (\sl{k}_2 - \sl{p}_1 + m)(\sl{p}_1 - \sl{k}_2 - m)^{-1}\gamma_\nu]u(p_2) \\
+        &= \b{u}(p_2)(\gamma_\nu - \gamma_\nu)u(p_1) \\
+        &= 0,
+    \end{split}
+\end{equation}
+where we in the first step we have added zero through $+ \sl{p_1} - \sl{p_1}$, used the 4-momentum conservation to write $k_1^\mu = p_2^\mu + k_2^\mu - p_1^\mu$, and used the fact that particles are on-shell, so $\sl{p}_iu(p_i) = mu(p_i)$ with $i = \{1,2\}$. The same computation can be done for $k_2^\nu\rsm_{\mu\nu} = 0$, hence proving the Ward identity
+\begin{equation}
+\label{eq: Ward identity}
+    k^\mu\rsm_{\mu\nu} = 0,
+\end{equation}
+and consequently that the probability amplitude is gauge-invariant.
+\smallskip
+
+Having proved this result, we can continue by computing the first term of the probability amplitude. The first steps are 
+\begin{equation}
+    \begin{split}
+        \frac{1}{4}\nsum_{s,\lambda}|\rsm_1|^2 &= \frac{1}{4s^2}\nsum_{s,\lambda}\b{u}(p_1)\gamma_\mu(\sl{p}_1 + \sl{k}_1)\gamma_\nu u(p_2) \\
+        &\times \b{u}(p_2)\gamma_\rho(\sl{p}_1 + \sl{k}_1)\gamma_\sigma u(p_1)\epsilon^{\rho *}_{(\lambda')}(\v{k}_2)\epsilon^\nu_{(\lambda')}(\v{k}_1)\epsilon^{\sigma}_{(\lambda)}(\v{k}_1)\epsilon^{\mu *}_{(\lambda)}(\v{k}_2) \\
+        &= \frac{1}{4s^2}\nsum_\lambda\tr{\sl{p}_1\gamma_\mu(\sl{p}_1 + \sl{k}_1)\gamma_\nu\sl{p}_2\gamma_\rho(\sl{p}_1 + \sl{k}_1)\gamma_\sigma} \\
+        &\times \epsilon^{\rho *}_{(\lambda')}(\v{k}_2)\epsilon^\nu_{(\lambda')}(\v{k}_1)\epsilon^{\sigma}_{(\lambda)}(\v{k}_1)\epsilon^{\mu *}_{(\lambda)}(\v{k}_2).
+    \end{split}
+\end{equation}
+Now, we recall that the sum $\nsum_\lambda$ is done over the physical polarization, in this case $\lambda_1$ and $\lambda_2$, and one could check that it is 
+\begin{equation}
+    \sum_{\lambda = 1}^2\epsilon^{\mu}_{(\lambda)}(\v{k})\epsilon^{\nu *}_{(\lambda)}(\v{k}) = \eta^{\mu\nu} + \frac{k^\mu\b{k}^\nu + \b{k}^\mu k^\nu}{k\b{k}}.
+\end{equation}
+However, the second term on the right-hand side of the latter expression is not Lorentz-invariant because $\b{k}_\mu = (k_0,-\v{k})$ is not a Lorentz vector if $k_\mu = (k_0,\v{k})$ is one. Moreover, if we were to sum over all polarizations, we would have
+\begin{equation}
+\label{eq: completeness relation of polarization vectors}
+    \sum_{\lambda = 0}^3\epsilon^{\mu}_{(\lambda)}(\v{k})\epsilon^{\nu *}_{(\lambda)}(\v{k}) = \eta^{\mu\nu}.
+\end{equation}
+Anyway, the non-Lorentz-invariant term is not really important to determine $|\rsm|^2$, that is because in
+\begin{equation}
+    \begin{split}
+        \frac{1}{4}\nsum_{s,\lambda}|\rsm_1|^2 &= \frac{1}{4}\nsum_{\lambda,\lambda',s}\rsm_{\mu\nu}\rsm_{\rho\sigma}^\dg\epsilon^\mu_{(\lambda)}(\v{k}_1)\epsilon^{\rho *}_{(\lambda)}(\v{k}_1)\epsilon^\nu_{(\lambda')}(\v{k}_2)\epsilon^{\sigma *}_{(\lambda')}(\v{k}_2) \\
+        &= \frac{1}{4}\nsum_{\lambda,\lambda',s}\rsm_{\mu\nu}\rsm_{\rho\sigma}^\dg\bigg(\eta^{\mu\rho} + \frac{k^\mu\b{k}^\rho + \b{k}^\mu k^\rho}{k\b{k}}\bigg) \\
+        &\times \bigg(\eta^{\nu\sigma} + \frac{k^\nu\b{k}^\sigma + \b{k}^\nu k^\sigma}{k\b{k}}\bigg) \\
+        &= \frac{1}{4}\nsum_{\lambda,\lambda',s}\rsm_{\rho\sigma}\rsm_{\rho\sigma}^\dg,
+    \end{split}
+\end{equation}
+we can easily see that the Ward identify \eqref{eq: Ward identity} allows us to remove the non-Lorentz-invariant terms using $k^\mu\rsm_{\mu\nu} = 0$ and $k^\rho\rsm_{\rho\sigma}^\dg = 0$. Therefore, we can continue the computation in the following way using \eqref{eq: completeness relation of polarization vectors} even though we are summing only over physical polarizations. So, we have
+\begin{equation}
+    \begin{split}
+        \frac{1}{4}\nsum_{s,\lambda}|\rsm_1|^2 &= \frac{1}{4s^2}\nsum_\lambda\tr{\sl{p}_1\gamma_\mu(\sl{p}_1 + \sl{k}_1)\gamma_\nu\sl{p}_2\gamma_\rho(\sl{p}_1 + \sl{k}_1)\gamma_\sigma}\eta^{\rho\nu}\eta^{\sigma\mu} \\
+        &= -\frac{2}{4s^2}\tr{\sl{p}_1\gamma_\mu(\sl{p}_1 + \sl{k}_1)\sl{p}_2(\sl{p}_1 + \sl{k}_1)\gamma^\mu} \\
+        &= \frac{1}{s^2}\tr{\sl{p}_1(\sl{p}_1 + \sl{k}_2)\sl{p}_2(\sl{p}_1 + \sl{k}_1)} \\
+        &= \frac{4}{s^2}[p_1(p_1 + k_1)p_2(p_1 + k_1) - (p_1p_2)(p_1 + k_1)(p_1 + k_1)] \\
+        &= \frac{4}{s^2}[2(p_1k_1)(p_2k_2) - 2(p_1p_2)(p_1k_1)] \\
+        &= \frac{2(s^2 + st)}{s^2} \\
+        &= \frac{2(s + t)}{s} \\
+        &= -\frac{2u}{s}.
+    \end{split}
+\end{equation} 
