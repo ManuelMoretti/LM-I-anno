@@ -1,0 +1,108 @@
+\chapter{Standard Model}
++INTRO.
+
+\section{Vacuum state}
+The particles are the quantum fields which are excitations around the vacuum, that in general is the state of minimum energy. Therefore, given a particular Lagrangian, our task is to find the vacuum of the theory. On this, we need to impose some constraints, the two more common are Poincaré invariance and that it should preserve energy. 
+
+We can start from a generic Lagrangian that describes a system made of $N$ scalar fields $\phi_i$, namely
+\begin{eqnarray}
+    \Lag = \sum_{i=1}^N\frac{1}{2}\p_\mu\phi_i\p^\mu\phi_i - V(\phi),
+\end{eqnarray}
+where $V(\phi)$ is a generic potential. The next step is to compute the Hamiltonian 
+\begin{equation}
+    \Ham = \sum_{i=1}^N\frac{1}{2}\pi^\mu\pi_\mu + \frac{1}{2}\nabla\phi_i\nabla\phi_i + V(\phi).
+\end{equation}
+Then, we can suppose that the kinetic term is zero, so $\pi^\mu\pi_\mu = 0$, and impose the constraint $\nabla\phi_i = 0$ since we do not want to have a preferable direction. Hence, the configuration that minimizes the energy is given by the condition 
+\begin{equation}
+    \frac{\p V(\phi)}{\p\phi_i} = 0.
+\end{equation}
+We can write the quantum fields as fluctuations around the vacuum like 
+\begin{equation}
+    \varphi_i = \phi_i - \phi_i^{(0)},
+\end{equation}
+where $\phi_i$ is the field that appears in the Lagrangian, $\phi_i^{(0)} \equiv \vmedio{\phi_i}$ is the \emph{background}, which is constant and an extremum of the potential, and where $\varphi_i$ is the quantum field, which corresponds to the physical particle. We can then expand the potential around the vacuum
+\begin{equation}
+    \begin{split}
+        V(\phi_i) &= V(\phi_i^{(0)}) + \cancelto{0}{\sum_{i=1}^N\frac{\p V}{\p \phi_i}\bigg|_{\phi_i = \phi_i^{(0)}}(\phi_i - \phi_i^{(0)})} \\
+        &+ \frac{1}{2}\sum_{i=1}^N\frac{\p^2 V}{\p \phi_i\p \phi_j}\bigg|_{\substack{\phi_i = \phi_i^{(0)} \\ \phi_j = \phi_j^{(0)}}}(\phi_i - \phi_i^{(0)})(\phi_j - \phi_j^{(0)}) + \cdots \\
+        &= \sum_{n=0}^\infty \frac{1}{n!}\frac{\p^{(n)}V}{\p\phi_{i_1}\cdots\p\phi_{i_n}}\bigg|_{\phi_{i_i} = \phi_{i_i}^{(0)}}(\phi_{i_1} - \phi_{i_1}^{(0)})\cdots (\phi_{i_n} - \phi_{i_n}^{(0)}),
+    \end{split}
+\end{equation}
+and substitute this into the Lagrangian to get 
+\begin{equation}
+    \Lag = \sum_{i=1}^N\frac{1}{2}\p_\mu\varphi_i\p_\mu\varphi_i - \frac{1}{2}\sum_{i,j=1}^N\frac{\p^2V}{\p\phi_i\p\phi_j}\bigg|_{\phi_{i,j} = \phi_{i,j}^{(0)}}\varphi_i\varphi_j + \cdots,
+\end{equation}
+where we can identify the \emph{mass matrix}
+\begin{equation}
+    M^2_{ij}(\phi) \equiv \frac{\p^2V}{\p\phi_i\p\phi_j}\bigg|_{\phi_{i,j} = \phi_{i,j}^{(0)}},
+\end{equation}
+whose eigenvectors and eigenvalues, after being diagonalized, correspond to the physical particles and their masses, respectively. 
+
+As a first example, we can consider the $\phi^4$-theory Lagrangian for a scalar field $\phi$, namely
+\begin{equation}
+    \Lag_{\phi^4} = \frac{1}{2}\p_\mu\phi\p^\mu - \frac{1}{2}m^2\phi^2 - \frac{\lambda}{4!}\phi^4 \equiv \frac{1}{2}\p_\mu\phi\p^\mu - V(\phi).
+\end{equation}
+In this case, the extrema of the potential are given by the condition
+\begin{equation}
+    \frac{\p V}{\p \phi} = m^2\phi + \frac{\lambda}{6}\phi^3 = 0,
+\end{equation}
+of which there are ``two'' solutions
+\begin{equation}
+    \begin{cases}
+        \phi^{(0)}_1 = 0 \\[2ex]
+        \phi^{(0)}_2 = \pm\sqrt{-\dfrac{6m^2}{\lambda}}
+    \end{cases}.
+\end{equation}
+However, since the field must be real, then the only possible solution is $\phi^{(0)}_1 = 0$, since for $\phi^{(0)}_2$ we would have a square root of a negative number, hence being a pure imaginary quantity. Then, since $\phi^{(0)} = 0$, when we expand the potential around the vacuum we get the same exact function that we started with because $V'(\phi) = 0$, and $V''(\phi) = 0$. However, this is true if we suppose that $m^2 > 0$, if that was not the case and $m^2 < 0$, then the second solution $\phi^{(0)}_2$ that is an extremum of the potential is also valid. Thus, we compute the second derivative of the potential 
+\begin{equation}
+    \frac{\p^2V}{\p\phi^2} = m^2 + \frac{\lambda}{2}\phi^2,
+\end{equation}
+and if $m^2 < 0$ then $\phi^{(0)}_1 = 0$ correspond to a maximum since it makes $V''(\phi) < 0$, while $\phi^{(0)}_2$ gives us 
+\begin{equation}
+    V''(\phi) = m^2 + \frac{\lambda}{2}\bigg(-\frac{6m^2}{\lambda}\bigg) = -2m^2 > 0.
+\end{equation}
+Therefore, the potential $V(\phi)$ has the form shown in figure +REF +FIG, where we can see the local maximum at $\phi_1^{(0)} = 0$ and the two minima at $\phi^{(0)}_{2-} = -\sqrt{-6m^2/\lambda}$ and $\phi^{(0)}_{2+} = \sqrt{-6m^2/\lambda}$. Identifying for convenience $\phi_{2-}^{(0)} \equiv v$ and $\varphi = \phi - v$, we can try to expand the potential around $v$ and get 
+\begin{equation}
+    \begin{split}
+        V(\phi) &= \frac{m^2}{2}(\varphi + v)^2 + \frac{\lambda}{4!}(\varphi + v)^4 \\
+        &= \frac{m^2}{2}v^2 + m^2\varphi v + \frac{m^2}{2}\varphi^2 + \frac{\lambda}{4!}(\varphi^2 + 4\varphi v^3 + 6\varphi^2v^2 + 4\varphi^3 v + v^4) \\
+        &= \bigg(m^2 + \frac{\lambda}{6}\varphi v^2\bigg)\varphi v + \bigg(\frac{m^2}{2} + \frac{\lambda}{4}v^2\bigg)\varphi^2 + \frac{\lambda}{2}v\varphi^3 + \frac{\lambda}{4!}\varphi^4.
+    \end{split}
+\end{equation}
+From the latter expression, we can clearly see that the $\phi^4$ interaction is not the only one present, but there is also a $\phi^3$ interaction. Moreover, the coefficient of $\varphi^2$ gives us the mass of the particle, which is $-2m^2$ as we said before; in fact, we have
+\begin{equation}
+    \bigg[\frac{m^2}{2} + \frac{\lambda}{4}\bigg(-\frac{6m^2}{\lambda}\bigg)\bigg] = \frac{1}{2}(-2m^2).
+\end{equation}
+
+Now, suppose that to the $\phi^4$ Lagrangian $\Lag_{\phi^4}$ is added the Yukawa's Lagrangian, so that 
+\begin{equation}
+    \Lag_{\phi^4 + \rem{Y}} = \frac{1}{2}\p_\mu\phi\p^\mu\phi - \frac{m^2}{2}\phi^2 - \frac{\lambda}{4!}\phi^4 + \b{\psi}(i\sl{\p} - M)\psi - g\phi\b{\psi}\psi.
+\end{equation}
+If we were to substitute the physical field $\varphi = \phi - v$ in it, we would find that Yukawa's terms would be 
+\begin{equation}
+    \b{\psi}[i\sl{\p} - (m + gv)]\psi - g\varphi\b{\psi}\psi.
+\end{equation}
+Therefore, even is the fermion in the Lagrangian is originally massless, the mass of the physical field around the vacuum is different from zero. We can consider the same Lagrangian but for a system of scalars and fermions, in this case the Lagrangian is
+\begin{multline}
+    \Lag_{\phi^4 + \rem{Y}} = \frac{1}{2}\sum_{i,j=1}^N h_{ij}\p_\mu\phi_i\p^\mu\phi_j - V(\phi) + \\ 
+    + \sum_{a,b=1}^M\b{\psi}_a(i\sl{\p} - M_{ab})\psi_b + \sum_{i,a,b=1}^{N,M} g_{iab}\phi_i\b{\psi}_a\psi_b. 
+\end{multline}
+From the first derivative $V'(\phi) = 0$ we find $\vmedio{\phi_i} = v_i$, with whom we can define $\varphi_i = \phi_i - v_i$ and expand the Lagrangian in its neighbourhood as
+\begin{equation}
+    \begin{split}
+        \Lag_{\phi^4 + \rem{Y}} &= \frac{1}{2}\sum_{i,j=1}^N h_{ij}(\p_\mu\varphi_i\p^\mu\p\varphi_i) - \varphi_i\frac{\p^2V}{\p\varphi_i\p\varphi_j}\bigg|_{\vmedio{\phi}}\varphi_j + \cdots \\
+        &+ \sum_{a,b=1}^M\b{\psi}_a(i\sl{\p} - M_{ab})\psi_b + \sum_{i,a,b=1}^{N,M}g_{iab}(\varphi_i + v_i)\b{\psi}_a\psi_b + \cdots. 
+    \end{split}
+\end{equation}
+Then, we need to diagonalize the matrices $\lambda h_{ij} - V''_ij(\phi)$ and $M_{ab} - g_{iab}v_i$ in order to find the eigenvectors and eigenvalues, and so the physical fields and their masses. In fact, recall that the fields $\phi$ and $\psi$ that appear in the Lagrangian are combinations of physical fields, but are not physical fields themselves in the sense that they do not correspond to physical particles. 
+
+\subsection{Vacuum symmetry realizations}
+Now suppose to have a complex scalar field $\phi$ and the Lagrangian 
+\begin{equation}
+    \Lag = \p_\mu\b{\phi}\p^\mu\phi - m^2\b{\phi}\phi + \frac{\lambda}{2}(\b{\phi}\phi)^2.
+\end{equation}
+This is invariant under $\group{U}{1}$ transformations $\phi \to \phi' = e^{i\alpha}\phi$. However, the way the symmetry is represented on the vacuum is not always the same. In fact there are two possibilities:
+\begin{enumerate}
+    \item if the variation of the vacuum state is zero, namely $\delta\vmedio{\phi} = 0$, then the symmetry is said to be realized as a \emph{Wigner symmetry};
+    \item if the variation of the vacuum state is different from zero, namely $\delta\vmedio{\phi} \neq 0$, then the symmetry is said to be realized as a \emph{Nambu-Goldstone symmetry}.
+\end{enumerate}

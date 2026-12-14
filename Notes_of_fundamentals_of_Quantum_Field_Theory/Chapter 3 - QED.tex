@@ -1064,9 +1064,9 @@ Anyway, the non-Lorentz-invariant term is not really important to determine $|\r
 \begin{equation}
     \begin{split}
         \frac{1}{4}\nsum_{s,\lambda}|\rsm_1|^2 &= \frac{1}{4}\nsum_{\lambda,\lambda',s}\rsm_{\mu\nu}\rsm_{\rho\sigma}^\dg\epsilon^\mu_{(\lambda)}(\v{k}_1)\epsilon^{\rho *}_{(\lambda)}(\v{k}_1)\epsilon^\nu_{(\lambda')}(\v{k}_2)\epsilon^{\sigma *}_{(\lambda')}(\v{k}_2) \\
-        &= \frac{1}{4}\nsum_{\lambda,\lambda',s}\rsm_{\mu\nu}\rsm_{\rho\sigma}^\dg\bigg(\eta^{\mu\rho} + \frac{k^\mu\b{k}^\rho + \b{k}^\mu k^\rho}{k\b{k}}\bigg) \\
+        &= \frac{1}{4}\nsum_{s}\rsm_{\mu\nu}\rsm_{\rho\sigma}^\dg\bigg(\eta^{\mu\rho} + \frac{k^\mu\b{k}^\rho + \b{k}^\mu k^\rho}{k\b{k}}\bigg) \\
         &\times \bigg(\eta^{\nu\sigma} + \frac{k^\nu\b{k}^\sigma + \b{k}^\nu k^\sigma}{k\b{k}}\bigg) \\
-        &= \frac{1}{4}\nsum_{\lambda,\lambda',s}\rsm_{\rho\sigma}\rsm_{\rho\sigma}^\dg,
+        &= \frac{1}{4}\nsum_{s}\rsm_{\rho\sigma}\rsm_{\rho\sigma}^\dg,
     \end{split}
 \end{equation}
 we can easily see that the Ward identify \eqref{eq: Ward identity} allows us to remove the non-Lorentz-invariant terms using $k^\mu\rsm_{\mu\nu} = 0$ and $k^\rho\rsm_{\rho\sigma}^\dg = 0$. Therefore, we can continue the computation in the following way using \eqref{eq: completeness relation of polarization vectors} even though we are summing only over physical polarizations. So, we have
