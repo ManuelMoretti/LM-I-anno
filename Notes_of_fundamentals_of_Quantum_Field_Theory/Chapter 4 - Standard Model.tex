@@ -106,3 +106,270 @@ This is invariant under $\group{U}{1}$ transformations $\phi \to \phi' = e^{i\al
     \item if the variation of the vacuum state is zero, namely $\delta\vmedio{\phi} = 0$, then the symmetry is said to be realized as a \emph{Wigner symmetry};
     \item if the variation of the vacuum state is different from zero, namely $\delta\vmedio{\phi} \neq 0$, then the symmetry is said to be realized as a \emph{Nambu-Goldstone symmetry}.
 \end{enumerate}
+Considering instead the similar Lagrangian
+\begin{equation}
+    \Lag = \p_\mu\varphi^T\p^\mu\varphi - m^2\varphi^T\varphi + \frac{\lambda}{2}(\varphi^T\varphi)^2,
+\end{equation}
+this is invariant under rotations $\delta\varphi_i = R_{ij}\varphi_j$. This implies that the variation of the potential is $\delta V(\varphi^T\varphi) = 0$, therefore 
+\begin{equation}
+    0 = \frac{\p V}{\p \phi_i}\delta\phi_i = \frac{\p}{\p\phi_j}\bigg(\frac{\p V}{\p \phi_i}\delta\phi_i\bigg) = \frac{\p^2V}{\p\phi_i\p\phi_j}\delta\phi_i + \frac{\p V}{\p\phi_i}\frac{\p(\delta\phi_i)}{\p\phi_j},
+\end{equation}
+which since it holds for every $\phi_i$, we can compute it in $\phi_i := \vmedio{\phi}$, and get 
+\begin{equation}
+    \frac{\p^2V}{\p\phi_i\p\phi_j}\bigg|_{\phi = \vmedio{\phi}}\delta\vmedio{\phi} = 0.
+\end{equation}
+The latter expression implies that there are two possibilities regarding the realization of the symmetry on the vacuum which corresponds exactly to the Wigner and Nambu-Goldstone realizations. In particular, for the Wigner symmetry we cannot say much on the mass-matrix, but in the case of the Nambu-Goldstone symmetry, we have
+\begin{equation}
+    \frac{\p^2V}{\p\phi_i\p\phi_j}\bigg|_{\phi = \vmedio{\phi}} \equiv M^2_{ij}\delta\vmedio{\phi} = 0,
+\end{equation}
+which is an eigenvalue equation for the mass-matrix but for a zero eigenvalue. Therefore, if the symmetry is realized on the vacuum à la Nambu-Goldstone, the vacuum is said to be \emph{spontaneously broken}, and the spectrum of the theory must include a massless particle. This kind of particle that arises by the breaking of the vacuum is called a \emph{Goldstone boson}, and this result is the content of \emph{Goldstone's theorem}. 
+
+Recalling the previous Lagrangian, we can see that it is invariant under $\group{SO}{N}$ transformations, which has $N(N - 1)/2$ generators. Calling $\varphi^T\varphi \equiv \rho$, since the theory is invariant under rotations, we can choose what components of the vacuum transform non-trivially under group transformations, namely
+\begin{equation}
+    \vmedio{\varphi}= 
+    \begin{pmatrix}
+        \rho \\
+        0 \\
+        \vdots \\
+        0
+    \end{pmatrix}.
+\end{equation}
+All the transformations done on the zero components correspond to a Wigner realization, while the transformations that mix all the components correspond to Nambu-Goldstone realizations. The $N - 1$ zero components of $\vmedio{\phi}$ constitute a subgroup $\group{SO}{N - 1}$, which has $(N - 1)(N - 2)/2$ generators that preserve the symmetry. Therefore, the number of generators of $\group{SO}{N}$ that break the symmetry are 
+\begin{equation}
+    \frac{1}{2}N(N - 1) - \frac{1}{2}(N - 1)(N - 2) = N - 1,
+\end{equation}
+and are called \emph{broken generators}. Because of Goldstone's theorem, there must $N - 1$ Goldstone bosons each of them associated with one of the broken generators. 
+
+\begin{ex}
+    We can look at a more concrete example. Consider the Lagrangian
+    \begin{equation}
+        \Lag = \p_\mu\b{\phi}\p^\mu\phi - m^2\b{\phi}\phi - \frac{\lambda}{2}(\b{\phi}\phi)^2,\quad \lambda > 0.
+    \end{equation}
+    The potential of course is $V(\b{\phi}\phi) = m^2\b{\phi}\phi + (\lambda/2)(\b{\phi}\phi)^4$. Its minima can be found through 
+    \begin{equation}
+        V'(\phi) = m^2\b{\phi} + \lambda\b{\phi}\phi\b{\phi} = 0,
+    \end{equation}
+    where the derivative is done with respect to $\phi$, from whom we obtain 
+    \begin{equation}
+        \begin{cases}
+            \b{\phi} = 0 \\[2ex]
+            \b{\phi}\phi = -\dfrac{m^2}{\lambda}
+        \end{cases}.
+    \end{equation}
+    If $m^2 > 0$, then $\b{\phi} = 0$ is the only solution; but, if $m^2 < 0$ then both solutions are valid. Considering in particular the second one, we can write $\phi$ in polar form since it is a complex quantity, so 
+    \begin{equation}
+        \phi = \frac{1}{\sqrt{2}}\rho e^{i\theta(x)},
+    \end{equation}
+    and compute is derivative 
+    \begin{equation}
+        \p_\mu = \frac{1}{\sqrt{2}}(\p_\mu\rho  + i\rho\p_\mu\theta)e^{i\theta(x)}.
+    \end{equation}
+    Therefore, the Lagrangian is 
+    \begin{equation}
+        \Lag = \frac{1}{2}\p_\mu\rho\p^\mu\rho + \frac{\rho^2}{2}\p_\mu\theta\p^\mu\theta - \frac{m^2}{2}\rho^2 - \frac{\lambda}{4}\rho^4.
+    \end{equation}
+    Expanding the latter expression around the vacuum $h = \rho - v$, we obtain 
+    \begin{equation}
+        \begin{split}
+            \Lag &\simeq \frac{1}{2}\p_\mu h\p^\mu h - \frac{m^2}{2}\rho^2 - \frac{\lambda}{4}\rho^4 + \frac{1}{2}(h + v)^2\p_\mu\theta\p^\mu\theta \\
+            &\simeq \frac{1}{2}\p_\mu h\p^\mu h - \frac{m^2}{2}\rho^2 - \frac{\lambda}{4}\rho^4 + \frac{1}{2}v^2\p_\mu\theta\p^\mu\theta, 
+        \end{split}
+    \end{equation}
+    where we can see the appearance of a kinetic term for $\theta$. Therefore, we have found the Goldstone boson that arises from the symmetry breaking. 
+\end{ex}
+
+\section{BEH mechanism}
+We have seen the consequences of symmetry breaking for a global symmetry. Now, we want to understand what happens if the symmetry is local. For this purpose, consider a $\group{U}{1}$ symmetry $\phi \mapsto \phi' \equiv e^{i\alpha(x)}\phi$. As we know if the symmetry is local, we need to define a covariant derivative to maintain the Lagrangian gauge-invariant, this is $D_\mu := \p_\mu + ieA_\mu$, where $\delta A_\mu = -\p_\mu\alpha(x)$. The Lagrangian therefore is 
+\begin{equation}
+    \Lag = (D_\mu\phi)^dg D_\mu \phi - V(\b{\phi}\phi) - \frac{1}{4}F_{\mu\nu}F^{\mu\nu}.
+\end{equation}
+As in the case of a global symmetry, we need to find the vacuum. If $m^2 > 0$, then we would find the same result as before, namely $\vmedio{\phi} = 0$ and the spectrum of the theory consists in a complex scalar field of mass $m^2$ and a massless $\group{U}{1}$ gauge potential. However, if $m^2 < 0$, then we would find $\vmedio{\phi} \equiv v = \sqrt{-2m^2/\lambda}$; in fact, using polar coordinates, we have 
+\begin{equation}
+    V(\rho) = \frac{m^2}{2}\rho^2 + \frac{\lambda}{8}\rho^4,
+\end{equation}
+whose derivative is 
+\begin{equation}
+    V'(\rho) = \bigg(m^2 - \frac{\lambda}{2}\rho^2)\rho = 0,
+\end{equation}
+from where we find 
+\begin{equation}
+    \vmedio{\rho} \equiv v = \sqrt{-\frac{2m^2}{\lambda}}.
+\end{equation}
+Expanding the potential around the vacuum $\rho = h + v$, yields to 
+\begin{equation}
+    \begin{split}
+        V(\rho) &= \frac{m^2}{2}(h + v)^2 + \frac{\lambda}{8}(h + v)^4 \\
+        &\simeq \frac{m^2}{2}h^2 + \frac{\lambda}{8}(h^2 + 4vh^3 + 6h^2v^2) \\
+        &= -m^2h^2 + \frac{\lambda}{2}vh^3 + \frac{\lambda}{8}h^4,
+    \end{split}
+\end{equation}
+where we can see that $h$ is a field with mass $-2m^2$ and that can interact through cubic and quartic interactions. The Lagrangian then becomes 
+\begin{equation}
+    \Lag = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{1}{2}(-2m^2)h^2 + o(h^3),
+\end{equation}
+where we omitted the interaction terms, while the covariant derivative becomes 
+\begin{equation}
+    D_\mu \phi = (\p_\mu + ieA_\mu)\phi = \frac{1}{\sqrt{2}}[\p_\mu h + i(h + v)(\p_\mu\theta + eA_\mu)]e^{i\theta(x)}.
+\end{equation}
+Therefore, we have 
+\begin{multline}
+    \Lag = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{1}{2}(-2m^2)h^2 + o(h^3) + \\ + \frac{1}{2}\p_\mu h\p^\mu h + \frac{1}{2}(h^2 + 2hv + v^2)(\p_\mu\theta + eA_\mu)^2,
+\end{multline}
+where the last term, which mixes the Goldstone boson $\theta$ and the gauge field $A_\mu$, contains a kinetic term for the latter. Thus, the gauge field $A_\mu$ is now massive. If $A_\mu \mapsto A'_\mu \equiv A_\mu + (1/e)\p_\mu\theta(x)$, then the Lagrangian becomes 
+\begin{multline}
+    \Lag = \frac{1}{2}\p_\mu h\p^\mu h - \frac{1}{2}(-2m^2)h^2 + o(h^3) - \\
+    - \frac{1}{4}F_{\mu\nu}F^{\mu\nu} + \frac{1}{2}\bigg(-\frac{2m^2}{\lambda}\bigg)^2e^2 A_\mu A^\mu + \\ 
+    + (\rem{mixed\,terms\,of\,\theta\,and\,A_\mu}).
+\end{multline}
+Hence, if $m^2 < 0$, the symmetry breaking is giving mass to the gauge field. Therefore, the spectrum of the theory now consists in a massive real scalar field and a massive gauge boson. 
+
+In general, this process of giving mass to gauge fields after symmetry breaking is called the \emph{Braut-Engler-Higgs mechanism}. Observe that in order for this to happen, the Goldstone boson has to be ``eaten up'' by the gauge field. Moreover, this mechanism does not, and cannot, change the number of degrees of freedom that appear in the theory, it can only reorganize them. In fact, in the example seen above, we started from $\phi$ with one degree of freedom, $\theta$ with another one degree of freedom, and the massless gauge field $A_\mu$ with two degrees of freedom, for a total of four degrees of freedom, and at the end of the process, this number does not change since we have $\phi$ with still one degree of freedom and the now massive gauge field $A_\mu$ with three degrees of freedom. The consequence of the fact that now the gauge field is massive, is that its interaction is short range. 
+\begin{obs}
+    If we had tried to give mass to $A_\mu$ ``manually'' by adding a term proportional to $A_\mu A^\mu$ in the original Lagrangian, we would just find the \emph{Proca's Lagrangian} which describes a \emph{non-renormalizable theory}.
+\end{obs}
+
+Consider now a system of $N$ complex scalar fields $\phi^a$, whose Lagrangian is 
+\begin{equation}
+    \Lag = (\p_\mu\phi^a)^\dg \p_\mu\phi^a - V(\phi^{a\dg}\phi) \equiv (\p_\mu\phi)^\dg \p_\mu\phi - V(\phi^{\dg}\phi),\quad \phi = 
+    \begin{pmatrix}
+        \phi^1 \\
+        \vdots \\
+        \phi^N
+    \end{pmatrix}.
+\end{equation}
+One symmetry is a $\group{U}{1}$ symmetry $\phi^a \to e^{i\alpha}\phi^a$; however, there is also a $\group{SU}{N}$ symmetry $\phi \to U\phi$, with $U \in \group{SU}{N}$. As usual, $U = e^{i\omega^a T^a}$, where $T^a$ are the group generators. If the potential is $V(\phi^\dg\phi) = m^2\phi^\dg\phi + (\lambda/2)(\phi^\dg\phi)^2$, one of its minima for $m^2 < 0$ is $\phi^\dg\phi = -m^2/\lambda$, and 
+\begin{equation}
+    \vmedio{\phi} = 
+    \begin{pmatrix}
+        v \\
+        0 \\
+        \vdots \\
+        0
+    \end{pmatrix},\quad v \equiv \sqrt{-\frac{m^2}{\lambda}}.
+\end{equation}
+Defining $\phi = \varphi + \vmedio{\phi}$, we have 
+\begin{equation}
+    \phi^\dg\phi = 
+    \begin{pmatrix}
+        \varphi_1 + \vmedio{\phi} & \varphi_i^\dg    
+    \end{pmatrix}
+    \begin{pmatrix}
+        \varphi_1 + \vmedio{\phi} \\
+        \varphi_i
+    \end{pmatrix} = |\varphi_1 + \vmedio{\phi}|^2 + \sum_{i=1}^N\varphi_i^\dg\varphi_i.
+\end{equation}
+Therefore, the potential is 
+\begin{equation}
+    \begin{split}
+        V(\phi^\dg\phi) &= m^2|\varphi_1 + \vmedio{\phi}|^2 + m^2\sum_{i=1}^N\varphi_i^\dg\varphi_i + \frac{\lambda}{2}(|\varphi_1 + \vmedio{\phi}|^2 + \varphi_i^\dg\varphi_i) \\
+        &= m^2\varphi_1^\dg\varphi_1 + 2m^2\Re{\{\varphi_1\}}\vmedio{\phi} + m^2\vmedio{\phi}^2 + m^2\varphi_i^\dg\varphi_i \\
+        &+ \frac{\lambda}{2}(\varphi_1^\dg\varphi_1 + 2m^2\Re{\{\varphi_1\}}\vmedio{\phi} + \vmedio{\phi}^2 + \varphi_i^\dg\varphi_i)^2 \\
+        &= m^2\varphi_1^\dg\varphi_1 + m^2\varphi_i^\dg\varphi_i + \frac{\lambda}{2}[4\vmedio{\phi}^2\Re{\{\varphi_1\}}^2 + 2\vmedio{\phi}^2(\varphi_1^\dg\varphi_1 + \varphi_i^\dg\varphi_i) \\
+        &+ (\rem{higher\,order\,terms})] \\
+        &= (m^2 + \lambda\vmedio{\phi}^2)(\varphi_1^\dg\varphi_1 + \varphi_i^\dg\varphi_i) + 2\lambda\vmedio{\phi}^2\Re{\{\varphi_1\}}^2 \\
+        &= -2m^2\Re{\{\varphi_1\}}^2,
+    \end{split}
+\end{equation}
+where in the last step we substituted the expression for $\vmedio{\phi}$. From this we see that of the original $2N$ real scalar fields, only one field remains massive, while the remaining $2N - 1$ become massless. Now, since $\phi \mapsto U\phi = e^{i\omega}\phi$, with $\delta\phi = i\omega\phi$, we want to find when $\vmedio{\phi} = 0$ and $\vmedio{\phi} \neq 0$. Since $\vmedio{\phi} = \begin{pmatrix} v & \v{0}_{N - 1} \end{pmatrix}^T$, we can write 
+\begin{equation}
+    \omega = \omega^aT^a = 
+    \begin{pmatrix}
+        a & t \\
+        t^\dg & \t{\omega}_{N - 1}
+    \end{pmatrix} \in \group{SU}{N},
+\end{equation}
+and thus 
+\begin{equation}
+    \delta \phi = i
+    \begin{pmatrix}
+        a & t \\
+        t^\dg & \t{\omega}_{N - 1}
+    \end{pmatrix}
+    \begin{pmatrix}
+        v \\
+        \v{0}_{N - 1}
+    \end{pmatrix} = i
+    \begin{pmatrix}
+        av \\
+        t^\dg v
+    \end{pmatrix}.
+\end{equation}
+From the latter equation, we can notice that if $a,t^\dg \neq 0$ the vacuum is non-invariant, while if $a,t^\dg = 0$ the vacuum is invariant. Now, since 
+\begin{equation}
+    \begin{pmatrix}
+        0 & 0 \\
+        0 & \t{\omega}_{N - 1}
+    \end{pmatrix} \in \group{SU}{N},
+\end{equation}
+then $\t{\omega}_{N - 1}$ must be an element of $\group{SU}{N - 1}$, and therefore is traceless and hermitian. Thus, the symmetry is broken in the sense that 
+\begin{equation}
+    \group{SU}{N} \mapsto \group{SU}{N - 1}.
+\end{equation}
+In terms of the generators we have 
+\begin{equation}
+    N^2 - 1 - [(N^2 - 1) - 1] = 2N - 1,
+\end{equation}
+which is exactly the number of broken generators, and so the number of Goldstone bosons.
+
+If the symmetry is made local, then the Lagrangian must be modified to be 
+\begin{equation}
+    \Lag = (D_\mu\phi)^\dg D_\mu\phi - \frac{1}{2}\tr{F_{\mu\nu}F^{\mu\nu}} - V(\phi^\dg\phi),
+\end{equation}
+where the covariant derivative and the field strength are
+\begin{equation}
+    D_\mu \phi := (\p_\mu + igA_\mu^aT^a)\phi,
+\end{equation}
+\begin{equation}
+    F_{\mu\nu} = \p_\mu A_\nu - \p_\nu A_\mu + ig\comm{A_\mu}{A_\nu}.
+\end{equation}
+IF $m^2 < 0$, $\vmedio{\phi} = v$ and its covariant derivative is 
+\begin{equation}
+    D_\mu \vmedio{\phi} = igA_\mu^aT^a\vmedio{\phi} = igA
+    \begin{pmatrix}
+        a_\mu & B_\mu \\
+        B_\mu^\dg & A_\mu    
+    \end{pmatrix}
+    \begin{pmatrix}
+        v \\
+        0
+    \end{pmatrix} = igv
+    \begin{pmatrix}
+        a_\mu \\
+        B_\mu^\dg    
+    \end{pmatrix},
+\end{equation}
+therefore 
+\begin{equation}
+    (D_\mu\phi)^\dg D_\mu\phi = g^2v^2
+    \begin{pmatrix}
+        a_\mu & B_\mu
+    \end{pmatrix}
+    \begin{pmatrix}
+        a_\mu \\B_\mu^\dg    
+    \end{pmatrix}
+    = g^2v^2(a_\mu a^\mu + B^\dg_\mu B^\mu).
+\end{equation}
+Thus, the $2N - 1$ Goldstone bosons, associated with the broken generators, become massive; in partial, the masses are 
+\begin{equation}
+    m_a^2 = -2g^2v^2,\quad m^2_B = -g^2v^2.
+\end{equation}
+
+\subsection{Generalizing the covariant derivative}
+If a field $\phi$ transforms as the fundamental representation, namely $\phi \to U \phi$, its ordinary derivative transforms like $\p_\mu\phi \mapsto U\p_\mu\phi + (\p_\mu U)\phi$, which of course is not covariant. We then need to introduce a covariant derivative $D_\mu$ such that is transforms as the fundamental representation, namely $D_\mu \mapsto UD_\mu$, so that the Lagrangian remain invariant, $\Lag \mapsto \Lag' \equiv \Lag$. Now suppose that instead of the previous transformation, the covariant derivative transforms as $D_\mu \mapsto U D_\mu U^\dg$. If $D_\mu := \p_\mu + igA_\mu$, then 
+\begin{equation}
+    D_\mu \phi \mapsto (D_\mu\phi)' \equiv (\p_\mu U)\phi + U\p_\mu\phi + igA'_\mu U \phi.
+\end{equation}
+In order to have a covariant derivative, we thus need to impose that 
+\begin{equation}
+    (D_\mu\phi)' = U(\p_\mu + igA_\mu)\phi.
+\end{equation}
+Comparing then the two expression for the transformed covariant derivative, we can determine how the gauge field $A_\mu$ transforms, namely from
+\begin{equation}
+    \p_\mu U + igA_\mu' = igUA_\mu,
+\end{equation}
+we obtain the transformation rule
+\begin{equation}
+    A_\mu' = \frac{i}{g}(\p_\mu U)U^\dg + UA_\mu U^\dg,
+\end{equation}
+that makes the covariant derivative transform appropriately and the Lagrangian invariant. 
+
