@@ -373,3 +373,150 @@ we obtain the transformation rule
 \end{equation}
 that makes the covariant derivative transform appropriately and the Lagrangian invariant. 
 
+When we have a non-Abelian gauge group, the equivalent of the Abelian group's charge is how the fields transform. This is called a representation. Fields can transform in different ways under different representations. The dimension of the Hilbert space define the dimension of the representations. 
+
+Suppose to have a field that transform in the adjoint representation, so $\psi = \psi^aT^a \mapsto U\psi U^\dg$. A local transformation gives us 
+\begin{equation}
+    \p_\mu\psi \mapsto (\p_\mu U) \psi U^\dg + U(\p_\mu\psi) U^\dg + U\psi\p_\mu U^\dg,
+\end{equation}
+but if we tried to define the covariant derivative as before, $D_\mu := \p_\mu + iA_\mu$, we would get that 
+\begin{equation}
+    D_\mu \psi \mapsto (\p_\mu U)\psi U^\dg + U(\p_\mu\psi)U^\dg + U\psi \p_\mu U^\dg + i[i(\p_\mu U)U^\dg + UA_\mu U^\dg]U\psi U^\dg,
+\end{equation}
+which in order to transform like $D_\mu \mapsto UD_\mu U^\dg$, we need to modify the definition to 
+\begin{equation}
+    D_\mu\psi := \p_\mu\psi + iA_\mu\psi - i\psi A_\mu = \p_\mu + i\comm{A_\mu}{\psi}.
+\end{equation}
+From this result we can guess that the covariant derivative's expression is different for different representations, since the rule transformation of the fields change for each of them. Moreover, in we are in the adjoint representation, quantities that were numbers in the fundamental one may not be numbers any more, for example now the combination $\psi(i\sl{F} - m)\psi$ is a matrix. Therefore, when writing the Lagrangian we need to consider its trace, which is invariant under transformations in the adjoint representation. 
+
+\section{Weak interaction}
+The weak interaction was first studied in the Twenties and Thirties by looking at the inverse $\beta$ decay $\b{\nu} + p \to n + e^+$. The main thing is that is does not preserve parity, contrary to what happens for the electro-magnetic interaction. Moreover, fermions can only interact weakly if the have left chirality. As a first guess of a Lagrangian for this kind of interaction, Fermi proposed 
+\begin{equation}
+    \Lag_{\rem{Fermi}} = \frac{G_F}{\sqrt{2}}\b{\psi}_{(\b{\nu})}\gamma^\mu(1 - \gamma_5)\psi_{(p)}\b{\psi}_{(e^-)}\gamma_\mu(1 - \gamma_5)\psi_{(n)}.
+\end{equation}
+This describes the weak interaction as a point-like interaction between the four particles in the $\beta$ decay process. Since $[\psi] = \rem{M}^{3/2}$, we find that $[G_F] = \rem{M}^{-2}$, whose value in fact is $G_F \simeq \SI{1.66e-5}{\per\GeV\squared}$. However, the differential cross-section is roughly 
+\begin{equation}
+    d\sigma \simeq \frac{1}{3}|\rsm|^2 \simeq \frac{1}{8}(G_F^2 s^2) \simeq s,
+\end{equation}
+which means that is grows with energy, leading to a problematic theory. A possible fix is to introduce a force carrier, like the photon for the electromagnetism, so that the interaction is not point-like any more. We introduce then a vector field $W_\mu$, but, unlike the photon, this has to be massive since the weak interaction is short range. Introducing a mass term implies gauge-invariance breaking, so we have to rely on the BEH mechanism. 
+
+In the Standard Model we have four carriers: $B_\mu$ is associated to the electromagnetic interaction and $W_\mu^1$, $W_\mu^2$, and $W_\mu^3$ are associated with the weak interaction. Therefore, we need a four-dimensional gauge group. A first guess could be $\group{U}{1}^4$, but this would imply that the $W$ bosons would not interact with themselves, which we know it happens from experiments. The next possibility is $\group{U}{1} \times \group{SU}{2}$, where $B_\mu$ is associated to $\group{U}{1}$, while the $W$ bosons are associated to $\group{SU}{2}$. The kinetic term of the gauge sector's Lagrangian is 
+\begin{equation}
+    \Lag_{\rem{gauge},K} = -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^a W^{a\mu\nu},
+\end{equation}
+where the field strengths are 
+\begin{equation}
+    B_{\mu\nu} = \p_\mu B_\nu - \p_\nu B_\mu,
+\end{equation}
+\begin{equation}
+    W_{\mu\nu}^a = \p_\mu W_\nu^a - \p_\nu W_\mu^a - g\comm{W_\mu^a}{W_\nu^b} = \p_\mu W_\nu^a - \p_\nu W_\mu^a - g\epsilon^{abc}W_\mu^bW_\nu^c,
+\end{equation}
+where from the latter we can see that the $W$ bosons interact with themselves. The electromagnetic interaction however cannot be described directly by the field $B_\mu$ and in fact the $\group{U}{1}$ group that we are considering is not the electromagnetic $\group{U}{1}$ group, since if that was the case it would mean that the $W$ bosons would couple to the electromagnetic field, which is not what we observe. We can now introduce the generators of $\group{SU}{2}$ as 
+\begin{equation}
+    T^3 := \frac{\sigma^3}{2},\quad T^\pm = T^1 \pm iT^2,
+\end{equation}
+which satisfy the algebra 
+\begin{equation}
+    \comm{T^3}{T^\pm} = \pm T^\pm,\quad \comm{T^+}{T^-} = 2T^3.
+\end{equation}
+This is useful since there is a formula which allows us to compute the electric charge of particles, this is 
+\begin{equation}
+    Q = t^3 + Y,
+\end{equation}
+where $Q$ is the electric charge, $t^3$ is the eigenvalue of the $T^3$ generator, and $Y$ is the \emph{hypercharge}. The gauge field that we need to introduce is must be complex scalar field and transform as a $\group{SU}{2}$ double, namely 
+\begin{equation}
+    H = 
+    \begin{pmatrix}
+        H^+ \\
+        H^0
+    \end{pmatrix},\quad H \mapsto H' \equiv UH,\quad U \in \group{SU}{2}.
+\end{equation}
+The covariant derivative of this gauge field is 
+\begin{equation}
+    D_\mu H := (\p_\mu + igW_\mu - ig'YB_\mu)H.
+\end{equation}
+Thus, we need to add to the gauge Lagrangian the kinetic term for $H$, so up to now the kinetic term is 
+\begin{equation}
+    \Lag_{\rem{gauge},K} = -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^a W^{a\mu\nu} + (D_\mu H)^\dg(D_\mu H).
+\end{equation}
+The potential must be invariant under gauge transformations $H \mapsto UH$ and $H \mapsto e^{iY\alpha}H$, but we also want to break the symmetry to have a non-vanishing vacuum. Hence, we have 
+\begin{equation}
+    V(H) = \frac{\lambda}{4}(H^\dg H - v^2)^2,
+\end{equation}
+which makes the gauge Lagrangian to be 
+\begin{equation}
+    \Lag_{\rem{gauge}} = -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^a W^{a\mu\nu} + (D_\mu H)^\dg(D_\mu H) + \frac{\lambda}{4}(H^\dg H - v^2)^2.
+\end{equation}
+Going to the vacuum, the VEV of $H$ is chosen, thanks to the $\group{SU}{2}$ rotational symmetry, to be 
+\begin{equation}
+    \vmedio{H} = 
+    \begin{pmatrix}
+        0 \\
+        v
+    \end{pmatrix}.
+\end{equation}
+The reason for this is that the electric charge of $H$ must be zero, but because of our conventions, and historical reasons, we have that the eigenvalue $t^3$ for the $H^0$ component is $-1/2$, which implies that 
+\begin{equation}
+    Q = -\frac{1}{2} + Y = 0\quad\Longrightarrow\quad Y = \frac{1}{2},
+\end{equation}
+while for the $H^+$ component $t^3 = 1/2$ and so $Q$ would be different from zero. Now, writing $H = h + \vmedio{H}$, we can compute its covariant derivative like 
+\begin{equation}
+    \begin{split}
+        D_\mu\vmedio{H} &= i(gW_\mu + \frac{g'}{2}B_\mu\IM)\begin{pmatrix} 0 \\ v \end{pmatrix} \\
+        &= \frac{i}{2}\bigg[\frac{1}{2}
+        \begin{pmatrix}
+            W_\mu^3 & \sqrt{2}W_\mu^- \\
+            \sqrt{2}W_\mu^+ & -W_\mu^3
+        \end{pmatrix}
+        + \frac{g'}{2}
+        \begin{pmatrix}
+            B_\mu & 0 \\
+            0 & B_\mu
+        \end{pmatrix}
+        \bigg]\begin{pmatrix} 0 \\ v \end{pmatrix} \\
+        &= \frac{iv}{2}
+        \begin{pmatrix}
+            \sqrt{2}gW_\mu^+ \\
+            -gW_\mu^3 + g'B_\mu
+        \end{pmatrix},
+    \end{split}
+\end{equation}
+where we have defined $W^\pm_\mu = W^1_\mu \pm iW_\mu^2$. Therefore, the $H$ kinetic term is 
+\begin{equation}
+    \begin{split}
+        (D_\mu H)^\dg(D_\mu H) &= \frac{v^2}{4}
+        \begin{pmatrix}
+            \sqrt{2}gW_\mu^- & -gW_\mu^3 + g'B_\mu
+        \end{pmatrix}
+        \begin{pmatrix}
+            \sqrt{2}gW_\mu^+ \\
+            -gW_\mu^3 + g'B_\mu
+        \end{pmatrix} \\
+        &= \frac{v^2}{4}[2g^2W_\mu^- W^{+\mu} + (gW_\mu^3 - g'B_\mu)^2],
+    \end{split}
+\end{equation}
+where we can identify a mass term for the $W^1$ and $W^2$ bosons, which implies that 
+\begin{equation}
+    m_W^2 = \frac{g^2v^2}{2},
+\end{equation}
+together with a mass term for a ``new'' field defined as a combination of $W^3_\mu$ and $B_\mu$. We can write this combination is a more convenient way by defining the \emph{weak angle} $\theta_W$ such that 
+\begin{equation}
+    \cos{\theta_W} = \frac{g}{\sqrt{g^2 + (g')^2}},\quad \sin{\theta_W} = \frac{g'}{\sqrt{g^2 + (g')^2}},
+\end{equation} 
+with whom we have
+\begin{equation}
+    gW_\mu^2 - g'B_\mu = \sqrt{g^2 + (g')^2}[\cos{(\theta_W)}W^3_\mu - \sin{(\theta_W)}B_\mu] \equiv \sqrt{g^2 + (g')^2}Z_\mu,
+\end{equation}
+where we have defined the $Z$ boson as the combination
+\begin{equation}
+    Z_\mu := \cos{(\theta_W)}W^3_\mu - \sin{(\theta_W)}B_\mu,
+\end{equation}
+whose mass is 
+\begin{equation}
+    m_Z^2 = \frac{v^2}{2}[g^2 + (g')^2].
+\end{equation}
+Of course, there is also the orthogonal combination, defined as 
+\begin{equation}
+    A_\mu := \sin{(\theta_W)}W^3_\mu - \cos{(\theta_W)}B_\mu,
+\end{equation}
+which is exactly the gauge field that describes the photon, whose mass is, as it should, $m_A^2 = 0$. 
