@@ -389,7 +389,7 @@ which in order to transform like $D_\mu \mapsto UD_\mu U^\dg$, we need to modify
 \end{equation}
 From this result we can guess that the covariant derivative's expression is different for different representations, since the rule transformation of the fields change for each of them. Moreover, in we are in the adjoint representation, quantities that were numbers in the fundamental one may not be numbers any more, for example now the combination $\psi(i\sl{F} - m)\psi$ is a matrix. Therefore, when writing the Lagrangian we need to consider its trace, which is invariant under transformations in the adjoint representation. 
 
-\section{Weak interaction}
+\section{Gauge sector}
 The weak interaction was first studied in the Twenties and Thirties by looking at the inverse $\beta$ decay $\b{\nu} + p \to n + e^+$. The main thing is that is does not preserve parity, contrary to what happens for the electro-magnetic interaction. Moreover, fermions can only interact weakly if the have left chirality. As a first guess of a Lagrangian for this kind of interaction, Fermi proposed 
 \begin{equation}
     \Lag_{\rem{Fermi}} = \frac{G_F}{\sqrt{2}}\b{\psi}_{(\b{\nu})}\gamma^\mu(1 - \gamma_5)\psi_{(p)}\b{\psi}_{(e^-)}\gamma_\mu(1 - \gamma_5)\psi_{(n)}.
@@ -520,3 +520,119 @@ Of course, there is also the orthogonal combination, defined as
     A_\mu := \sin{(\theta_W)}W^3_\mu - \cos{(\theta_W)}B_\mu,
 \end{equation}
 which is exactly the gauge field that describes the photon, whose mass is, as it should, $m_A^2 = 0$. 
+
+\subsection{Leptonic sector}
+Since $t^3$ for the neutrino $\nu$ is equal to $t^3_\nu = 1/2$, then imposing that $Q_\nu = 0$, we find that its hypercharge is $Y_\nu = -1/2$. Since $Y$ is the quantic number associated to $\group{U}{1}$ and that the couple particle-neutrino must transform in the same way under such group, we must have $Y_{\ell_L} = -1/2$,which confirms that 
+\begin{equation}
+    Q_{\ell_L} = -\frac{1}{2} - \frac{1}{2} = -1.
+\end{equation}
+At the same time, looking at the right-handed part of the leptons, we can see that $t^3_{\ell_R} = 0$ since they do not transform under $\group{SU}{2}$, even though their charge is always $Q_{\ell_R} = -1$, therefore $Y_{\ell_R} = -1$. Having determined the particles' charges, we can write the covariant derivatives for the left-handed and right-handed parts of the leptons, these are 
+\begin{equation}
+    D_\mu L = (\p_\mu + igW_\mu + ig'Y_{\ell_L}B_\mu)L = \bigg(\p_\mu + igW_\mu - \frac{ig'}{2}B_\mu\bigg)L,
+\end{equation}
+\begin{equation}
+    D_\mu\ell_R = (\p_\mu - ig'B_\mu)\ell_R.
+\end{equation}
+Also, recall the transformations of the fields under the respective groups
+\begin{equation}
+    \begin{cases}
+        L \xmapsto{\group{SU}{2}} UL \\
+        L \xmapsto{\group{U}{1}} e^{iY\alpha/2}L
+    \end{cases},\quad 
+    \begin{cases}
+        \ell_R \xmapsto{\group{SU}{2}} \ell_R \\
+        \ell_R \xmapsto{\group{SU}{2}} e^{iY\alpha/2}\ell_R
+    \end{cases}.
+\end{equation}
+Thus, the first part of leptonic sector of the Lagrangian must be 
+\begin{equation}
+    \Lag_{\rem{leptons}} = iL^\dg\b{\sigma}^\mu D_\mu L +i\ell_R^\dg\sigma^\mu D_\mu\ell_R.
+\end{equation}
+To understand how to they couple with gauge bosons, we consider the non-kinetic part of the covariant derivative and compute 
+\begin{equation}
+    \begin{split}
+        \bigg(igW_\mu - \frac{ig'}{2}B_\mu\bigg)L &= \frac{i}{2}
+        \begin{pmatrix}
+            gW_\mu^3 - g'B_\mu & \sqrt{2}gW_\mu^+ \\
+            \sqrt{2}gW_\mu^- & -gW_\mu^3 - g'B_\mu
+        \end{pmatrix}
+        \begin{pmatrix}
+            \nu_e \\
+            e
+        \end{pmatrix} \\
+        &= \frac{i}{2}
+        \begin{pmatrix}
+            (gW_\mu^2 - g'B_\mu)\nu_e + \sqrt{2}gW_\mu^+\ell_L \\
+            \sqrt{2}gW_\mu^-\nu_e - (gW_\mu^3 + g'B_\mu)\ell_L
+        \end{pmatrix},
+    \end{split}
+\end{equation}
+which substituted in the Lagrangian gives us 
+\begin{equation}
+    \begin{split}
+        L^\dg\b{\sigma}^\mu\bigg(igW_\mu - \frac{ig'}{2}B_\mu\bigg)L &= 
+        \begin{pmatrix}
+            \nu^\dg\b{\sigma}^\mu & e^\dg\b{\sigma}^\mu    
+        \end{pmatrix}
+        \begin{pmatrix}
+            (gW_\mu^2 - g'B_\mu)\nu_e + \sqrt{2}gW_\mu^+\ell_L \\
+            \sqrt{2}gW_\mu^-\nu_e - (gW_\mu^3 + g'B_\mu)\ell_L
+        \end{pmatrix} \\
+        &= \nu^\dg\b{\sigma}^\mu\nu(gW_\mu^3 - g'B_\mu) + \sqrt{2}W_\mu^+\nu^\dg\b{\sigma}^\mu \ell_L \\
+        &+ \sqrt{2}W_\mu^-e^\dg_L\b{\sigma}^\mu\nu - (gW_\mu^3 + g'B_\mu)e^\dg_L\b{\sigma}^\mu \ell_L.
+    \end{split}
+\end{equation}
+Thus, the leptonic contribution is the negative-charged current
+\begin{equation}
+    J_\mu^- \propto \nu^\dg\b{\sigma}^\mu \ell_L.
+\end{equation}
+Clearly, the positive-charged current is the hermitian conjugate of the latter. Thus, the Lagrangian contains 
+\begin{equation}
+    \begin{split}
+        \Lag &\supset iL^\dg\b{\sigma}^\mu \p_\mu L + \frac{ig}{\sqrt{2}}W_\mu^+J_{L,\mu}^- + h.c + \frac{i\sqrt{g^2 + (g')^2}}{2}\nu_L^\dg\b{\sigma}^\mu\nu_L Z_\mu \\
+        &- ie \ell_L^\dg\b{\sigma}^\mu \ell_L A_\mu - \frac{i}{2}\ell_L^\dg\b{\sigma}^\mu \ell_L Z_\mu(g\cos{(\theta_W)} - g'\sin{(\theta_W)}),
+    \end{split}
+\end{equation}
+where we have set $g\sin{\theta_W} = e$, and we can see that $Z_\mu$ is the field associated to neutral processes. Considering the right-handed leptons, we have 
+\begin{equation}
+    \begin{split}
+        i\ell_R^\dg \sigma^\mu D_\mu\ell_R &= i\ell_R^\dg\sigma^\mu\p_\mu\ell_R - ig'\ell_R^\dg\sigma^\mu\ell_R[\cos{(\theta_W)}A_\mu - \sin{(\theta_W)}Z_\mu] \\
+        &= i\ell_R^\dg\sigma^\mu\p_\mu\ell_R -ie\ell_R^\dg\sigma^\mu\ell_R A_\mu + ig'\sin{(\theta_W)}\ell_R^\dg\sigma^\mu\ell_RZ_\mu.
+    \end{split}
+\end{equation}
+Putting the left-handed side together with the right-handed one, yields to 
+\begin{equation}
+    \begin{split}
+        \Lag &= iL^\dg\b{\sigma}^\mu D_\mu L + i\ell_R^\dg\sigma^\mu D_\mu\ell_R \\
+        &= L^\dg\b{\sigma}^\mu \p_\mu L + \frac{ig}{\sqrt{2}}W_\mu^+J_{L,\mu}^- + h.c + \frac{i\sqrt{g^2 + (g')^2}}{2}\nu_L^\dg\b{\sigma}^\mu\nu_L Z_\mu \\
+        &- ie \ell_L^\dg\b{\sigma}^\mu \ell_L A_\mu - \frac{i}{2}\ell_L^\dg\b{\sigma}^\mu \ell_L Z_\mu(g\cos{(\theta_W)} - g'\sin{(\theta_W)}) \\
+        &+ i\ell_R^\dg\sigma^\mu\p_\mu\ell_R -ie\ell_R^\dg\sigma^\mu\ell_R A_\mu + ig'\sin{(\theta_W)}\ell_R^\dg\sigma^\mu\ell_RZ_\mu.
+    \end{split}
+\end{equation}
+Looking at the coupling with the electromagnetic field, we have 
+\begin{equation}
+    -ie(\ell_L^\dg\b{\sigma}^\mu \ell_L + \ell_R^\dg\b{\sigma}^\mu \ell_R)A_\mu \equiv -ie\b{\psi}_\ell\gamma^\mu \psi_e A_\mu,\quad \psi_\ell \equiv 
+    \begin{pmatrix}
+        \ell_L \\
+        \ell_R
+    \end{pmatrix},
+\end{equation}
+where we see that the coupling for $\ell_L$ and $\ell_R$ is the same, according to the fact that the electromagnetic interaction conserves parity, unlike the weak interaction. We now need to give mass to leptons.
+\begin{obs}
+    In the Standard Model, neutrinos are considered massless; however, experiments observed the \emph{neutrino oscillations}, which consists in processes where the flavour of the neutrino changes, which implies that neutrinos have a mass, even though it is very small.
+\end{obs}
+To do this, we need to find a term which is Poincaré-invariant and that is conserves the $\group{U}{1}_Y$ symmetry. The invariant desired is $L^\dg H \ell_R$, together with its complex conjugate. In the vacuum, we have 
+\begin{equation}
+    GL^\dg\vmedio{H}\ell_R = g\begin{pmatrix}
+        \nu_L^\dg & \ell_R^\dg
+    \end{pmatrix}
+    \begin{pmatrix}
+        0 \\
+        v
+    \end{pmatrix} = Gv\ell_L^\dg\ell_R,
+\end{equation}
+where $G$ is the Yukawa's dimensionless coupling constant, plus excitations. In the Lagrangian, we then insert 
+\begin{equation}
+    GL^\dg H \ell_R + G\ell_R^\dg H L.
+\end{equation}
+
