@@ -521,7 +521,7 @@ Of course, there is also the orthogonal combination, defined as
 \end{equation}
 which is exactly the gauge field that describes the photon, whose mass is, as it should, $m_A^2 = 0$. 
 
-\subsection{Leptonic sector}
+\section{Leptonic sector}
 Since $t^3$ for the neutrino $\nu$ is equal to $t^3_\nu = 1/2$, then imposing that $Q_\nu = 0$, we find that its hypercharge is $Y_\nu = -1/2$. Since $Y$ is the quantic number associated to $\group{U}{1}$ and that the couple particle-neutrino must transform in the same way under such group, we must have $Y_{\ell_L} = -1/2$,which confirms that 
 \begin{equation}
     Q_{\ell_L} = -\frac{1}{2} - \frac{1}{2} = -1.
@@ -635,4 +635,157 @@ where $G$ is the Yukawa's dimensionless coupling constant, plus excitations. In 
 \begin{equation}
     GL^\dg H \ell_R + G\ell_R^\dg H L.
 \end{equation}
+The Lagrangian that we have obtained for now is 
+\begin{equation}
+    \Lag = -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^aW^{a\mu\nu} + \nsum_a(iL_a^\dg \b{\sigma}^\mu D_\mu L_a + i\ell_{R,a}\sigma^\mu D_\mu \ell_{R,a}),
+\end{equation}
+where the index $a = \{e,\mu,\tau\}$ in the leptonic term labels the corresponding leptonic family. In the Sixties and the Seventies it was understood that hadrons, like the proton and the neutron, were not elementary particles, instead they were made from smaller constituents called \emph{quarks}. Initially, there were two quarks: the \emph{up quark} $u$ and the \emph{down quark} $d$, which are organized in a left-handed doublet 
+\begin{equation}
+    Q_L := 
+    \begin{pmatrix}
+        u \\
+        d
+    \end{pmatrix}_L,
+\end{equation}
+together with the corresponding right-handed singlet, since quarks are fermions. Since they make up hadrons, their charge must be fractional, in fact 
+\begin{equation}
+    Q_u = \frac{2}{3},\quad Q_d = -\frac{1}{3},
+\end{equation}
+which is consistent with the fact that $p = uud$ and $n = udd$. Knowing the electric charge, we can find the left-handed and right-handed hypercharges
+\begin{equation}
+    Y_L = \frac{1}{6},\quad Y_{u_R} = \frac{2}{3},\,Y_{d_R} = -\frac{1}{3}.
+\end{equation}
+We can now write the covariant derivatives 
+\begin{equation}
+    D_\mu Q_L = \bigg(\p_\mu + igW_\mu + \frac{ig'}{6}B_\mu\bigg)Q_L,
+\end{equation}
+\begin{equation}
+    D_\mu u_R = \bigg(\p_\mu + \frac{2i}{3}g'B_\mu\bigg)u_R,
+\end{equation}
+\begin{equation}
+    D_\mu d_R = \bigg(\p_\mu - \frac{i}{3}g'B_\mu\bigg)d_R.
+\end{equation}
+As one can imagine, there are not only up and down quarks, but there are three quark families, in perfect symmetry to the three leptonic families. They are 
+\begin{equation}
+    \begin{pmatrix}
+        u \\
+        d
+    \end{pmatrix}_L,\quad 
+    \begin{pmatrix}
+        c \\
+        s
+    \end{pmatrix}_L,\quad
+    \begin{pmatrix}
+        t \\
+        b
+    \end{pmatrix}_L,
+\end{equation}
+together with the right-handed singlets. The Lagrangian can now be updated with a quark term 
+\begin{equation}
+    \begin{split}
+        \Lag &= -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^aW^{a\mu\nu} + \nsum_a(iL_a^\dg \b{\sigma}^\mu D_\mu L_a + i\ell_{R,a}\sigma^\mu D_\mu \ell_{R,a}) \\
+        &+ \nsum_a(iQ_{L,a}^\dg \b{\sigma}^\mu D_\mu Q_{L,a} + iu_{R,a}^\dg\sigma^\mu D_\mu u_{R,a} + id_{R,a}^\dg\sigma^\mu D_\mu d_{R,a}).
+    \end{split}
+\end{equation}
+As we did for leptons, we can find the quark current from 
+\begin{equation}
+    \begin{split}
+        \nsum_a iQ_{L,a}^\dg\b{\sigma}^\mu D_\mu Q_{L,a} &= \nsum_a i \begin{pmatrix} u_L^\dg & d_L^\dg \end{pmatrix} \b{\sigma}^\mu \bigg(-\frac{ig}{2}\bigg)
+        \begin{pmatrix}
+            0 & \sqrt{2}W_\mu^+ \\
+            0 & 0
+        \end{pmatrix}
+        \begin{pmatrix}
+            u_L \\
+            d_L
+        \end{pmatrix}_a
+        \\
+        &= \frac{g}{\sqrt{2}}\nsum_a u_{L,a}^\dg \b{\sigma}^\mu d_{L,a} W_\mu^+,
+    \end{split} 
+\end{equation}
+therefore 
+\begin{equation}
+    J_{\mu,a} = \frac{g}{\sqrt{2}}u_{L,a}^\dg \b{\sigma}^\mu d_{L,a}.
+\end{equation}
+Of course, the positive current $J_{\mu,a}^+$ is obtained considering the hermitian conjugate of the negative current. We can also see how the quarks couple with the neutral currents. To do this, we compute 
+\begin{multline}
+        -i\begin{pmatrix} u_L^\dg\b{\sigma}^\mu & d_L^\dg\b{\sigma}^\mu \end{pmatrix}
+        \begin{pmatrix}
+            \dfrac{g}{2}W_\mu^3 + \dfrac{g'}{6}B_\mu & 0 \\
+            0 & -\dfrac{g}{2}W_\mu^3 + \dfrac{g'}{6}B_\mu
+        \end{pmatrix}
+        \begin{pmatrix}
+            u \\
+            d
+        \end{pmatrix}_L = \\
+        = -\begin{pmatrix} u_L^\dg\b{\sigma}^\mu & d_L^\dg\b{\sigma}^\mu \end{pmatrix}
+        \begin{pmatrix}
+            \bigg[\dfrac{g}{2}W_\mu^3 + \dfrac{g'}{6}B_\mu\bigg]u_L \\
+            \bigg[-\dfrac{g}{2}W_\mu^3 + \dfrac{g'}{6}B_\mu\bigg]d_L
+        \end{pmatrix} = \\
+        = -\bigg[\bigg(\frac{g}{2}W_\mu^3 + \frac{g'}{6}B_\mu\bigg)u_L^\dg\b{\sigma}^\mu u_L + \bigg(-\frac{g}{2}W_\mu^3 + \frac{g'}{6}B_\mu\bigg)d_L^\dg \b{\sigma}^\mu d_L\bigg],
+\end{multline}
+from where we can extract the electromagnetic coupling term 
+\begin{multline}
+    -A_\mu\bigg[\bigg(\frac{g}{2}\sin{\theta_W} + \frac{g'}{6}\cos{\theta_W}\bigg)u_L^\dg\b{\sigma}^\mu u_L + \\ 
+    + \bigg(-\frac{g}{2}\sin{\theta_W} + \frac{g'}{6}\cos{\theta_W}\bigg)d_L^\dg \b{\sigma}^\mu d_L\bigg] = \\
+    = -A_\mu\bigg(\frac{2}{3}eu_L^\dg\b{\sigma}^\mu u_L - \frac{1}{3}ed_L^\dg \b{\sigma}^\mu d_L\bigg).
+\end{multline}
+Thus, the neutral leptonic current is 
+\begin{equation}
+    J_0^\mu = K_1u_L^\dg\b{\sigma}^\mu u_L + K_2d_L^\dg\b{\sigma}d_L,
+\end{equation}
+where $K_1$ and $K_2$ are coefficients. The right-handed quarks just to the $\group{U}{1}$ field, therefore they only contribute to the electromagnetic and neutral currents, hence the full neutral current is 
+\begin{equation}
+    J_0^\mu = K_1u_L^\dg\b{\sigma}^\mu u_L + K_2d_L^\dg\b{\sigma}d_L + K_3u_L^\dg\sigma^\mu d_L + K_4d_R^\dg\sigma^\mu d_R,
+\end{equation}
+where we notice that the coefficients $K_1,K_3$ and $K_2,K_4$ are different since the weak interaction violates parity conservation, instead for the electromagnetic current we would have $K_1 = K_3$ and $K_2 = K_4$ since this interaction preserves parity.
 
+\section{GIM mechanism}
+Like leptons, quarks appear organized in three families, however, unlike leptons, quarks can mix, as it is observed in experiments. In fact, we see that the flavour of leptons is conserved, but for the weak interaction, which involves hadrons, the flavour in general is not conserved. In the Sixties, there were discovered processes that yield to the formation of the strange quark. What was observed was a \emph{strangeness violation}, or more generally a \emph{flavour changing process}. To model this phenomenon and include the strange quark, initially was proposed to write 
+\begin{equation}
+    \begin{pmatrix}
+        u \\
+        d^\rem{C}
+    \end{pmatrix}_L \equiv 
+    \begin{pmatrix}
+        u_L \\
+        d_L\cos{\theta_\rem{C}} + s_L\sin{\theta_\rem{C}}
+    \end{pmatrix},
+\end{equation}
+where $\theta_\rem{C}$ is the \emph{Cabibbo's angle}. In this way, the charged current turns out to be  
+\begin{equation}
+    J_\mu^+ = u^\dg_L\b{\sigma}^\mu d_L\cos{\theta_\rem{C}} + u^\dg_L\b{\sigma}^\mu s_L\sin{\theta_\rem{C}}.
+\end{equation}
+This implies the existence of $W^+$ vertices, while the neutral current, which at first did not mix the doublet's components, now is 
+\begin{multline}
+    J_0^\mu \supset d_L^\dg\b{\sigma}^\mu d_L\cos^2{\theta_\rem{c}} + s_L^\dg\b{\sigma}^\mu s_L\sin^2{\theta_\rem{c}} + {} \\
+    + \sin{\theta_\rem{C}}\cos{\theta_\rem{c}}(d_L^\dg\b{\sigma}^\mu s_L + s_L^\dg\b{\sigma}^\mu d_L),
+\end{multline}
+which implies the existence of $Z$ vertices. However, experimentally is observed that processes with $\Delta Q = 0$ and $\Delta s = 2$ are heavily suppressed and cannot be justified by the initial guess of Cabibbo. 
+
+In the Seventies, the Glashow-Iliopoulos-Maiani (GIM) mechanism was proposed. For this method to work, the existence of a fourth quark was required, which should have formed the doublet 
+\begin{equation}
+    \begin{pmatrix}
+        c \\
+        -d\sin{\theta_\rem{C}} + s\cos{\theta_\rem{C}}
+    \end{pmatrix}.
+\end{equation}
+Introducing this doublet in the neutral processes, we have 
+\begin{multline}
+    J_0^\mu \supset d_L^\dg\b{\sigma}^\mu d_L\cos^2{\theta_\rem{c}} + s_L^\dg\b{\sigma}^\mu s_L\sin^2{\theta_\rem{c}} + {} \\
+    + \sin{\theta_\rem{C}}\cos{\theta_\rem{c}}(d_L^\dg\b{\sigma}^\mu s_L + s_L^\dg\b{\sigma}^\mu d_L) + {} \\
+    + d_L^\dg\b{\sigma}^\mu d_L\sin^2{\theta_{\rem{C}}} + s_L^\dg\b{\sigma}^\mu s_L\cos^2{\theta_{\rem{C}}} - {} \\
+    - \sin{\theta_\rem{C}}\cos{\theta_\rem{c}}(d_L^\dg\b{\sigma}^\mu s_L + s_L^\dg\b{\sigma}^\mu d_L), 
+\end{multline}
+where we can clearly see that the terms that mix the flavour cancels out, implying that in neutral processes there is no flavour changing. 
+
+However, things are more complicated than this, since after a while other two quarks were discovered. Thus, we can generalize the quarks with 
+\begin{equation}
+    Q_{L,i} = 
+    \begin{pmatrix}
+        u_{L,i} \\
+        d_{L,i}
+    \end{pmatrix},\quad u_{R,i},\, d_{R,i},
+\end{equation}
+so with three families, since $i = \{1,2,3\}$, that do not represent physical quarks but, as the GIM mechanism says, linear combination of them. In fact, the doublets of $\group{SU}{2}$ written using Cabibbo's angle implies that the two components are not mass eigenstates, since their high components are identified, but the down component mix different quarks. For this reason, we can say that the mass term is not diagonal. 
