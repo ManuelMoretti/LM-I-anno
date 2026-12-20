@@ -683,7 +683,7 @@ As one can imagine, there are not only up and down quarks, but there are three q
 together with the right-handed singlets. The Lagrangian can now be updated with a quark term 
 \begin{equation}
     \begin{split}
-        \Lag &= -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^aW^{a\mu\nu} + \nsum_a(iL_a^\dg \b{\sigma}^\mu D_\mu L_a + i\ell_{R,a}\sigma^\mu D_\mu \ell_{R,a}) \\
+        \Lag &= -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^aW^{a\mu\nu} + \nsum_a(iL_a^\dg \b{\sigma}^\mu D_\mu L_a + i\ell_{R,a}^\dg\sigma^\mu D_\mu \ell_{R,a}) \\
         &+ \nsum_a(iQ_{L,a}^\dg \b{\sigma}^\mu D_\mu Q_{L,a} + iu_{R,a}^\dg\sigma^\mu D_\mu u_{R,a} + id_{R,a}^\dg\sigma^\mu D_\mu d_{R,a}).
     \end{split}
 \end{equation}
@@ -788,4 +788,115 @@ However, things are more complicated than this, since after a while other two qu
         d_{L,i}
     \end{pmatrix},\quad u_{R,i},\, d_{R,i},
 \end{equation}
-so with three families, since $i = \{1,2,3\}$, that do not represent physical quarks but, as the GIM mechanism says, linear combination of them. In fact, the doublets of $\group{SU}{2}$ written using Cabibbo's angle implies that the two components are not mass eigenstates, since their high components are identified, but the down component mix different quarks. For this reason, we can say that the mass term is not diagonal. 
+so with three families, since $i = \{1,2,3\}$, that do not represent physical quarks but, as the GIM mechanism says, linear combination of them. In fact, the doublets of $\group{SU}{2}$ written using Cabibbo's angle implies that the two components are not mass eigenstates, since their high components are identified, but the down component mix different quarks. For this reason, we can say that the mass term is not diagonal. In order to give mass to both up and down quarks we need to define a $\group{SU}{2}$ doublet where the components are exchanged, that is
+\begin{equation}
+    \t{H} := i\sigma_2 H^*,
+\end{equation}
+which transforms exactly as $H$. The mass term for the quarks can be then written as 
+\begin{equation}
+    \Lag_{quark\,mass} = \sum_{a,b=1}^3G_{ab}^{(up)} Q_{L,a}^\dg Hd_{R,b} + h.c. + G_{ab}^{(down)}Q_{L,a}^\dg \t{H} u_{R,b} + h.c.,
+\end{equation}
+which in the vacuum yields to 
+\begin{equation}
+    \frac{v}{\sqrt{2}}(d^\dg_{L,a}G^{(down)}d_{R,b} + u_{L,a}^\dg G_{ab}^{(up)}u_{R,b} + h.c.),
+\end{equation}
+but the matrices $G_{ab}$ are not diagonal. Thus, the next step is to diagonalize the mass term. Recalling the fact that a generic complex matrix $G$ can be diagonalized with real and positive eigenvalues through a bi-unitary transformation, we write 
+\begin{equation}
+    \frac{v}{\sqrt{2}}G^{(up)} = U_L^\dg M^{(up)}U_R,
+\end{equation}
+\begin{equation}
+    \frac{v}{\sqrt{2}}G^{(down)} = D_L^\dg M^{(down)}D_R,
+\end{equation}
+so that we also obtain the transformations
+\begin{equation}
+    \begin{cases}
+        \t{u}_{R,a} = U_{R,ab}u_{R,b} \\
+        \t{d}_{R,a} = D_{R,ab}d_{R,b}
+    \end{cases},\quad
+    \begin{cases}
+        \t{u}_{L,a} = U_{L,ab}u_{L,b} \\
+        \t{d}_{L,a} = D_{L,ab}d_{L,b}
+    \end{cases}.
+\end{equation}
+The matrices $U_{R,L}$ and $D_{R,L}$ are unitary matrices, while $M^{(up)}$ and $M^{(down)}$ are matrices with real and positive eigenvalues of the physical particles $\t{q}$, which are mass eigenstates, while the original quarks are linear combinations of such states. We can now look at the currents. For the neutral current we have 
+\begin{equation}
+    \begin{split}
+        Q_{L,a}^\dg\b{\sigma}^\mu D_\mu Q_{L,a} &= \begin{pmatrix}
+            u_i^\dg & d^\dg_i
+        \end{pmatrix}_L\b{\sigma}^\mu 
+        \begin{pmatrix}
+            \# & 0 \\
+            0 & \#
+        \end{pmatrix}
+        \begin{pmatrix}
+            u_i \\
+            d_i
+        \end{pmatrix} \\
+        &= Z_\mu(u^\dg_{L,a}\b{\sigma}^\mu u_{L,a} + d_{L,a}^\dg\b{\sigma}^\mu d_{L,a}) \\ 
+        &= Z_\mu(\t{u}_{L,a}U_L\b{\sigma}^\mu U_L^\dg \t{u}_{L,a} + \t{d}_{L,a}D_L\b{\sigma}^\mu D_L^\dg \t{d}_{L,a}) \\
+        &= Z_\mu(\t{u}_{L,a}\b{\sigma}^\mu \t{u}_{L,a} + \t{d}_{L,a}\b{\sigma}^\mu \t{d}_{L,a}),
+    \end{split}
+\end{equation}
+where we can see that there is no flavour changing in neutral interactions. On the other hand, for the charged current we have 
+\begin{equation}
+    \begin{split}
+        Q_{L,a}^\dg\b{\sigma}^\mu D_\mu Q_{L,a} &= \begin{pmatrix}
+            u_a^\dg & d_a^\dg
+        \end{pmatrix}_L
+        \b{\sigma}^\mu  
+        \begin{pmatrix}
+            0 & \# \\
+            0 & 0
+        \end{pmatrix}
+        \begin{pmatrix}
+            u_i \\
+            d_i
+        \end{pmatrix} \\
+        &= u_{L,a}^\dg\b{\sigma}^\mu d_{L,a} \\
+        &= \t{u}_{L,a}^\dg U_L\b{\sigma}^\mu D_L^\dg \t{d}_{L,a} \\
+        &= \t{u}_{L,a}^\dg V_{\rem{CKM}} \b{\sigma}^\mu \t{d}_{L,a},
+    \end{split}
+\end{equation}
+where we have defined the \emph{Cabibbo-Kobayashi-Maskawa matrix} 
+\begin{equation}
+    V_{\rem{CKM}} := U_LD_L^\dg,
+\end{equation}
+which is a $3 \times 3$ unitary complex matrix. This matrix can be seen as a generalization to three families of the rotation matrix that we introduced with Cabibbo's angle and the GIM mechanism. Since it is complex, there are nine free parameters: three Euler angles and six phases; however, there is way to redefine the fields in order to absorb five of the six phases, remaining with just a single phase $\delta$. In this way, the CKM matrix only depends on three angles and a phase 
+\begin{equation}
+    \Phi = \diag{(e^{i\delta/2},1,e^{i\delta/2})},
+\end{equation}
+thus 
+\begin{equation}
+    V_{\rem{CKM}} = R_1\Phi R_2\Phi^*\Phi_3,
+\end{equation}
+where $R_i$ are parametrized by one of the three angles $\theta_i$. If $\delta = 0$m then the CKM matrix would be a real matrix, but if $\delta \neq 0$ then the CKM matrix would be complex, which would imply the violation of the \emph{CP symmetry}. Indeed, experimentally we measure a value for $\delta$ different from zero, and therefore the CKM matrix is complex, and the weak interaction violates the CP symmetry. This means that said matrix transforms as $V_{\rem{CKM}} \mapsto V_{\rem{CKM}}$ resulting in a non-invariant Lagrangian. 
+\begin{obs}
+    Note that we did not talk in any way about strong interactions. Just as an observation, the strong interaction is the force responsible for the stability of matter since it is the one that holds together the quarks. It is described by the $\group{SU}{3}$ gauge group and the charge is the \emph{colour}, which can assume the states \emph{red} $r$, \emph{green} $g$, and \emph{blue} $b$. The particle that mediates the interaction is called the \emph{gluon}, and it also has a colour charge, as quarks also do. However, colour is not a measurable quantity since every particle ever observed is \emph{colourless}, which means that the colour combination of the single constituents does not give a net colour charge. Moreover, quarks can not be observed as free states because of the phenomenon of \emph{confinement}, which is caused by the fact that the strength of the strong interaction grows with distance. Thus, the gauge group of the Standard Model is $\group{U}{1}_{Y} \times \group{SU}{2}_{I} \times \group{SU}{3}_c$.
+\end{obs}
+
+In the end, the Lagrangian of the Standard Model that we are able to write is 
+\begin{equation}
+    \begin{split}
+        \Lag_{SM} &= -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^aW^{a\mu\nu} + \nsum_a(iL_a^\dg \b{\sigma}^\mu D_\mu L_a + i\ell_{R,a}^\dg\sigma^\mu D_\mu \ell_{R,a}) \\
+        &+ \nsum_a(iQ_{L,a}^\dg \b{\sigma}^\mu D_\mu Q_{L,a} + iu_{R,a}^\dg\sigma^\mu D_\mu u_{R,a} + id_{R,a}^\dg\sigma^\mu D_\mu d_{R,a}) \\
+        &+ (D_\mu H)^\dg(D_\mu H) - \frac{\lambda}{4}\bigg(H^\dg H - \frac{v^2}{2}\bigg)^2 \\
+        &+ \sum_{a,b=1}^3 G_{ab}^{(up)} Q_{L,a}^\dg Hd_{R,b} + h.c. + \sum_{a,b=1}^3 G_{ab}^{(down)}Q_{L,a}^\dg \t{H} u_{R,b} + h.c.
+    \end{split}
+\end{equation}
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+        \hline
+        & \multicolumn{2}{c|}{Higgs} & \multicolumn{4}{c|}{Leptons} & \multicolumn{4}{c|}{Quarks} \\
+        \hline
+        & $h^+$ & $h^0$ & $\nu_L$ & $l_L$ & $\nu_R$ & $l_R$ & $u_L$ & $d_L$ & $u_R$ & $d_R$ \\
+        \hline
+        $Q$ & $+1$ & $0$ & $0$ & $-1$ & $0$ & $-1$ & $+\frac{2}{3}$ & $-\frac{1}{3}$ & $+\frac{2}{3}$ & $-\frac{1}{3}$ \\
+        $I_3$ & $+\frac{1}{2}$ & $-\frac{1}{2}$ & $+\frac{1}{2}$ & $-\frac{1}{2}$ & $0$ & $0$ & $+\frac{1}{2}$ & $-\frac{1}{2}$ & $0$ & $0$ \\
+        $Y$ & $+1$ & $+1$ & $-1$ & $-1$ & $0$ & $-2$ & $+\frac{1}{3}$ & $+\frac{1}{3}$ & $+\frac{4}{3}$ & $-\frac{2}{3}$ \\
+        \hline
+    \end{tabular}
+    \caption{quantum numbers of elementary particles.}
+    \label{tab: quantum numbers of Higgs boson, leptons, and quarks}
+\end{table}
