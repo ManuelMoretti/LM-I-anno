@@ -4,7 +4,7 @@ There are a few ways to quantize a theory. The familiar \emph{canonical quantiza
 A different way to quantize a theory is the \emph{Feynman quantization method}, which has the advantage that it is a really convenient way to derive correlation functions, the main object that we want to compute in Quantum Field Theory (QFT). In practice, we first need to define a \emph{partition function}, or equivalently the \emph{free-energy}, from where, using only functional derivatives, we compute the correlation functions that we need. 
 
 \section{Reminiscences of Quantum Mechanics}
-In Quantum Mechanics (QM), an initial state $\ket{q_i,t_i}$ can evolve into a final state $\ket{q_f,t_f}$ through the time evolution operator 
+In Quantum Mechanics, an initial state $\ket{q_i,t_i}$ can evolve into a final state $\ket{q_f,t_f}$ through the time evolution operator 
 \begin{equation}
     U(t_f - t_i) := e^{-iH(t_f - t_i)}. 
 \end{equation}
@@ -82,11 +82,11 @@ where $\pathd q$ is the measure of the \emph{path integral}, and where identifie
 \begin{equation}
     S = \int^{t_f}_{t_i}dt\,\bigg[\frac{1}{2}m^2\dot{q}^2 - V(q)\bigg].
 \end{equation}
-In QM, the trajectory is not a well-defined concept: the particle simultaneously follows all the possible trajectories each with weight $e^{iS/\hbar}$. To retrieve Classical Mechanics, we need to send $\hbar \to 0$. In fact, more generally we have 
+In Quantum mechanics, the trajectory is not a well-defined concept: the particle simultaneously follows all the possible trajectories each with weight $e^{iS/\hbar}$. To retrieve Classical Mechanics, we need to send $\hbar \to 0$. In fact, more generally we have 
 \begin{equation}
     \int dx\,e^{if(x)/\Lambda} \simeq e^{if(x_0)/\Lambda}\int dx\,e^{[if''(x_0)/\Lambda](x - x_0)^2},
 \end{equation}
-with $x_0$ a point such that $f'(x_0) = 0$. The dominant term then, for $\Lambda \to 0$, is $e^{if(x_0)/\Lambda}$. Hence, the classical solution corresponds to the one that extremises the action $S$, and it is the one that one gets from the dominant term when $\hbar \to 0$. 
+with $x_0$ a point such that $f'(x_0) = 0$. The dominant term then, for $\Lambda \to 0$, is $e^{if(x_0)/\Lambda}$. Hence, the classical solution corresponds to the one that extrema the action $S$, and it is the one that one gets from the dominant term when $\hbar \to 0$. 
 
 Suppose now that we want to compute the probability
 \begin{equation}
@@ -441,11 +441,54 @@ The latter result for the 4-point function is really important since it shows us
 \end{equation}
 where $\NO{(\cdots)}$ is the \emph{normal ordering operator}. Moreover, one can also represent the Green's functions in a pictorial way; for example, $G_2(x_1,x_2)$ and $G_4(x_1,x_2,x_3,x_4)$ can be expressed as the following diagrams
 \begin{equation}
-    +FD.
+    G_4(x_1,\dots,x_4) = \begin{tikzpicture}[scale=0.8, transform shape, baseline={([yshift=-0.1cm]current bounding box.center)}]
+    \begin{feynman}
+    
+    \vertex (a) {3};
+    \vertex [above=1.2cm of a] (a1) {1};
+    
+    \vertex [right=0.8cm of a] (b) {4};
+    \vertex [above=1.2cm of b] (b1) {2};
+
+    \diagram* {
+      (a) -- [scalar] (a1), (b) -- [scalar] (b1)
+    };
+    \end{feynman}
+    \end{tikzpicture} 
+    +
+    \begin{tikzpicture}[scale=0.8, transform shape, baseline={([yshift=-0.1cm]current bounding box.center)}]
+    \begin{feynman}
+    
+    \vertex (a) {3};
+    \vertex [above=0.8cm of a] (a1) {1};
+    
+    \vertex [right=1.2cm of a] (b) {4};
+    \vertex [above=0.8cm of b] (b1) {2};
+
+    \diagram* {
+      (a1) -- [scalar] (b1), (a) -- [scalar] (b)
+    };
+    \end{feynman}
+    \end{tikzpicture}
+    +
+    \begin{tikzpicture}[scale=0.8, transform shape, baseline={([yshift=-0.1cm]current bounding box.center)}]
+    \begin{feynman}
+    
+    \vertex (a) {3};
+    \vertex [above=1.2cm of a] (a1) {1};
+    
+    \vertex [right=0.8cm of a] (b) {4};
+    \vertex [above=1.2cm of b] (b1) {2};
+
+    \diagram* {
+      (a) -- [scalar] (b1), (a1) -- [scalar] (b)
+    };
+    \end{feynman}
+    \end{tikzpicture}
 \end{equation}
-By looking at those, we can see that all the diagrams, expect the one for the 2-point function, are \emph{disconnected diagrams}\footnote{Here with ``disconnected'' we refer to all the diagrams that to be drawn require to lift the pen from the paper.}. This means that the free partition function is the generator of all the diagrams, both connected and disconnected. However, we are interested in connected diagrams for the most part, so we now ask ourselves if there is a way to get only the connected diagrams, while removing the disconnected ones. For this purpose, we define 
+By looking at those, we can see that all the diagrams, except the one for the 2-point function, are \emph{disconnected diagrams}\footnote{Here with ``disconnected'' we refer to all the diagrams that to be drawn require to lift the pen from the paper.}. This means that the free partition function is the generator of all the diagrams, both connected and disconnected. However, we are interested in connected diagrams for the most part, so we now ask ourselves if there is a way to get only the connected diagrams, while removing the disconnected ones. For this purpose, we define 
 \begin{equation}
-    \PF[J] = e^{-\HE[J]},
+    \PF[J] := e^{-\HE[J]},
 \end{equation}
 where the functional
 \begin{equation}
@@ -559,7 +602,7 @@ Through the integration, everything becomes connected. All the various terms are
 \begin{equation}
     \alpha_2 - \frac{1}{2}\alpha_1^2 = \frac{1}{2}\alpha_1^2 + \alpha_2^C - \frac{1}{2}\alpha_1^2 \equiv \alpha_2^{\rem{C}}.
 \end{equation}
-+LEZIONE 12.11 DA FINIRE.
++FINISH LECTURE 12.11.
 
 \section{Spinor fields}
 Until now, we have worked with scalar fields, which describe bosons. However, the other important field is the spinor, which describes fermions instead. In particular, they are typically described through Dirac spinors, denoted as $\psi_\alpha(x)$, where $\alpha$ is the spinor index, not to be confused with a Lorentz index. The main difference between bosons and fermions is that the former satisfy commutation relations, while the latter satisfy anti-commutation relations. For this purpose, it is convenient to introduce the \emph{Grassmann numbers}, also called \emph{G-numbers}. Given a G-number $\theta$, this is defined such that it satisfies 
@@ -842,11 +885,39 @@ which is the only connected Green's function, as expected for a free theory.
 \begin{ex}
     Consider the correlation function $\mybrakett{0}{\TO{\psi_1\psi_2\b{\psi}_3\b{\psi}_4}}{0}$. Using Wick's theorem, we have 
     \begin{equation}
-        \begin{split}
-            \mybrakett{0}{\TO{\psi_1\psi_2\b{\psi}_3\b{\psi}_4}}{0} &= \wick{\c1 \psi_1 \c2 \psi_2 \c1 {\b{\psi}_3} \c2 {\b{\psi}_4}} + \wick{\c1 \psi_2 \c2 \psi_2 \c2 {\b{\psi}_3} \c1 {\b{\psi}_4}} \\
+        \begin{aligned}
+            \mybrakett{0}{\TO{\psi_1\psi_2\b{\psi}_3\b{\psi}_4}}{0} &= \wick{\c1 \psi_1 \c2 \psi_2 \c1 {\b{\psi}_3} \c2 {\b{\psi}_4}} + \wick{\c1 \psi_1 \c2 \psi_2 \c2 {\b{\psi}_3} \c1 {\b{\psi}_4}} \\
             &= -\wick{\c1 \psi_1 \c1 {\b{\psi}_3} \c1 \psi_2 \c1 {\b{\psi}_4}} + \wick{\c1 \psi_1 \c1 {\b{\psi}_4} \c1 \psi_2 \c1 {\b{\psi}_3}} \\
-            &= +FD.
-        \end{split}
+            &= \begin{tikzpicture}[scale=0.8, transform shape, baseline={([yshift=-0.1cm]current bounding box.center)}]
+            \begin{feynman}
+            
+            \vertex (a) {\emph{3}};
+            \vertex [above=0.8cm of a] (a1) {\emph{1}};
+            
+            \vertex [right=1.2cm of a] (b) {\emph{4}};
+            \vertex [above=0.8cm of b] (b1) {\emph{2}};
+
+            \diagram* {
+            (a1) -- [scalar] (b1), (a) -- [scalar] (b)
+            };
+            \end{feynman}
+            \end{tikzpicture}
+            +
+            \begin{tikzpicture}[scale=0.8, transform shape, baseline={([yshift=-0.1cm]current bounding box.center)}]
+            \begin{feynman}
+            
+            \vertex (a) {\emph{3}};
+            \vertex [above=1.2cm of a] (a1) {\emph{1}};
+            
+            \vertex [right=0.8cm of a] (b) {\emph{4}};
+            \vertex [above=1.2cm of b] (b1) {\emph{2}};
+
+            \diagram* {
+            (a) -- [scalar] (b1), (a1) -- [scalar] (b)
+            };
+            \end{feynman}
+            \end{tikzpicture}.
+        \end{aligned}
     \end{equation}
     Using functional derivatives, we have 
     \begin{equation}

@@ -61,7 +61,7 @@ and if $m^2 < 0$ then $\phi^{(0)}_1 = 0$ correspond to a maximum since it makes 
 \begin{equation}
     V''(\phi) = m^2 + \frac{\lambda}{2}\bigg(-\frac{6m^2}{\lambda}\bigg) = -2m^2 > 0.
 \end{equation}
-Therefore, the potential $V(\phi)$ has the form shown in figure +REF +FIG, where we can see the local maximum at $\phi_1^{(0)} = 0$ and the two minima at $\phi^{(0)}_{2-} = -\sqrt{-6m^2/\lambda}$ and $\phi^{(0)}_{2+} = \sqrt{-6m^2/\lambda}$. Identifying for convenience $\phi_{2-}^{(0)} \equiv v$ and $\varphi = \phi - v$, we can try to expand the potential around $v$ and get 
+Therefore, the potential $V(\phi)$ has the form shown in figure \ref{fig: field potential}, where we can see the local maximum at $\phi_1^{(0)} = 0$ and the two minima at $\phi^{(0)}_{2-} = -\sqrt{-6m^2/\lambda}$ and $\phi^{(0)}_{2+} = \sqrt{-6m^2/\lambda}$. Identifying for convenience $\phi_{2-}^{(0)} \equiv v$ and $\varphi = \phi - v$, we can try to expand the potential around $v$ and get 
 \begin{equation}
     \begin{split}
         V(\phi) &= \frac{m^2}{2}(\varphi + v)^2 + \frac{\lambda}{4!}(\varphi + v)^4 \\
@@ -69,6 +69,25 @@ Therefore, the potential $V(\phi)$ has the form shown in figure +REF +FIG, where
         &= \bigg(m^2 + \frac{\lambda}{6}\varphi v^2\bigg)\varphi v + \bigg(\frac{m^2}{2} + \frac{\lambda}{4}v^2\bigg)\varphi^2 + \frac{\lambda}{2}v\varphi^3 + \frac{\lambda}{4!}\varphi^4.
     \end{split}
 \end{equation}
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=stealth, scale=1.2]
+    % Assi cartesiani
+    \draw[->, thick] (-2.6, 0) -- (2.6, 0) node[right] {$\phi$};
+    \draw[->, thick] (0, -1.2) -- (0, 3.0) node[above] {$V(\phi)$};
+
+    % Curva del potenziale V(phi) = 0.5*(phi^4 - 2*phi^2)
+    \draw[thick, smooth, domain=-1.9:1.9, samples=100] 
+      plot (\x, {0.5*((\x)^4 - 2*(\x)^2)});
+
+    % Linee tratteggiate ed etichette per i due minimi
+    \draw[dashed, gray] (-1, -0.5) -- (-1, 0) node[above, black] {$\phi^{(0)}_{2-}$};
+    \draw[dashed, gray] (1, -0.5) -- (1, 0) node[above, black] {$\phi^{(0)}_{2+}$};
+  \end{tikzpicture}
+  \caption{field potential with minima $\phi^{(0)}_{2-}$ e $\phi^{(0)}_{2+}$.}
+  \label{fig: field potential}
+\end{figure}
+
 From the latter expression, we can clearly see that the $\phi^4$ interaction is not the only one present, but there is also a $\phi^3$ interaction. Moreover, the coefficient of $\varphi^2$ gives us the mass of the particle, which is $-2m^2$ as we said before; in fact, we have
 \begin{equation}
     \bigg[\frac{m^2}{2} + \frac{\lambda}{4}\bigg(-\frac{6m^2}{\lambda}\bigg)\bigg] = \frac{1}{2}(-2m^2).
@@ -647,7 +666,7 @@ where the index $a = \{e,\mu,\tau\}$ in the leptonic term labels the correspondi
         d
     \end{pmatrix}_L,
 \end{equation}
-together with the corresponding right-handed singlet, since quarks are fermions. Since they make up hadrons, their charge must be fractional, in fact 
+together with the associated right-handed singlet, since quarks are fermions. Since they make up hadrons, their charge must be fractional, in fact 
 \begin{equation}
     Q_u = \frac{2}{3},\quad Q_d = -\frac{1}{3},
 \end{equation}

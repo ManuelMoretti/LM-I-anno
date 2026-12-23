@@ -88,34 +88,45 @@ Now that we obtained the partition function \eqref{eq: partition function for Yu
 \end{equation}
 Converting this into a Feynman diagram we get the following one 
 \begin{equation}
-    +FD.
+    \feynmandiagram[inline=(v.base),
+    scale=0.9, horizontal=a to v, layered layout,
+    transform shape] {
+    a [dot, label=\ensuremath{x}] -- [scalar, edge label=\(\Delta\), pos=0.5] v [dot,label= above:\ensuremath{\scriptstyle \gamma}, label=below:\ensuremath{\scriptstyle \lambda}] -- [anti fermion, edge label=\ensuremath{e^+}, pos=0.5] b [dot, label=\ensuremath{z,\scriptstyle\alpha}], v -- [fermion, edge label=\(e^-\)] c [dot, label=below:\ensuremath{y,\scriptstyle\beta}]
+    };
 \end{equation}
 The Feynman rule for the vertex in Yukawa's theory is therefore
 \begin{equation}
-    +FD \mapsto -ig\int d^4w\,\delta_{\gamma\lambda}.
+    \feynmandiagram[inline=(v.base),
+    scale=0.7, horizontal=a to v, layered layout] {
+    a [dot] -- [scalar] v [dot,label= above:\ensuremath{\scriptstyle \gamma}, label=below:\ensuremath{\scriptstyle \lambda}] -- [anti fermion] b [dot], v -- [fermion] c [dot]
+    }; \mapsto -ig\int d^4w\,\delta_{\gamma\lambda}.
 \end{equation}
 We can briefly look at the 1-point function, which is 
 \begin{equation}
     \begin{split}
-        G^{(1)}_\phi(x) = \frac{\delta}{\delta J_x}\HE[J,\eta,\b{\eta}]\bigg|_{\eta,\b{\eta} = 0} &= \vmedio{S_{\alpha\alpha}(y - y)\Delta_{xy}}_y = +FD.
+        G^{(1)}_\phi(x) = \frac{\delta}{\delta J_x}\HE[J,\eta,\b{\eta}]\bigg|_{\eta,\b{\eta} = 0} &= \vmedio{S_{\alpha\alpha}(y - y)\Delta_{xy}}_y  \\
+        &\equiv
+        \feynmandiagram[inline={([yshift=-0.1cm]current bounding box.center)}, layered layout, horizontal=a to v, scale=0.9, transform shape] {a [label=\ensuremath{x}] -- [scalar,edge label=\ensuremath{\Delta}] v [dot, label=right:\ensuremath{\scriptstyle\alpha,\beta}] -- [half left, looseness=1.5] v1 -- [half left, looseness=1.5] v };.
     \end{split}
 \end{equation}
 Now, the 4-point function starts at order $g^2$ since at order $g$ we can not build a consistent interaction with the Feynman rules of Yukawa's theory, this is 
 \begin{equation}
     \begin{split}
-        G^{4}_{\phi\phi\psi\b{\psi}}(x,y,z,w) &= (-ig)^2\int d^4u\,d^4v\,\Delta_{wu}\Delta_{zv} \\
+        G^{(4)}_{\phi\phi\psi\b{\psi}}(x,y,z,w) &= (-ig)^2\int d^4u\,d^4v\,\Delta_{wu}\Delta_{zv} \\
         &\times S_{\alpha_1\gamma_1}(u - x)S_{\gamma_2\delta_1}(v - u)S_{\gamma_\beta}(y - v)\delta_{\gamma_1\gamma_2}\delta_{\delta_1\delta_2} \\
         &= (-ig)^2\int d^4u\,d^4v\,\Delta_{wu}\Delta_{zv} [S_{ux}S_{vu}S_{yv}]_{\alpha\beta},
     \end{split}
 \end{equation}
 whose Feynman diagram is 
 \begin{equation}
-    +FD.
+    \feynmandiagram[horizontal=v1 to v2, inline=(v1.base), scale=0.9] {
+    a [dot, label=below:\ensuremath{w}] -- [scalar] v1 [dot, label=left:\ensuremath{u}, label=\ensuremath{\scriptstyle\gamma_1}, label=below:\ensuremath{\scriptstyle\gamma_2}], b [dot, label=below:\ensuremath{z}] -- [scalar] v2 [dot, label=right:\ensuremath{v}, label=\ensuremath{\scriptstyle\delta_1}, label=below:\ensuremath{\scriptstyle\delta_2}], v1 -- [fermion] v2, v1 -- [anti fermion] c [dot, label=\ensuremath{x,\scriptstyle \alpha}], v2 -- [fermion] d [dot, label=\ensuremath{y,\scriptstyle \beta}]  
+    };
 \end{equation}
 The second contribution for the 4-point function is at order $g^4$, this is 
 \begin{equation}
     \begin{split}
-        G^{4}_{\phi\phi\phi\phi}(x,y,z,w) &= (-ig)^4\int d^4x \,d^4y\,d^4z\,d^4w\,\Delta_{xa}\Delta_{wb}\Delta_{yc}\Delta_{zf} \\
+        G^{(4)}_{\phi\phi\phi\phi}(x,y,z,w) &= (-ig)^4\int d^4x \,d^4y\,d^4z\,d^4w\,\Delta_{xa}\Delta_{wb}\Delta_{yc}\Delta_{zf} \\
         & \times S_{\alpha_1\alpha_2}(b - a)S_{\beta_1\beta_2}(f - b)S_{\gamma_1\gamma_2}(c - f)S_{\delta_1\delta_2}(a - c) \\
         &\times \delta_{\alpha_2\beta_1}\delta_{\beta_2\gamma_1}\delta_{\gamma_2\delta_1}\delta_{\alpha_1\beta_2} \\
         &= (-ig)^4\int d^4x \,d^4y\,d^4z\,d^4w\,\Delta_{xa}\Delta_{wb}\Delta_{yc}\Delta_{zf} \\
@@ -124,7 +135,24 @@ The second contribution for the 4-point function is at order $g^4$, this is
 \end{equation}
 whose Feynman diagram is 
 \begin{equation}
-    +FD.
+    \begin{tikzpicture}[scale=0.8, transform shape, baseline={([yshift=-0.1cm]current bounding box.center)}]
+    \begin{feynman}
+    
+    \vertex [dot, label=below:\ensuremath{c}] (a) {};
+    \vertex [dot, above=1.5cm of a, label=\ensuremath{a}] (b) {};
+    \vertex [dot, right=1.5cm of b, label=\ensuremath{b}] (c) {};
+    \vertex [dot, below=1.5cm of c, label=below:\ensuremath{f}] (d) {};
+
+    \vertex [left=1.2cm of a] (i1) {$y,\phi$};
+    \vertex [left=1.2cm of b] (i2) {$x,\phi$};
+    \vertex [right=1.2cm of c] (f1) {$w,\phi$};
+    \vertex [right=1.2cm of d] (f2) {$z,\phi$};
+
+    \diagram* {
+      (a) -- [fermion] (b), (b) -- [fermion] (c), (c) -- [fermion] (d), (d) -- [fermion] (a), (i1) -- [scalar] (a), (i2) -- [scalar] (b), (f1) -- [scalar] (c), (f2) -- [scalar] (d)
+    };
+    \end{feynman}
+    \end{tikzpicture}
 \end{equation}
 The Feynman rules can be written in momentum space through Fourier transforms 
 \begin{equation}
@@ -132,7 +160,7 @@ The Feynman rules can be written in momentum space through Fourier transforms
 \end{equation}
 where we identify the Feynman propagator in momentum space as 
 \begin{equation}
-    \t{\Delta}(k) \equiv \frac{i}{k^2 - m^2 + i\epsilon} = +FD.
+    \t{\Delta}(k) \equiv \frac{i}{k^2 - m^2 + i\epsilon} = \feynmandiagram[inline={([yshift=-0.3cm]current bounding box.center)}, layered layout, horizontal=a to v, scale=2] { a [dot] -- [momentum={[arrow distance=3.5pt]\ensuremath{k}}] v [dot]};\,.
 \end{equation}
 Similarly, the fermion propagator can be written as 
 \begin{eqnarray}
@@ -157,7 +185,10 @@ where we can also identify the Dirac's delta definition which gives the conserva
 \end{equation}
 Thus, considering also the spinor indices, the Feynman rule for the vertex is momentum space is 
 \begin{equation}
-    +FD = -ig\delta_{\alpha\beta}\delta^4(k + p - q).
+    \feynmandiagram[inline=(v.base),
+    scale=0.9, horizontal=a to v, layered layout, transform shape] {
+    a [dot] -- [scalar, momentum={[arrow distance=3.5pt]\ensuremath{k}}] v [dot, label= above:\ensuremath{\scriptstyle \alpha}, label=below:\ensuremath{\scriptstyle \beta}] -- [anti fermion, rmomentum'={[arrow distance=3.5pt]\ensuremath{p}}] b [dot], v -- [fermion, momentum'={[arrow distance=3.5pt]\ensuremath{q}}] c [dot]
+    }; = -ig\delta_{\alpha\beta}\delta^4(k + p - q).
 \end{equation}
 
 \section{Scattering amplitudes}
@@ -311,7 +342,47 @@ Then, we need to add zero on the right-hand side, getting
         &+ \frac{1}{\sqrt{2E_p}}\mybrakett{\rem{out}}{a^\dg_{\rem{out}}(\v{p}_1)}{\v{p}_2,\dots,\v{p}_n}_{\rem{in}}.
     \end{split}
 \end{equation}
-To continue, we also need to assume that we only care for processes where there is no \emph{forward scattering}. This kind of processes in fact include particles that do not interact during the scattering, resulting in at least one particle that has initial momentum equal to its final momentum. These types of scattering processes are schematically represented in the following Feynman's diagram +FD. In order to remove forward scattering processes, we need to impose that 
+To continue, we also need to assume that we only care for processes where there is no \emph{forward scattering}. This kind of processes in fact include particles that do not interact during the scattering, resulting in at least one particle that has initial momentum equal to its final momentum. These types of scattering processes are schematically represented in the following Feynman's diagram
+\begin{equation}
+    \begin{tikzpicture}[baseline={(current bounding box.center)}, scale=0.9]
+  \begin{feynman}
+    % Linea superiore disconnessa con etichetta p_1
+    \vertex (topL) at (-2, 1.2);
+    \vertex (topR) at (2, 1.2);
+
+    % Bolla centrale vuota (ellisse con bordo nero e senza colore)
+    \node[draw, ellipse, minimum width=2cm, minimum height=1.35cm] (blob) at (0, 0) {};
+
+    % Estremi delle 3 gambe a sinistra
+    \vertex (i1) at (-2, 0.5);
+    \vertex (i2) at (-2, -0);
+    \vertex (i3) at (-2, -0.5);
+
+    % Estremi delle 4 gambe a destra
+    \vertex (f1) at (2, 0.55);
+    \vertex (f2) at (2, 0.25);
+    \vertex (f3) at (2, -0.25);
+    \vertex (f4) at (2, -0.55);
+
+    \diagram* {
+      % Linea superiore p_1
+      (topL) -- [plain, edge label=\(p_1\)] (topR),
+
+      % Gambe sinistre collegate al bordo dell'ellisse
+      (i1) -- [plain] (blob.160),
+      (i2) -- [plain] (blob.180),
+      (i3) -- [plain] (blob.200),
+
+      % Gambe destre collegate al bordo dell'ellisse
+      (blob.20)  -- [plain] (f1),
+      (blob.5)   -- [plain] (f2),
+      (blob.-5) -- [plain] (f3),
+      (blob.-20) -- [plain] (f4),
+    };
+  \end{feynman}
+\end{tikzpicture}\quad.
+\end{equation}
+In order to remove forward scattering processes, we need to impose that 
 \begin{equation}
     \bra{\rem{out}}a^\dg_{\rem{out}}(\v{p}_i) = 0,\quad \v{q}_j \neq \v{p}_i,\,\forall i,j.
 \end{equation}
@@ -418,11 +489,57 @@ Finally, the \emph{LSZ reduction formula} for scalar fields (from the physicists
         &\times \t{G}_{\rem{amp}}(p_1,\dots,p_n,q_1,\dots,q_m).
     \end{split}
 \end{equation}
-+DA CHIARIRE I FATTORI DEL RHS. 
+% +DA CHIARIRE I FATTORI DEL RHS. 
 \begin{ex}
     Consider the scattering between two initial particles with momentum $\v{p}_1$ and $\v{p}_2$, resulting in two final particles with momentum $\v{q}_1$ and $\v{q}_2$. In the $\phi^4$-theory, one of the Feynman's diagrams that make up the amplitude is 
     \begin{equation}
-        +FD.
+        \begin{tikzpicture}[baseline={([yshift=-0.3cm]current bounding box.center)}, scale = 0.7]
+        \begin{feynman}
+
+        \vertex[dot] (a) {};
+        \vertex[dot, right=1cm of a] (b) {};
+        \vertex[above left=0.8cm and 0.8cm of a] (a1) {};
+        \vertex[below left=0.8cm and 0.8cm of a] (a2) {};
+        \vertex[above right=0.8cm and 0.8cm of b] (b1) {};
+        \vertex[below right=0.8cm and 0.8cm of b] (b2) {};
+
+        \diagram* {
+            (a1) -- [momentum'={[arrow distance=3.5pt]\ensuremath{p_1}}] (a), (a2) -- [momentum'={[arrow distance=3.5pt]\ensuremath{p_2}}] (a), (a) -- [bend right=60, rmomentum'={[arrow distance=3.5pt]\ensuremath{k_2}}] (b), (b) -- [bend right=60, momentum'={[arrow distance=3.5pt]\ensuremath{k_1}}] (a), (b) -- [momentum'={[arrow distance=3.5pt]\ensuremath{q_1}}] (b1), (b) -- [momentum'={[arrow distance=3.5pt]\ensuremath{q_2}}] (b2)
+            };
+        \end{feynman}
+        \end{tikzpicture}
+        \bigg(+
+        \begin{tikzpicture}[baseline={([yshift=-0.2cm]current bounding box.center)}, scale = 0.7]
+        \begin{feynman}
+
+        \vertex[dot] (a) {};
+        \vertex[dot, below=1cm of a] (b) {};
+        \vertex[left=0.8cm of a] (a1) {};
+        \vertex[right=0.8cm of a] (a2) {};
+        \vertex[left=and 0.8cm of b] (b1) {};
+        \vertex[right=0.8cm of b] (b2) {};
+
+        \diagram* {
+        (a1) -- (a), (a2) -- (a), (a) -- [bend right=60] (b), (b) -- [bend right=60] (a), (b) -- (b1), (b) -- (b2)
+        };
+    \end{feynman}
+    \end{tikzpicture}
+    + \begin{tikzpicture}[baseline={([yshift=-0.2cm]current bounding box.center)}, scale = 0.7]
+        \begin{feynman}
+
+        \vertex[dot] (a) {};
+        \vertex[dot, below=1cm of a] (b) {};
+        \vertex[left=0.8cm of a] (a1) {};
+        \vertex[right=1.3cm of a] (a2) {};
+        \vertex[left=0.8cm of b] (b1) {};
+        \vertex[right=1.3cm of b] (b2) {};
+
+        \diagram* {
+        (a1) -- (a), (b2) -- (a), (a) -- [bend right=60] (b), (b) -- [bend right=60] (a), (b) -- (b1), (b) -- (a2)
+        };
+    \end{feynman}
+    \end{tikzpicture}
+    \bigg)
     \end{equation}
     Using what we just saw, we can immediately write 
     \begin{equation}
@@ -676,7 +793,75 @@ In particular, the processes whose scattering amplitude we are going to compute 
 \subsection{\texorpdfstring{$e^- + e^- \to \phi + \phi$}{e+ + e- in 2phi} interaction}
 At tree-level, this process consists in two inequivalent Feynman's diagrams, they are 
 \begin{equation}
-    +FD.
+    \begin{tikzpicture}[baseline={([yshift=-0.1cm]current bounding box.center)},scale=0.7]
+  \begin{feynman}
+    % Linea superiore: estremi e punti di cambio segmento
+    \vertex (i1) at (0, 1.6);
+    \vertex (a1) at (1.5, 1.6);
+    \vertex [dot] (w) at (2.5, 1.6) {};
+    \vertex (b1) at (3.5, 1.6);
+    \vertex (f1) at (5.0, 1.6);
+
+    % Linea inferiore: estremi e punti di cambio segmento
+    \vertex (i2) at (0, 0);
+    \vertex (a2) at (1.5, 0);
+    \vertex [dot, label=below:\ensuremath{(1)}] (z) at (2.5, 0) {};
+    \vertex (b2) at (3.5, 0);
+    \vertex (f2) at (5.0, 0);
+
+    \diagram* {
+      % Fermioni superiori con momenti p_1 e p_3
+      (i1) -- [fermion, momentum=\(p_1\)] (a1)
+           -- (w)
+           -- [scalar] (b1)
+           -- [scalar, momentum=\(k_1\)] (f1),
+
+      % Fermioni inferiori con momenti p_2 e p_4
+      (i2) -- [anti fermion, momentum=\(p_2\)] (a2)
+           -- (z)
+           -- [scalar] (b2)
+           -- [scalar, momentum=\(k_2\)] (f2),
+
+      % Propagatore interno tratteggiato con momento p verso il basso
+      (w) -- [fermion, momentum=\(\ell\)] (z),
+    };
+  \end{feynman}
+\end{tikzpicture} 
++
+\begin{tikzpicture}[baseline={([yshift=-0.1cm]current bounding box.center)},scale=0.7]
+  \begin{feynman}
+    % Linea superiore
+    \vertex (i1) at (0, 1.6);
+    \vertex (a1) at (1.5, 1.6);
+    \vertex [dot] (w) at (2.5, 1.6) {};
+    \vertex (b1) at (3.5, 1.6);
+    \vertex (f1) at (5.0, 1.6);
+
+    % Linea inferiore
+    \vertex (i2) at (0, 0);
+    \vertex (a2) at (1.5, 0);
+    \vertex [dot, label=below:\ensuremath{(2)}] (z) at (2.5, 0) {};
+    \vertex (b2) at (3.5, 0);
+    \vertex (f2) at (5.0, 0);
+
+    \diagram* {
+      % Tratti entranti
+      (i1) -- [fermion, momentum=\(p_1\)] (a1) -- (w),
+      (i2) -- [anti fermion, momentum=\(p_2\)] (a2) -- (z),
+
+      % Incrocio centrale
+      (w) -- [scalar] (b2),
+      (z) -- [scalar] (b1),
+
+      % Tratti uscenti
+      (b1) -- [scalar, momentum=\(k_1\)] (f1),
+      (b2) -- [scalar, momentum=\(k_2\)] (f2),
+
+      % Propagatore interno tratteggiato con momento p a sinistra verso il basso
+      (w) -- [fermion, momentum'=\(\ell\)] (z),
+    };
+  \end{feynman}
+\end{tikzpicture}
 \end{equation}
 The scattering amplitude of this process is denoted as always with $\amp \equiv \mybraket{\rem{out}}{\rem{in}}$, and we can write it as 
 \begin{equation}
@@ -893,7 +1078,75 @@ but we still need to renormalize it.
 \subsection{\texorpdfstring{$e^- + e^- \to e^- + e^-$}{2e- in 2e-} interaction}
 The Feynman's diagrams for this interaction are 
 \begin{equation}
-    +FD,
+        \begin{tikzpicture}[baseline={([yshift=-0.1cm]current bounding box.center)},scale=0.7]
+  \begin{feynman}
+    % Linea superiore: estremi e punti di cambio segmento
+    \vertex (i1) at (0, 1.6);
+    \vertex (a1) at (1.5, 1.6);
+    \vertex [dot] (w) at (2.5, 1.6) {};
+    \vertex (b1) at (3.5, 1.6);
+    \vertex (f1) at (5.0, 1.6);
+
+    % Linea inferiore: estremi e punti di cambio segmento
+    \vertex (i2) at (0, 0);
+    \vertex (a2) at (1.5, 0);
+    \vertex [dot, label=below:\ensuremath{(1)}] (z) at (2.5, 0) {};
+    \vertex (b2) at (3.5, 0);
+    \vertex (f2) at (5.0, 0);
+
+    \diagram* {
+      % Fermioni superiori con momenti p_1 e p_3
+      (i1) -- [fermion, momentum=\(p_1\)] (a1)
+           -- (w)
+           -- [plain] (b1)
+           -- [fermion, momentum=\(k_1\)] (f1),
+
+      % Fermioni inferiori con momenti p_2 e p_4
+      (i2) -- [anti fermion, momentum=\(p_2\)] (a2)
+           -- (z)
+           -- [plain] (b2)
+           -- [fermion, momentum=\(k_2\)] (f2),
+
+      % Propagatore interno tratteggiato con momento p verso il basso
+      (w) -- [scalar, momentum=\(\ell\)] (z),
+    };
+  \end{feynman}
+\end{tikzpicture} 
++
+\begin{tikzpicture}[baseline={([yshift=-0.1cm]current bounding box.center)},scale=0.7]
+  \begin{feynman}
+    % Linea superiore
+    \vertex (i1) at (0, 1.6);
+    \vertex (a1) at (1.5, 1.6);
+    \vertex [dot] (w) at (2.5, 1.6) {};
+    \vertex (b1) at (3.5, 1.6);
+    \vertex (f1) at (5.0, 1.6);
+
+    % Linea inferiore
+    \vertex (i2) at (0, 0);
+    \vertex (a2) at (1.5, 0);
+    \vertex [dot, label=below:\ensuremath{(2)}] (z) at (2.5, 0) {};
+    \vertex (b2) at (3.5, 0);
+    \vertex (f2) at (5.0, 0);
+
+    \diagram* {
+      % Tratti entranti
+      (i1) -- [fermion, momentum=\(p_1\)] (a1) -- (w),
+      (i2) -- [anti fermion, momentum=\(p_2\)] (a2) -- (z),
+
+      % Incrocio centrale
+      (w) -- [plain] (b2),
+      (z) -- [plain] (b1),
+
+      % Tratti uscenti
+      (b1) -- [fermion, momentum=\(k_1\)] (f1),
+      (b2) -- [fermion, momentum=\(k_2\)] (f2),
+
+      % Propagatore interno tratteggiato con momento p a sinistra verso il basso
+      (w) -- [scalar, momentum'=\(\ell\)] (z),
+    };
+  \end{feynman}
+\end{tikzpicture},
 \end{equation}
 whose matrix elements, recalling the rule for the fermionic line, are  
 \begin{equation}
@@ -968,9 +1221,35 @@ where we have used the definitions of the Mandelstam's variables in the high-ene
 which is a constant real quantity. This is not the case in the low-energies limit. 
 
 \section{Cross-section}
-The objective now is to link $|\mybraket{\rem{out}}{\rem{in}}|^2$ to a physical quantity that we can measure. For this purpose, consider a more general process of the kin $2 \to n$, whose Feynman's diagram is 
+The objective now is to link $|\mybraket{\rem{out}}{\rem{in}}|^2$ to a physical quantity that we can measure. For this purpose, consider a more general process of the kind $2 \to n$, whose Feynman's diagram is 
 \begin{equation}
-    +FD,
+    \begin{tikzpicture}[baseline={([yshift=-0.1cm]current bounding box.center)}, scale=0.9, transform shape]
+    \begin{feynman}
+        % Vertice centrale con comando nativo [blob]
+        \vertex [blob, minimum size=1.2cm] (b) at (0, 0) {};
+
+        % 2 particelle entranti a sinistra
+        \vertex (i1) at (-2, 0.5) {\(p_a\)};
+        \vertex (i2) at (-2, -0.5) {\(p_b\)};
+
+        % n particelle uscenti a destra (1, 2, ..., n)
+        \vertex (f1) at (2, 0.5) {\(p_1\)};
+        \vertex (fn) at (2, -0.5) {\(p_n\)};
+
+        % Tre puntini verticali tra p_2 e p_n
+        \node at (1.8, 0.1) {\(\vdots\)};
+
+        \diagram* {
+        % Gambe entranti
+        (i1) -- [plain] (b),
+        (i2) -- [plain] (b),
+
+        % Gambe uscenti
+        (b) -- [plain] (f1),
+        (b) -- [plain] (fn),
+        };
+    \end{feynman}
+    \end{tikzpicture},
 \end{equation}
 and whose amplitude is $\mybraket{\rem{out}}{\rem{in}} = \rsm(2\pi)^4\delta^4(\sum p_{\rem{in}} - \sum p_{\rem{out}})$. Thus, the scattering probability is given by 
 \begin{eqnarray}
