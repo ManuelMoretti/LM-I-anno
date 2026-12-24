@@ -6,13 +6,13 @@ The particles are the quantum fields which are excitations around the vacuum, th
 
 We can start from a generic Lagrangian that describes a system made of $N$ scalar fields $\phi_i$, namely
 \begin{eqnarray}
-    \Lag = \sum_{i=1}^N\frac{1}{2}\p_\mu\phi_i\p^\mu\phi_i - V(\phi),
+    \Lag_{N\phi} = \sum_{i=1}^N\frac{1}{2}\p_\mu\phi_i\p^\mu\phi_i - V(\phi),
 \end{eqnarray}
 where $V(\phi)$ is a generic potential. The next step is to compute the Hamiltonian 
 \begin{equation}
-    \Ham = \sum_{i=1}^N\frac{1}{2}\pi^\mu\pi_\mu + \frac{1}{2}\nabla\phi_i\nabla\phi_i + V(\phi).
+    \Ham_{N\phi} = \sum_{i=1}^N\frac{1}{2}\pi^i\pi_i + \frac{1}{2}\nabla\phi_i\nabla\phi_i + V(\phi).
 \end{equation}
-Then, we can suppose that the kinetic term is zero, so $\pi^\mu\pi_\mu = 0$, and impose the constraint $\nabla\phi_i = 0$ since we do not want to have a preferable direction. Hence, the configuration that minimizes the energy is given by the condition 
+Then, we can suppose that the kinetic term is zero, thus $\pi_i = 0$ implies that the fields are static, and impose the constraint $\nabla\phi_i = 0$ since we do not want to have fields dependent on space coordinates, but to have them spacially homogeneous, in order to not have a preferable direction. Hence, the configuration that minimizes the energy is given by the condition 
 \begin{equation}
     \frac{\p V(\phi)}{\p\phi_i} = 0.
 \end{equation}
@@ -20,7 +20,7 @@ We can write the quantum fields as fluctuations around the vacuum like
 \begin{equation}
     \varphi_i = \phi_i - \phi_i^{(0)},
 \end{equation}
-where $\phi_i$ is the field that appears in the Lagrangian, $\phi_i^{(0)} \equiv \vmedio{\phi_i}$ is the \emph{background}, which is constant and an extremum of the potential, and where $\varphi_i$ is the quantum field, which corresponds to the physical particle. We can then expand the potential around the vacuum
+where $\phi_i$ is the field that appears in the Lagrangian, $\phi_i^{(0)} \equiv \vmedio{\phi_i} \equiv \mybrakett{0}{\phi_i}{0}$ is the \emph{vacuum}, which is constant and an extremum of the potential, and where $\varphi_i$ is the quantum field, which corresponds to the physical particle, after we have identified and diagonalized the quadratic terms in the Lagrangian. We can then expand the potential around the vacuum
 \begin{equation}
     \begin{split}
         V(\phi_i) &= V(\phi_i^{(0)}) + \cancelto{0}{\sum_{i=1}^N\frac{\p V}{\p \phi_i}\bigg|_{\phi_i = \phi_i^{(0)}}(\phi_i - \phi_i^{(0)})} \\
@@ -30,7 +30,7 @@ where $\phi_i$ is the field that appears in the Lagrangian, $\phi_i^{(0)} \equiv
 \end{equation}
 and substitute this into the Lagrangian to get 
 \begin{equation}
-    \Lag = \sum_{i=1}^N\frac{1}{2}\p_\mu\varphi_i\p_\mu\varphi_i - \frac{1}{2}\sum_{i,j=1}^N\frac{\p^2V}{\p\phi_i\p\phi_j}\bigg|_{\phi_{i,j} = \phi_{i,j}^{(0)}}\varphi_i\varphi_j + \cdots,
+    \Lag_{N\phi} = \sum_{i=1}^N\frac{1}{2}\p_\mu\varphi_i\p_\mu\varphi_i - \frac{1}{2}\sum_{i,j=1}^N\frac{\p^2V}{\p\phi_i\p\phi_j}\bigg|_{\phi_{i,j} = \phi_{i,j}^{(0)}}\varphi_i\varphi_j + \cdots,
 \end{equation}
 where we can identify the \emph{mass matrix}
 \begin{equation}
@@ -40,7 +40,7 @@ whose eigenvectors and eigenvalues, after being diagonalized, correspond to the 
 
 As a first example, we can consider the $\phi^4$-theory Lagrangian for a scalar field $\phi$, namely
 \begin{equation}
-    \Lag_{\phi^4} = \frac{1}{2}\p_\mu\phi\p^\mu - \frac{1}{2}m^2\phi^2 - \frac{\lambda}{4!}\phi^4 \equiv \frac{1}{2}\p_\mu\phi\p^\mu - V(\phi).
+    \Lag_{\phi^4} = \frac{1}{2}\p_\mu\phi\p^\mu\phi - \frac{1}{2}m^2\phi^2 - \frac{\lambda}{4!}\phi^4 \equiv \frac{1}{2}\p_\mu\phi\p^\mu\phi - V(\phi).
 \end{equation}
 In this case, the extrema of the potential are given by the condition
 \begin{equation}
@@ -50,23 +50,28 @@ of which there are ``two'' solutions
 \begin{equation}
     \begin{cases}
         \phi^{(0)}_1 = 0 \\[2ex]
-        \phi^{(0)}_2 = \pm\sqrt{-\dfrac{6m^2}{\lambda}}
+        \phi^{(0)}_{2\pm} = \pm\sqrt{-\dfrac{6m^2}{\lambda}}
     \end{cases}.
 \end{equation}
-However, since the field must be real, then the only possible solution is $\phi^{(0)}_1 = 0$, since for $\phi^{(0)}_2$ we would have a square root of a negative number, hence being a pure imaginary quantity. Then, since $\phi^{(0)} = 0$, when we expand the potential around the vacuum we get the same exact function that we started with because $V'(\phi) = 0$, and $V''(\phi) = 0$. However, this is true if we suppose that $m^2 > 0$, if that was not the case and $m^2 < 0$, then the second solution $\phi^{(0)}_2$ that is an extremum of the potential is also valid. Thus, we compute the second derivative of the potential 
+However, since the field must be real, then the only possible solution is $\phi^{(0)}_1 = 0$, since for $\phi^{(0)}_2$ we would have a square root of a negative number, hence being a pure imaginary quantity. Then, since $\phi_1^{(0)} = 0$, when we expand the potential around the vacuum we get the same exact function that we started with because $V'(\phi) = 0$, and $V''(\phi) = m^2$. However, this is true if we suppose that $m^2 > 0$, but if that is not the case and $m^2 < 0$, then the second solution $\phi^{(0)}_2$ is also valid. Thus, we compute the second derivative of the potential 
 \begin{equation}
     \frac{\p^2V}{\p\phi^2} = m^2 + \frac{\lambda}{2}\phi^2,
 \end{equation}
-and if $m^2 < 0$ then $\phi^{(0)}_1 = 0$ correspond to a maximum since it makes $V''(\phi) < 0$, while $\phi^{(0)}_2$ gives us 
+and if $m^2 < 0$ then $\phi^{(0)}_1 = 0$ correspond to a maximum since it yields to $V''(\phi) < 0$, while $\phi^{(0)}_2$ gives us 
 \begin{equation}
     V''(\phi) = m^2 + \frac{\lambda}{2}\bigg(-\frac{6m^2}{\lambda}\bigg) = -2m^2 > 0.
 \end{equation}
-Therefore, the potential $V(\phi)$ has the form shown in figure \ref{fig: field potential}, where we can see the local maximum at $\phi_1^{(0)} = 0$ and the two minima at $\phi^{(0)}_{2-} = -\sqrt{-6m^2/\lambda}$ and $\phi^{(0)}_{2+} = \sqrt{-6m^2/\lambda}$. Identifying for convenience $\phi_{2-}^{(0)} \equiv v$ and $\varphi = \phi - v$, we can try to expand the potential around $v$ and get 
+Therefore, the potential $V(\phi)$ has the form shown in figure \ref{fig: field potential}, where we can see the local maximum at $\phi_1^{(0)} = 0$ and the two minima at 
+\begin{equation}
+    \phi^{(0)}_{2-} = -\sqrt{-\frac{6m^2}{\lambda}},\quad \phi^{(0)}_{2+} = \sqrt{-\frac{6m^2}{\lambda}}.
+\end{equation}
+Identifying for convenience $\phi_{2-}^{(0)} \equiv v$ and $\varphi = \phi - v$, we can try to expand the potential around $v$ and get 
 \begin{equation}
     \begin{split}
         V(\phi) &= \frac{m^2}{2}(\varphi + v)^2 + \frac{\lambda}{4!}(\varphi + v)^4 \\
         &= \frac{m^2}{2}v^2 + m^2\varphi v + \frac{m^2}{2}\varphi^2 + \frac{\lambda}{4!}(\varphi^2 + 4\varphi v^3 + 6\varphi^2v^2 + 4\varphi^3 v + v^4) \\
-        &= \bigg(m^2 + \frac{\lambda}{6}\varphi v^2\bigg)\varphi v + \bigg(\frac{m^2}{2} + \frac{\lambda}{4}v^2\bigg)\varphi^2 + \frac{\lambda}{2}v\varphi^3 + \frac{\lambda}{4!}\varphi^4.
+        &= \bigg(\frac{m}{2}v^2 + \frac{\lambda}{4!}v^4\bigg) + \bigg(m^2 + \frac{\lambda}{6} v^2\bigg)\varphi v \\
+        &+ \bigg(\frac{m^2}{2} + \frac{\lambda}{4}v^2\bigg)\varphi^2 + \frac{\lambda}{6}v\varphi^3 + \frac{\lambda}{4!}\varphi^4.
     \end{split}
 \end{equation}
 \begin{figure}[htbp]
@@ -84,24 +89,28 @@ Therefore, the potential $V(\phi)$ has the form shown in figure \ref{fig: field 
     \draw[dashed, gray] (-1, -0.5) -- (-1, 0) node[above, black] {$\phi^{(0)}_{2-}$};
     \draw[dashed, gray] (1, -0.5) -- (1, 0) node[above, black] {$\phi^{(0)}_{2+}$};
   \end{tikzpicture}
-  \caption{field potential with minima $\phi^{(0)}_{2-}$ e $\phi^{(0)}_{2+}$.}
+  \caption{field potential with minima $\phi^{(0)}_{2-}$ and $\phi^{(0)}_{2+}$.}
   \label{fig: field potential}
 \end{figure}
 
-From the latter expression, we can clearly see that the $\phi^4$ interaction is not the only one present, but there is also a $\phi^3$ interaction. Moreover, the coefficient of $\varphi^2$ gives us the mass of the particle, which is $-2m^2$ as we said before; in fact, we have
+From the latter expression, we can clearly see that the $\phi^4$ interaction is not the only one present, but there is also a $\phi^3$ interaction, this implies that interactions depend on the choice of the vacuum around whom we describe the theory. Moreover, the coefficient of $\varphi^2$ gives us the mass of the particle, which is $-2m^2$ as we said before; in fact, we have
 \begin{equation}
-    \bigg[\frac{m^2}{2} + \frac{\lambda}{4}\bigg(-\frac{6m^2}{\lambda}\bigg)\bigg] = \frac{1}{2}(-2m^2).
+    \bigg[\frac{m^2}{2} + \frac{\lambda}{4}\bigg(-\frac{6m^2}{\lambda}\bigg)\bigg] = \frac{1}{2}(-2m^2) \equiv \frac{1}{2}m_\varphi^2,
+\end{equation}
+thus $m_\varphi^2 = -2m^2$. The Lagrangian is 
+\begin{equation}
+    \Lag_{\phi^4} = \frac{1}{2}\p_\mu\varphi\p^\mu\varphi + m^2\varphi^2 - \frac{\lambda v}{6}\varphi^3 - \frac{\lambda}{24}\varphi^4 - V(v).
 \end{equation}
 
-Now, suppose that to the $\phi^4$ Lagrangian $\Lag_{\phi^4}$ is added the Yukawa's Lagrangian, so that 
+Now, suppose that to the $\phi^4$ Lagrangian $\Lag_{\phi^4}$ Yukawa's Lagrangian is added, so that we have
 \begin{equation}
     \Lag_{\phi^4 + \rem{Y}} = \frac{1}{2}\p_\mu\phi\p^\mu\phi - \frac{m^2}{2}\phi^2 - \frac{\lambda}{4!}\phi^4 + \b{\psi}(i\sl{\p} - M)\psi - g\phi\b{\psi}\psi.
 \end{equation}
 If we were to substitute the physical field $\varphi = \phi - v$ in it, we would find that Yukawa's terms would be 
 \begin{equation}
-    \b{\psi}[i\sl{\p} - (m + gv)]\psi - g\varphi\b{\psi}\psi.
+    \b{\psi}[i\sl{\p} - (M + gv)]\psi - g\varphi\b{\psi}\psi.
 \end{equation}
-Therefore, even is the fermion in the Lagrangian is originally massless, the mass of the physical field around the vacuum is different from zero. We can consider the same Lagrangian but for a system of scalars and fermions, in this case the Lagrangian is
+Therefore, even if the fermion in the Lagrangian is originally massless, $M = 0$, the mass of the physical field around the vacuum is different from zero, $gv \neq 0$, thus in general $m_\psi = M + gv$. We can consider the same Lagrangian but for a system of $N$ scalars and $M$ fermions, this is 
 \begin{multline}
     \Lag_{\phi^4 + \rem{Y}} = \frac{1}{2}\sum_{i,j=1}^N h_{ij}\p_\mu\phi_i\p^\mu\phi_j - V(\phi) + \\ 
     + \sum_{a,b=1}^M\b{\psi}_a(i\sl{\p} - M_{ab})\psi_b + \sum_{i,a,b=1}^{N,M} g_{iab}\phi_i\b{\psi}_a\psi_b. 
@@ -113,94 +122,98 @@ From the first derivative $V'(\phi) = 0$ we find $\vmedio{\phi_i} = v_i$, with w
         &+ \sum_{a,b=1}^M\b{\psi}_a(i\sl{\p} - M_{ab})\psi_b + \sum_{i,a,b=1}^{N,M}g_{iab}(\varphi_i + v_i)\b{\psi}_a\psi_b + \cdots. 
     \end{split}
 \end{equation}
-Then, we need to diagonalize the matrices $\lambda h_{ij} - V''_ij(\phi)$ and $M_{ab} - g_{iab}v_i$ in order to find the eigenvectors and eigenvalues, and so the physical fields and their masses. In fact, recall that the fields $\phi$ and $\psi$ that appear in the Lagrangian are combinations of physical fields, but are not physical fields themselves in the sense that they do not correspond to physical particles. 
+Then, we need to find the eigenvalues of the matrix $V''_{ij}(v) - m^2h_{ij}$ and diagonalize $M_{ab} - \sum_i g_{iab}v_i$ in order to find the eigenvectors and eigenvalues, and so the physical fields and their masses. In fact, recall that the fields $\phi$ and $\psi$ that appear in the Lagrangian are combinations of physical fields, but are not physical fields themselves in the sense that they do not correspond to physical particles directly. 
 
 \subsection{Vacuum symmetry realizations}
 Now suppose to have a complex scalar field $\phi$ and the Lagrangian 
 \begin{equation}
-    \Lag = \p_\mu\b{\phi}\p^\mu\phi - m^2\b{\phi}\phi + \frac{\lambda}{2}(\b{\phi}\phi)^2.
+    \Lag = \p_\mu\b{\phi}\p^\mu\phi - m^2\b{\phi}\phi - \frac{\lambda}{2}(\b{\phi}\phi)^2.
 \end{equation}
-This is invariant under $\group{U}{1}$ transformations $\phi \to \phi' = e^{i\alpha}\phi$. However, the way the symmetry is represented on the vacuum is not always the same. In fact there are two possibilities:
+This is invariant under $\group{U}{1}$ transformations $\phi \to \phi' = e^{i\alpha}\phi$, thus for an infinitesimal transformation $\delta \vmedio{\phi} = i\alpha\phi$. However, the fact that the Lagrangian is invariant under a particular transformation does not imply that the vacuum is also invariant under the same symmetry. In fact there are two possibilities:
 \begin{enumerate}
-    \item if the variation of the vacuum state is zero, namely $\delta\vmedio{\phi} = 0$, then the symmetry is said to be realized as a \emph{Wigner symmetry};
-    \item if the variation of the vacuum state is different from zero, namely $\delta\vmedio{\phi} \neq 0$, then the symmetry is said to be realized as a \emph{Nambu-Goldstone symmetry}.
+    \item if the variation of the vacuum state is zero, namely $\delta\vmedio{\phi} = 0$, then the symmetry is said to be realized as a \emph{Wigner symmetry}, and it is preserved by the fundamental state;
+    \item if the variation of the vacuum state is different from zero, namely $\delta\vmedio{\phi} \neq 0$, then the symmetry is said to be realized as a \emph{Nambu-Goldstone symmetry}, and it is not preserved by fundamental state.
 \end{enumerate}
-Considering instead the similar Lagrangian
+Considering instead the Lagrangian for $N$ real scalar fields $\varphi_i$, namely
 \begin{equation}
-    \Lag = \p_\mu\varphi^T\p^\mu\varphi - m^2\varphi^T\varphi + \frac{\lambda}{2}(\varphi^T\varphi)^2,
+    \Lag = \sum_{i=1}^{N}\p_\mu\varphi^T_i\p^\mu\varphi_i - m^2\varphi^T_i\varphi_i - \frac{\lambda}{2}(\varphi^T_i\varphi_i)^2.
 \end{equation}
-this is invariant under rotations $\delta\varphi_i = R_{ij}\varphi_j$. This implies that the variation of the potential is $\delta V(\varphi^T\varphi) = 0$, therefore 
+This is invariant under rotations $\delta\varphi_i = R_{ij}\varphi_j$, where $R_{ij}$ is an infinitesimal antisymmetric matrix. The Lagrangian's invariance implies that the variation of the potential is $\delta V(\varphi^T\varphi) = 0$, therefore 
 \begin{equation}
-    0 = \frac{\p V}{\p \phi_i}\delta\phi_i = \frac{\p}{\p\phi_j}\bigg(\frac{\p V}{\p \phi_i}\delta\phi_i\bigg) = \frac{\p^2V}{\p\phi_i\p\phi_j}\delta\phi_i + \frac{\p V}{\p\phi_i}\frac{\p(\delta\phi_i)}{\p\phi_j},
+    0 = \frac{\p V}{\p \varphi_i}\delta\varphi_i = \frac{\p}{\p\varphi_j}\bigg(\frac{\p V}{\p \varphi_i}\delta\varphi_i\bigg) = \frac{\p^2V}{\p\varphi_i\p\varphi_j}\delta\varphi_i + \frac{\p V}{\p\varphi_i}\frac{\p(\delta\varphi_i)}{\p\varphi_j},
 \end{equation}
-which since it holds for every $\phi_i$, we can compute it in $\phi_i := \vmedio{\phi}$, and get 
+which since it holds for every $\varphi_i$, we can compute it in $\varphi_i = \vmedio{\varphi}$, and get 
 \begin{equation}
-    \frac{\p^2V}{\p\phi_i\p\phi_j}\bigg|_{\phi = \vmedio{\phi}}\delta\vmedio{\phi} = 0.
+    \frac{\p^2V}{\p\varphi_i\p\varphi_j}\bigg|_{\varphi = \vmedio{\varphi}}\delta\vmedio{\varphi} = 0.
 \end{equation}
 The latter expression implies that there are two possibilities regarding the realization of the symmetry on the vacuum which corresponds exactly to the Wigner and Nambu-Goldstone realizations. In particular, for the Wigner symmetry we cannot say much on the mass-matrix, but in the case of the Nambu-Goldstone symmetry, we have
 \begin{equation}
-    \frac{\p^2V}{\p\phi_i\p\phi_j}\bigg|_{\phi = \vmedio{\phi}} \equiv M^2_{ij}\delta\vmedio{\phi} = 0,
+    \frac{\p^2V}{\p\varphi_i\p\varphi_j}\bigg|_{\varphi = \vmedio{\varphi}}\delta\vmedio{\varphi} \equiv M^2_{ij}\delta\vmedio{\varphi} = 0,
 \end{equation}
-which is an eigenvalue equation for the mass-matrix but for a zero eigenvalue. Therefore, if the symmetry is realized on the vacuum à la Nambu-Goldstone, the vacuum is said to be \emph{spontaneously broken}, and the spectrum of the theory must include a massless particle. This kind of particle that arises by the breaking of the vacuum is called a \emph{Goldstone boson}, and this result is the content of \emph{Goldstone's theorem}. 
+which is an eigenvalue equation for the mass matrix but for a zero eigenvalue. Therefore, if the symmetry is realized on the vacuum à la Nambu-Goldstone, the vacuum, or equivalently the symmetry, is said to be \emph{spontaneously broken}, and the spectrum of the theory must include a massless particle. This kind of particle that arises by the breaking of the vacuum is called a \emph{Goldstone boson}, and this result is the content of \emph{Goldstone's theorem}. 
 
-Recalling the previous Lagrangian, we can see that it is invariant under $\group{SO}{N}$ transformations, which has $N(N - 1)/2$ generators. Calling $\varphi^T\varphi \equiv \rho$, since the theory is invariant under rotations, we can choose what components of the vacuum transform non-trivially under group transformations, namely
+Recalling the previous Lagrangian, we can see that it is invariant under $\group{SO}{N}$ transformations, which has $N(N - 1)/2$ generators. Calling $\varphi^T\varphi \equiv v$, since the theory is invariant under rotations, we can choose arbitrarily the orientation of the vacuum in the space of the $N$ fields, namely
 \begin{equation}
     \vmedio{\varphi}= 
     \begin{pmatrix}
-        \rho \\
+        v \\
         0 \\
         \vdots \\
         0
     \end{pmatrix}.
 \end{equation}
-All the transformations done on the zero components correspond to a Wigner realization, while the transformations that mix all the components correspond to Nambu-Goldstone realizations. The $N - 1$ zero components of $\vmedio{\phi}$ constitute a subgroup $\group{SO}{N - 1}$, which has $(N - 1)(N - 2)/2$ generators that preserve the symmetry. Therefore, the number of generators of $\group{SO}{N}$ that break the symmetry are 
+All the transformations done on the $N - 1$ zero components correspond to a Wigner realization, while the transformations that mix all the $N$ components correspond to Nambu-Goldstone realizations. The transformations that act on the last $N - 1$ components of $\vmedio{\phi}$ constitute a subgroup $\group{SO}{N - 1}$, which has $(N - 1)(N - 2)/2$ generators that preserve the symmetry. Therefore, the number of generators of $\group{SO}{N}$ that break the symmetry are 
 \begin{equation}
     \frac{1}{2}N(N - 1) - \frac{1}{2}(N - 1)(N - 2) = N - 1,
 \end{equation}
-and are called \emph{broken generators}. Because of Goldstone's theorem, there must $N - 1$ Goldstone bosons each of them associated with one of the broken generators. 
+and are called \emph{broken generators}. Because of Goldstone's theorem, there must be $N - 1$ Goldstone bosons, each of them associated with one of the broken generators. 
 
 \begin{ex}
     We can look at a more concrete example. Consider the Lagrangian
     \begin{equation}
         \Lag = \p_\mu\b{\phi}\p^\mu\phi - m^2\b{\phi}\phi - \frac{\lambda}{2}(\b{\phi}\phi)^2,\quad \lambda > 0.
     \end{equation}
-    The potential of course is $V(\b{\phi}\phi) = m^2\b{\phi}\phi + (\lambda/2)(\b{\phi}\phi)^4$. Its minima can be found through 
+    The potential of course is $V(\b{\phi}\phi) = m^2\b{\phi}\phi + (\lambda/2)(\b{\phi}\phi)^2$. Its minima can be found through 
     \begin{equation}
-        V'(\phi) = m^2\b{\phi} + \lambda\b{\phi}\phi\b{\phi} = 0,
+        \frac{\p V(\b{\phi}\phi)}{\p\b{\phi}} = m^2\phi + \lambda(\b{\phi}\phi)\phi = 0,
     \end{equation}
     where the derivative is done with respect to $\phi$, from whom we obtain 
     \begin{equation}
         \begin{cases}
-            \b{\phi} = 0 \\[2ex]
+            \phi = 0 \\[2ex]
             \b{\phi}\phi = -\dfrac{m^2}{\lambda}
         \end{cases}.
     \end{equation}
     If $m^2 > 0$, then $\b{\phi} = 0$ is the only solution; but, if $m^2 < 0$ then both solutions are valid. Considering in particular the second one, we can write $\phi$ in polar form since it is a complex quantity, so 
     \begin{equation}
-        \phi = \frac{1}{\sqrt{2}}\rho e^{i\theta(x)},
+        \phi(x) = \frac{1}{\sqrt{2}}\rho(x) e^{i\theta(x)},\quad \b{\phi}(x) = \frac{1}{\sqrt{2}}\rho(x)e^{-i\theta(x)},
     \end{equation}
     and compute is derivative 
     \begin{equation}
-        \p_\mu = \frac{1}{\sqrt{2}}(\p_\mu\rho  + i\rho\p_\mu\theta)e^{i\theta(x)}.
+        \p_\mu\phi = \frac{1}{\sqrt{2}}(\p_\mu\rho  + i\rho\p_\mu\theta)e^{i\theta(x)}.
     \end{equation}
     Therefore, the Lagrangian is 
     \begin{equation}
-        \Lag = \frac{1}{2}\p_\mu\rho\p^\mu\rho + \frac{\rho^2}{2}\p_\mu\theta\p^\mu\theta - \frac{m^2}{2}\rho^2 - \frac{\lambda}{4}\rho^4.
+        \Lag = \frac{1}{2}\p_\mu\rho\p^\mu\rho + \frac{\rho^2}{2}\p_\mu\theta\p^\mu\theta - \frac{m^2}{2}\rho^2 - \frac{\lambda}{8}\rho^4.
     \end{equation}
-    Expanding the latter expression around the vacuum $h = \rho - v$, we obtain 
+    Expanding the latter expression around the vacuum $h(x) = \rho(x) - v$, we obtain 
     \begin{equation}
         \begin{split}
             \Lag &\simeq \frac{1}{2}\p_\mu h\p^\mu h - \frac{m^2}{2}\rho^2 - \frac{\lambda}{4}\rho^4 + \frac{1}{2}(h + v)^2\p_\mu\theta\p^\mu\theta \\
             &\simeq \frac{1}{2}\p_\mu h\p^\mu h - \frac{m^2}{2}\rho^2 - \frac{\lambda}{4}\rho^4 + \frac{1}{2}v^2\p_\mu\theta\p^\mu\theta, 
         \end{split}
     \end{equation}
-    where we can see the appearance of a kinetic term for $\theta$. Therefore, we have found the Goldstone boson that arises from the symmetry breaking. 
+    where we considered only the quadratic terms in the fluctuations, and where we can see the appearance of a kinetic term for $\theta$. Therefore, we have found that $\theta$ is the Goldstone boson\footnote{Technically, the Goldstone boson should be normalized, therefore $\phi(x) := v\theta(x)$ is the real Goldstone boson.} that arises from the symmetry breaking. Hence, the potential has infinitely many minima arranged along a circumference $|\phi| = v/\sqrt{2}$. Imagining a three-dimensional version of the potential in figure \eqref{fig: field potential}, we can then choose arbitrarily one of these minima as a vacuum:
+    \begin{enumerate}
+        \item by moving radially with respect to the minimum, energy grows, and thus this fluctuation corresponds to the field $h(x)$, which is massive;
+        \item by moving along the circumference, we always remain in a configuration that minimizes the energy, and thus this fluctuation corresponds to the field $\pi(x)$, which is massless.
+    \end{enumerate}
 \end{ex}
 
 \section{BEH mechanism}
-We have seen the consequences of symmetry breaking for a global symmetry. Now, we want to understand what happens if the symmetry is local. For this purpose, consider a $\group{U}{1}$ symmetry $\phi \mapsto \phi' \equiv e^{i\alpha(x)}\phi$. As we know if the symmetry is local, we need to define a covariant derivative to maintain the Lagrangian gauge-invariant, this is $D_\mu := \p_\mu + ieA_\mu$, where $\delta A_\mu = -\p_\mu\alpha(x)$. The Lagrangian therefore is 
+We have seen the consequences of symmetry breaking for a global symmetry. Now, we want to understand what happens if the symmetry is local. For this purpose, consider a $\group{U}{1}$ symmetry $\phi \mapsto \phi' \equiv e^{i\alpha(x)}\phi$. As we know if the symmetry is local, we need to define a covariant derivative to maintain the Lagrangian gauge-invariant, this is $D_\mu := \p_\mu + ieA_\mu$, where the gauge field's variation is $\delta A_\mu = -(1/e)\p_\mu\alpha(x)$. The Lagrangian therefore is 
 \begin{equation}
-    \Lag = (D_\mu\phi)^dg D_\mu \phi - V(\b{\phi}\phi) - \frac{1}{4}F_{\mu\nu}F^{\mu\nu}.
+    \Lag = (D_\mu\phi)^\dg D_\mu \phi - V(\phi^\dg\phi) - \frac{1}{4}F_{\mu\nu}F^{\mu\nu},\quad V(\phi^\dg\phi) = m^2\phi^\dg\phi + \frac{\lambda}{2}(\phi^\dg\phi)^2.
 \end{equation}
 As in the case of a global symmetry, we need to find the vacuum. If $m^2 > 0$, then we would find the same result as before, namely $\vmedio{\phi} = 0$ and the spectrum of the theory consists in a complex scalar field of mass $m^2$ and a massless $\group{U}{1}$ gauge potential. However, if $m^2 < 0$, then we would find $\vmedio{\phi} \equiv v = \sqrt{-2m^2/\lambda}$; in fact, using polar coordinates, we have 
 \begin{equation}
@@ -208,13 +221,13 @@ As in the case of a global symmetry, we need to find the vacuum. If $m^2 > 0$, t
 \end{equation}
 whose derivative is 
 \begin{equation}
-    V'(\rho) = \bigg(m^2 - \frac{\lambda}{2}\rho^2)\rho = 0,
+    V'(\rho) = \bigg(m^2 - \frac{\lambda}{2}\rho^2\bigg)\rho = 0,
 \end{equation}
 from where we find 
 \begin{equation}
     \vmedio{\rho} \equiv v = \sqrt{-\frac{2m^2}{\lambda}}.
 \end{equation}
-Expanding the potential around the vacuum $\rho = h + v$, yields to 
+Expanding the potential around the vacuum $\rho(x) = h(x) + v$, yields to 
 \begin{equation}
     \begin{split}
         V(\rho) &= \frac{m^2}{2}(h + v)^2 + \frac{\lambda}{8}(h + v)^4 \\
@@ -222,7 +235,7 @@ Expanding the potential around the vacuum $\rho = h + v$, yields to
         &= -m^2h^2 + \frac{\lambda}{2}vh^3 + \frac{\lambda}{8}h^4,
     \end{split}
 \end{equation}
-where we can see that $h$ is a field with mass $-2m^2$ and that can interact through cubic and quartic interactions. The Lagrangian then becomes 
+where, omitting the constant term $V(v)$ and considering only the quadratic terms in $v$, we can see that $h$ is a field with mass $m_h^2 = -2m^2$ and that can interact through cubic and quartic interactions. The Lagrangian then becomes 
 \begin{equation}
     \Lag = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{1}{2}(-2m^2)h^2 + o(h^3),
 \end{equation}
@@ -234,15 +247,13 @@ Therefore, we have
 \begin{multline}
     \Lag = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu} - \frac{1}{2}(-2m^2)h^2 + o(h^3) + \\ + \frac{1}{2}\p_\mu h\p^\mu h + \frac{1}{2}(h^2 + 2hv + v^2)(\p_\mu\theta + eA_\mu)^2,
 \end{multline}
-where the last term, which mixes the Goldstone boson $\theta$ and the gauge field $A_\mu$, contains a kinetic term for the latter. Thus, the gauge field $A_\mu$ is now massive. If $A_\mu \mapsto A'_\mu \equiv A_\mu + (1/e)\p_\mu\theta(x)$, then the Lagrangian becomes 
+where the last term, which mixes the Goldstone boson $\theta$ and the gauge field $A_\mu$, contains a kinetic term for the latter. Thus, the gauge field $A_\mu$ is now massive. If we choose $A_\mu \mapsto A'_\mu \equiv A_\mu + (1/e)\p_\mu\theta(x)$, where $\alpha(x) = -\theta(x)$ in order to remove the phase $e^{i\theta(x)}$ through $\theta(x) \mapsto \theta'(x) \equiv 0$, then the Lagrangian becomes 
 \begin{multline}
-    \Lag = \frac{1}{2}\p_\mu h\p^\mu h - \frac{1}{2}(-2m^2)h^2 + o(h^3) - \\
-    - \frac{1}{4}F_{\mu\nu}F^{\mu\nu} + \frac{1}{2}\bigg(-\frac{2m^2}{\lambda}\bigg)^2e^2 A_\mu A^\mu + \\ 
-    + (\rem{mixed\,terms\,of\,\theta\,and\,A_\mu}).
+    \Lag = \frac{1}{2}\p_\mu h\p^\mu h - \frac{1}{2}(-2m^2)h^2 + o(h^3) - \frac{1}{4}F_{\mu\nu}F^{\mu\nu} + \frac{1}{2}v^2e^2 A_\mu A^\mu,
 \end{multline}
-Hence, if $m^2 < 0$, the symmetry breaking is giving mass to the gauge field. Therefore, the spectrum of the theory now consists in a massive real scalar field and a massive gauge boson. 
+where we renamed $A_\mu' \mapsto A_\mu$. Hence, if $m^2 < 0$, the symmetry breaking is giving mass to the gauge field. Therefore, the spectrum of the theory now consists in a massive real scalar field $h(x)$ with $m_h^2 = -2m^2$ and a massive gauge boson $A_\mu$ with $m^2_A = e^2v^2$. 
 
-In general, this process of giving mass to gauge fields after symmetry breaking is called the \emph{Braut-Engler-Higgs mechanism}. Observe that in order for this to happen, the Goldstone boson has to be ``eaten up'' by the gauge field. Moreover, this mechanism does not, and cannot, change the number of degrees of freedom that appear in the theory, it can only reorganize them. In fact, in the example seen above, we started from $\phi$ with one degree of freedom, $\theta$ with another one degree of freedom, and the massless gauge field $A_\mu$ with two degrees of freedom, for a total of four degrees of freedom, and at the end of the process, this number does not change since we have $\phi$ with still one degree of freedom and the now massive gauge field $A_\mu$ with three degrees of freedom. The consequence of the fact that now the gauge field is massive, is that its interaction is short range. 
+In general, this process of giving mass to gauge fields after symmetry breaking is called the \emph{Brout-Englert-Higgs mechanism}. Observe that in order for this to happen, the Goldstone boson has to be ``eaten up'' by the gauge field. Moreover, this mechanism does not, and cannot, change the number of degrees of freedom that appear in the theory, it can only reorganize them. In fact, in the example seen above, we started from $\phi$ with two degrees of freedom, represented in polar coordinates by $\theta$ and $h$, and the massless gauge field $A_\mu$ with two degrees of freedom, for a total of four degrees of freedom, and at the end of the process, this number does not change since we have $\phi$ with still one degree of freedom and the now massive gauge field $A_\mu$ with three degrees of freedom. The consequence of the fact that now the gauge field is massive, is that its interaction is short range. 
 \begin{obs}
     If we had tried to give mass to $A_\mu$ ``manually'' by adding a term proportional to $A_\mu A^\mu$ in the original Lagrangian, we would just find the \emph{Proca's Lagrangian} which describes a \emph{non-renormalizable theory}.
 \end{obs}
@@ -275,14 +286,14 @@ Defining $\phi = \varphi + \vmedio{\phi}$, we have
     \begin{pmatrix}
         \varphi_1 + \vmedio{\phi} \\
         \varphi_i
-    \end{pmatrix} = |\varphi_1 + \vmedio{\phi}|^2 + \sum_{i=1}^N\varphi_i^\dg\varphi_i.
+    \end{pmatrix} = |\varphi_1 + \vmedio{\phi}|^2 + \sum_{i=2}^N\varphi_i^\dg\varphi_i.
 \end{equation}
 Therefore, the potential is 
 \begin{equation}
     \begin{split}
         V(\phi^\dg\phi) &= m^2|\varphi_1 + \vmedio{\phi}|^2 + m^2\sum_{i=1}^N\varphi_i^\dg\varphi_i + \frac{\lambda}{2}(|\varphi_1 + \vmedio{\phi}|^2 + \varphi_i^\dg\varphi_i) \\
         &= m^2\varphi_1^\dg\varphi_1 + 2m^2\Re{\{\varphi_1\}}\vmedio{\phi} + m^2\vmedio{\phi}^2 + m^2\varphi_i^\dg\varphi_i \\
-        &+ \frac{\lambda}{2}(\varphi_1^\dg\varphi_1 + 2m^2\Re{\{\varphi_1\}}\vmedio{\phi} + \vmedio{\phi}^2 + \varphi_i^\dg\varphi_i)^2 \\
+        &+ \frac{\lambda}{2}(\varphi_1^\dg\varphi_1 + 2v\Re{\{\varphi_1\}}\vmedio{\phi} + \vmedio{\phi}^2 + \varphi_i^\dg\varphi_i)^2 \\
         &= m^2\varphi_1^\dg\varphi_1 + m^2\varphi_i^\dg\varphi_i + \frac{\lambda}{2}[4\vmedio{\phi}^2\Re{\{\varphi_1\}}^2 + 2\vmedio{\phi}^2(\varphi_1^\dg\varphi_1 + \varphi_i^\dg\varphi_i) \\
         &+ (\rem{higher\,order\,terms})] \\
         &= (m^2 + \lambda\vmedio{\phi}^2)(\varphi_1^\dg\varphi_1 + \varphi_i^\dg\varphi_i) + 2\lambda\vmedio{\phi}^2\Re{\{\varphi_1\}}^2 \\
@@ -295,7 +306,7 @@ where in the last step we substituted the expression for $\vmedio{\phi}$. From t
     \begin{pmatrix}
         a & t \\
         t^\dg & \t{\omega}_{N - 1}
-    \end{pmatrix} \in \group{SU}{N},
+    \end{pmatrix} \in \alg{su}{N},\quad a \in \bb{R},
 \end{equation}
 and thus 
 \begin{equation}
@@ -318,15 +329,15 @@ From the latter equation, we can notice that if $a,t^\dg \neq 0$ the vacuum is n
     \begin{pmatrix}
         0 & 0 \\
         0 & \t{\omega}_{N - 1}
-    \end{pmatrix} \in \group{SU}{N},
+    \end{pmatrix} \in \alg{su}{N},
 \end{equation}
-then $\t{\omega}_{N - 1}$ must be an element of $\group{SU}{N - 1}$, and therefore is traceless and hermitian. Thus, the symmetry is broken in the sense that 
+then $\t{\omega}_{N - 1}$ must be an element of $\alg{su}{N - 1}$, and therefore is traceless and hermitian. Thus, the symmetry is broken in the sense that 
 \begin{equation}
-    \group{SU}{N} \mapsto \group{SU}{N - 1}.
+    \group{SU}{N} \rightsquigarrow \group{SU}{N - 1}.
 \end{equation}
 In terms of the generators we have 
 \begin{equation}
-    N^2 - 1 - [(N^2 - 1) - 1] = 2N - 1,
+    N^2 - 1 - [(N - 1)^2 - 1] = 2N - 1,
 \end{equation}
 which is exactly the number of broken generators, and so the number of Goldstone bosons.
 
@@ -339,14 +350,14 @@ where the covariant derivative and the field strength are
     D_\mu \phi := (\p_\mu + igA_\mu^aT^a)\phi,
 \end{equation}
 \begin{equation}
-    F_{\mu\nu} = \p_\mu A_\nu - \p_\nu A_\mu + ig\comm{A_\mu}{A_\nu}.
+    F_{\mu\nu} = \p_\mu A_\nu - \p_\nu A_\mu + ig\comm{A_\mu}{A_\nu},
 \end{equation}
-IF $m^2 < 0$, $\vmedio{\phi} = v$ and its covariant derivative is 
+where the generators are normalized with $\tr{T^aT^b} = \delta^{ab}/2$. If $m^2 < 0$, $\vmedio{\phi} = v$ and its covariant derivative is 
 \begin{equation}
-    D_\mu \vmedio{\phi} = igA_\mu^aT^a\vmedio{\phi} = igA
+    D_\mu \vmedio{\phi} = igA_\mu^aT^a\vmedio{\phi} = ig
     \begin{pmatrix}
         a_\mu & B_\mu \\
-        B_\mu^\dg & A_\mu    
+        B_\mu^\dg & C_\mu    
     \end{pmatrix}
     \begin{pmatrix}
         v \\
@@ -368,13 +379,13 @@ therefore
     \end{pmatrix}
     = g^2v^2(a_\mu a^\mu + B^\dg_\mu B^\mu).
 \end{equation}
-Thus, the $2N - 1$ Goldstone bosons, associated with the broken generators, become massive; in partial, the masses are 
+Thus, the $2N - 1$ Goldstone bosons, associated with the broken generators, become massive; in fact, the masses are 
 \begin{equation}
-    m_a^2 = -2g^2v^2,\quad m^2_B = -g^2v^2.
+    m_a^2 = \frac{N-1}{N}g^2v^2,\quad m^2_B = \frac{g^2v^2}{2}.
 \end{equation}
 
 \subsection{Generalizing the covariant derivative}
-If a field $\phi$ transforms as the fundamental representation, namely $\phi \to U \phi$, its ordinary derivative transforms like $\p_\mu\phi \mapsto U\p_\mu\phi + (\p_\mu U)\phi$, which of course is not covariant. We then need to introduce a covariant derivative $D_\mu$ such that is transforms as the fundamental representation, namely $D_\mu \mapsto UD_\mu$, so that the Lagrangian remain invariant, $\Lag \mapsto \Lag' \equiv \Lag$. Now suppose that instead of the previous transformation, the covariant derivative transforms as $D_\mu \mapsto U D_\mu U^\dg$. If $D_\mu := \p_\mu + igA_\mu$, then 
+If a field $\phi$ transforms as the fundamental representation, namely $\phi \to U \phi$, its ordinary derivative transforms like $\p_\mu\phi \mapsto U\p_\mu\phi + (\p_\mu U)\phi$, which of course is not covariant. We then need to introduce a covariant derivative $D_\mu$ such that is transforms as the fundamental representation, namely $D_\mu\phi \mapsto UD_\mu\phi$, so that the Lagrangian remain invariant, $\Lag \mapsto \Lag' \equiv \Lag$. Now suppose that instead of the previous transformation, the covariant derivative transforms as $D_\mu \mapsto U D_\mu U^\dg$. If $D_\mu := \p_\mu + igA_\mu$, then 
 \begin{equation}
     D_\mu \phi \mapsto (D_\mu\phi)' \equiv (\p_\mu U)\phi + U\p_\mu\phi + igA'_\mu U \phi.
 \end{equation}
@@ -398,28 +409,28 @@ Suppose to have a field that transform in the adjoint representation, so $\psi =
 \begin{equation}
     \p_\mu\psi \mapsto (\p_\mu U) \psi U^\dg + U(\p_\mu\psi) U^\dg + U\psi\p_\mu U^\dg,
 \end{equation}
-but if we tried to define the covariant derivative as before, $D_\mu := \p_\mu + iA_\mu$, we would get that 
+but if we tried to define the covariant derivative as before, $D_\mu := \p_\mu + igA_\mu$, we would get that 
 \begin{equation}
-    D_\mu \psi \mapsto (\p_\mu U)\psi U^\dg + U(\p_\mu\psi)U^\dg + U\psi \p_\mu U^\dg + i[i(\p_\mu U)U^\dg + UA_\mu U^\dg]U\psi U^\dg,
+    D_\mu \psi \mapsto (\p_\mu U)\psi U^\dg + U(\p_\mu\psi)U^\dg + U\psi \p_\mu U^\dg + ig[i(\p_\mu U)U^\dg + UA_\mu U^\dg]U\psi U^\dg,
 \end{equation}
 which in order to transform like $D_\mu \mapsto UD_\mu U^\dg$, we need to modify the definition to 
 \begin{equation}
-    D_\mu\psi := \p_\mu\psi + iA_\mu\psi - i\psi A_\mu = \p_\mu + i\comm{A_\mu}{\psi}.
+    D_\mu\psi := \p_\mu\psi + igA_\mu\psi - ig\psi A_\mu = \p_\mu + ig\comm{A_\mu}{\psi}.
 \end{equation}
 From this result we can guess that the covariant derivative's expression is different for different representations, since the rule transformation of the fields change for each of them. Moreover, in we are in the adjoint representation, quantities that were numbers in the fundamental one may not be numbers any more, for example now the combination $\psi(i\sl{F} - m)\psi$ is a matrix. Therefore, when writing the Lagrangian we need to consider its trace, which is invariant under transformations in the adjoint representation. 
 
-\section{Gauge sector}
-The weak interaction was first studied in the Twenties and Thirties by looking at the inverse $\beta$ decay $\b{\nu} + p \to n + e^+$. The main thing is that is does not preserve parity, contrary to what happens for the electro-magnetic interaction. Moreover, fermions can only interact weakly if the have left chirality. As a first guess of a Lagrangian for this kind of interaction, Fermi proposed 
+\section{Gauge sector of the Standard Model}
+The weak interaction was first studied in the Twenties and Thirties by looking at the inverse $\beta$ decay $\b{\nu} + p \to n + e^+$. The main thing is that is does not preserve parity, contrary to what happens for the electro-magnetic interaction. As a first guess of a Lagrangian for this kind of interaction, Fermi proposed 
 \begin{equation}
-    \Lag_{\rem{Fermi}} = \frac{G_F}{\sqrt{2}}\b{\psi}_{(\b{\nu})}\gamma^\mu(1 - \gamma_5)\psi_{(p)}\b{\psi}_{(e^-)}\gamma_\mu(1 - \gamma_5)\psi_{(n)}.
+    \Lag_{\rem{Fermi}} = \frac{G_F}{\sqrt{2}}\b{\psi}_{(\b{\nu})}\gamma^\mu(1 - \gamma_5)\psi_{(p)}\b{\psi}_{(e^+)}\gamma_\mu(1 - \gamma_5)\psi_{(n)}.
 \end{equation}
 This describes the weak interaction as a point-like interaction between the four particles in the $\beta$ decay process. Since $[\psi] = \rem{M}^{3/2}$, we find that $[G_F] = \rem{M}^{-2}$, whose value in fact is $G_F \simeq \SI{1.66e-5}{\per\GeV\squared}$. However, the differential cross-section is roughly 
 \begin{equation}
-    d\sigma \simeq \frac{1}{3}|\rsm|^2 \simeq \frac{1}{8}(G_F^2 s^2) \simeq s,
+    d\sigma \simeq \frac{1}{s}|\rsm|^2 \simeq \frac{1}{s}(G_F^2 s^2) \simeq G_F^2s,
 \end{equation}
 which means that is grows with energy, leading to a problematic theory. A possible fix is to introduce a force carrier, like the photon for the electromagnetism, so that the interaction is not point-like any more. We introduce then a vector field $W_\mu$, but, unlike the photon, this has to be massive since the weak interaction is short range. Introducing a mass term implies gauge-invariance breaking, so we have to rely on the BEH mechanism. 
 
-In the Standard Model we have four carriers: $B_\mu$ is associated to the electromagnetic interaction and $W_\mu^1$, $W_\mu^2$, and $W_\mu^3$ are associated with the weak interaction. Therefore, we need a four-dimensional gauge group. A first guess could be $\group{U}{1}^4$, but this would imply that the $W$ bosons would not interact with themselves, which we know it happens from experiments. The next possibility is $\group{U}{1} \times \group{SU}{2}$, where $B_\mu$ is associated to $\group{U}{1}$, while the $W$ bosons are associated to $\group{SU}{2}$. The kinetic term of the gauge sector's Lagrangian is 
+In the Standard Model we have four carriers: $B_\mu$ is associated to the electromagnetic interaction and $W_\mu^1$, $W_\mu^2$, and $W_\mu^3$ are associated with the weak interaction. Therefore, we need a four-dimensional gauge (Lie) group. A first guess could be $\group{U}{1}^4$, but this would imply that the $W$ bosons would not interact with themselves, which we know it happens from experiments. The next possibility is $\group{U}{1} \times \group{SU}{2}$, where $B_\mu$ is associated to $\group{U}{1}$, while the $W$ bosons are associated to $\group{SU}{2}$. The kinetic term of the gauge sector's Lagrangian is 
 \begin{equation}
     \Lag_{\rem{gauge},K} = -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^a W^{a\mu\nu},
 \end{equation}
@@ -428,9 +439,9 @@ where the field strengths are
     B_{\mu\nu} = \p_\mu B_\nu - \p_\nu B_\mu,
 \end{equation}
 \begin{equation}
-    W_{\mu\nu}^a = \p_\mu W_\nu^a - \p_\nu W_\mu^a - g\comm{W_\mu^a}{W_\nu^b} = \p_\mu W_\nu^a - \p_\nu W_\mu^a - g\epsilon^{abc}W_\mu^bW_\nu^c,
+    W_{\mu\nu}^a = \p_\mu W_\nu^a - \p_\nu W_\mu^a + ig\comm{W_\mu^a}{W_\nu^b} = \p_\mu W_\nu^a - \p_\nu W_\mu^a - g\epsilon^{abc}W_\mu^bW_\nu^c,
 \end{equation}
-where from the latter we can see that the $W$ bosons interact with themselves. The electromagnetic interaction however cannot be described directly by the field $B_\mu$ and in fact the $\group{U}{1}$ group that we are considering is not the electromagnetic $\group{U}{1}$ group, since if that was the case it would mean that the $W$ bosons would couple to the electromagnetic field, which is not what we observe. We can now introduce the generators of $\group{SU}{2}$ as 
+where from the latter we can see that the $W$ bosons interact with themselves. The electromagnetic interaction however cannot be described directly by the field $B_\mu$ and in fact the $\group{U}{1}$ group that we are considering is not the electromagnetic $\group{U}{1}$ group, since if that was the case it would mean that the $W$ bosons would couple to the electromagnetic field, which is not what we observe. Instead, we have $\group{U}{1}_Y$ and $\group{SU}{2}_I$, where $Y$ and $I$ are quantum numbers. We can now introduce the generators of $\group{SU}{2}$ as 
 \begin{equation}
     T^3 := \frac{\sigma^3}{2},\quad T^\pm = T^1 \pm iT^2,
 \end{equation}
@@ -442,7 +453,7 @@ This is useful since there is a formula which allows us to compute the electric 
 \begin{equation}
     Q = t^3 + Y,
 \end{equation}
-where $Q$ is the electric charge, $t^3$ is the eigenvalue of the $T^3$ generator, and $Y$ is the \emph{hypercharge}. The gauge field that we need to introduce is must be complex scalar field and transform as a $\group{SU}{2}$ double, namely 
+where $Q$ is the electric charge, $t^3$ is the eigenvalue of the $T^3$ generator on the considered state, which corresponds to the third component of \emph{isospin} $I$, and $Y$ is the \emph{hypercharge} assigned to the field representation. The field that we need to introduce in order to give mass to the $W$ bosons must be a complex scalar field that transforms as a $\group{SU}{2}$ doublet, namely 
 \begin{equation}
     H = 
     \begin{pmatrix}
@@ -452,7 +463,7 @@ where $Q$ is the electric charge, $t^3$ is the eigenvalue of the $T^3$ generator
 \end{equation}
 The covariant derivative of this gauge field is 
 \begin{equation}
-    D_\mu H := (\p_\mu + igW_\mu - ig'YB_\mu)H.
+    D_\mu H := (\p_\mu + igW_\mu + ig'YB_\mu)H.
 \end{equation}
 Thus, we need to add to the gauge Lagrangian the kinetic term for $H$, so up to now the kinetic term is 
 \begin{equation}
@@ -464,7 +475,7 @@ The potential must be invariant under gauge transformations $H \mapsto UH$ and $
 \end{equation}
 which makes the gauge Lagrangian to be 
 \begin{equation}
-    \Lag_{\rem{gauge}} = -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^a W^{a\mu\nu} + (D_\mu H)^\dg(D_\mu H) + \frac{\lambda}{4}(H^\dg H - v^2)^2.
+    \Lag_{\rem{gauge}} = -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^a W^{a\mu\nu} + (D_\mu H)^\dg(D_\mu H) - \frac{\lambda}{4}(H^\dg H - v^2)^2.
 \end{equation}
 Going to the vacuum, the VEV of $H$ is chosen, thanks to the $\group{SU}{2}$ rotational symmetry, to be 
 \begin{equation}
@@ -482,7 +493,7 @@ while for the $H^+$ component $t^3 = 1/2$ and so $Q$ would be different from zer
 \begin{equation}
     \begin{split}
         D_\mu\vmedio{H} &= i(gW_\mu + \frac{g'}{2}B_\mu\IM)\begin{pmatrix} 0 \\ v \end{pmatrix} \\
-        &= \frac{i}{2}\bigg[\frac{1}{2}
+        &= \frac{i}{2}\bigg[\frac{g}{2}
         \begin{pmatrix}
             W_\mu^3 & \sqrt{2}W_\mu^- \\
             \sqrt{2}W_\mu^+ & -W_\mu^3
@@ -500,7 +511,7 @@ while for the $H^+$ component $t^3 = 1/2$ and so $Q$ would be different from zer
         \end{pmatrix},
     \end{split}
 \end{equation}
-where we have defined $W^\pm_\mu = W^1_\mu \pm iW_\mu^2$. Therefore, the $H$ kinetic term is 
+where we have defined $W^\pm_\mu = W^1_\mu \mp iW_\mu^2$. Therefore, the $H$ kinetic term is 
 \begin{equation}
     \begin{split}
         (D_\mu H)^\dg(D_\mu H) &= \frac{v^2}{4}
@@ -524,7 +535,10 @@ together with a mass term for a ``new'' field defined as a combination of $W^3_\
 \end{equation} 
 with whom we have
 \begin{equation}
-    gW_\mu^2 - g'B_\mu = \sqrt{g^2 + (g')^2}[\cos{(\theta_W)}W^3_\mu - \sin{(\theta_W)}B_\mu] \equiv \sqrt{g^2 + (g')^2}Z_\mu,
+    \begin{split}
+        gW_\mu^2 - g'B_\mu &= \sqrt{g^2 + (g')^2}[\cos{(\theta_W)}W^3_\mu - \sin{(\theta_W)}B_\mu] \\
+        &\equiv \sqrt{g^2 + (g')^2}Z_\mu,
+    \end{split}
 \end{equation}
 where we have defined the $Z$ boson as the combination
 \begin{equation}
@@ -536,31 +550,35 @@ whose mass is
 \end{equation}
 Of course, there is also the orthogonal combination, defined as 
 \begin{equation}
-    A_\mu := \sin{(\theta_W)}W^3_\mu - \cos{(\theta_W)}B_\mu,
+    A_\mu := \sin{(\theta_W)}W^3_\mu + \cos{(\theta_W)}B_\mu,
 \end{equation}
-which is exactly the gauge field that describes the photon, whose mass is, as it should, $m_A^2 = 0$. 
-
-\section{Leptonic sector}
-Since $t^3$ for the neutrino $\nu$ is equal to $t^3_\nu = 1/2$, then imposing that $Q_\nu = 0$, we find that its hypercharge is $Y_\nu = -1/2$. Since $Y$ is the quantic number associated to $\group{U}{1}$ and that the couple particle-neutrino must transform in the same way under such group, we must have $Y_{\ell_L} = -1/2$,which confirms that 
+which is exactly the gauge field that describes the photon, whose mass is, as it should, $m_A^2 = 0$. Another important consequence is that
 \begin{equation}
-    Q_{\ell_L} = -\frac{1}{2} - \frac{1}{2} = -1.
+    e = g\sin{\theta_W} = g'\cos{\theta_W}.
+\end{equation}
+To summarize, the Higgs vacuum is not invariant under the initial group $\group{U}{1}_Y \times \group{SU}{2}_I$, but it is invariant under the combination of generators $Q = T^3 + Y$ since $Q\vmedio{H} = 0$, where $Q$ is the electric charge. Therefore, the remaining symmetry is $\group{U}{1}_Y \times \group{SU}{2}_I \rightsquigarrow \group{U}{1}_{\rem{em}}$, and the generator $Q$ is not broken, unlike the other three. Consequently, the three gauge bosons $W^\pm$ and $Z$ acquire mass, while the gauge boson $A_\mu$ remains massless. Three degrees of freedom are absorbed by the three massive gauge bosons, thus it remains one physical degree of freedom which corresponds to the Higgs boson.
+
+\section{Leptonic sector of the Standard Model}
+Since $t^3$ for the neutrino $\nu$ is equal to $t^3_\nu = 1/2$, then imposing that $Q_\nu = 0$, we find that its hypercharge is $Y_\nu = -1/2$. Since $Y$ is the quantic number associated to $\group{U}{1}$ and that the couple particle-neutrino must transform in the same way under such group, we must have $Y_L = -1/2$,which confirms that 
+\begin{equation}
+    Q_L = -\frac{1}{2} - \frac{1}{2} = -1.
 \end{equation}
 At the same time, looking at the right-handed part of the leptons, we can see that $t^3_{\ell_R} = 0$ since they do not transform under $\group{SU}{2}$, even though their charge is always $Q_{\ell_R} = -1$, therefore $Y_{\ell_R} = -1$. Having determined the particles' charges, we can write the covariant derivatives for the left-handed and right-handed parts of the leptons, these are 
 \begin{equation}
-    D_\mu L = (\p_\mu + igW_\mu + ig'Y_{\ell_L}B_\mu)L = \bigg(\p_\mu + igW_\mu - \frac{ig'}{2}B_\mu\bigg)L,
+    D_\mu L = (\p_\mu + igW_\mu + ig'Y_LB_\mu)L = \bigg(\p_\mu + igW_\mu - \frac{ig'}{2}B_\mu\bigg)L,
 \end{equation}
 \begin{equation}
-    D_\mu\ell_R = (\p_\mu - ig'B_\mu)\ell_R.
+    D_\mu\ell_R = (\p_\mu + ig'Y_{\ell_R}B_\mu)\ell_R = (\p_\mu - ig'B_\mu)\ell_R.
 \end{equation}
 Also, recall the transformations of the fields under the respective groups
 \begin{equation}
     \begin{cases}
         L \xmapsto{\group{SU}{2}} UL \\
-        L \xmapsto{\group{U}{1}} e^{iY\alpha/2}L
+        L \xmapsto{\group{U}{1}} e^{ig'Y_L\alpha(x)}L
     \end{cases},\quad 
     \begin{cases}
         \ell_R \xmapsto{\group{SU}{2}} \ell_R \\
-        \ell_R \xmapsto{\group{SU}{2}} e^{iY\alpha/2}\ell_R
+        \ell_R \xmapsto{\group{U}{1}} e^{ig'Y_{\ell_R}\alpha(x)}\ell_R
     \end{cases}.
 \end{equation}
 Thus, the first part of leptonic sector of the Lagrangian must be 
@@ -581,7 +599,7 @@ To understand how to they couple with gauge bosons, we consider the non-kinetic 
         \end{pmatrix} \\
         &= \frac{i}{2}
         \begin{pmatrix}
-            (gW_\mu^2 - g'B_\mu)\nu_e + \sqrt{2}gW_\mu^+\ell_L \\
+            (gW_\mu^3 - g'B_\mu)\nu_e + \sqrt{2}gW_\mu^+\ell_L \\
             \sqrt{2}gW_\mu^-\nu_e - (gW_\mu^3 + g'B_\mu)\ell_L
         \end{pmatrix},
     \end{split}
@@ -589,48 +607,50 @@ To understand how to they couple with gauge bosons, we consider the non-kinetic 
 which substituted in the Lagrangian gives us 
 \begin{equation}
     \begin{split}
-        L^\dg\b{\sigma}^\mu\bigg(igW_\mu - \frac{ig'}{2}B_\mu\bigg)L &= 
+        L^\dg\b{\sigma}^\mu D_\mu L &= -\frac{1}{2}
         \begin{pmatrix}
-            \nu^\dg\b{\sigma}^\mu & e^\dg\b{\sigma}^\mu    
+            \nu^\dg\b{\sigma}^\mu & \ell_L^\dg\b{\sigma}^\mu    
         \end{pmatrix}
         \begin{pmatrix}
-            (gW_\mu^2 - g'B_\mu)\nu_e + \sqrt{2}gW_\mu^+\ell_L \\
+            (gW_\mu^3 - g'B_\mu)\nu_e + \sqrt{2}gW_\mu^+\ell_L \\
             \sqrt{2}gW_\mu^-\nu_e - (gW_\mu^3 + g'B_\mu)\ell_L
         \end{pmatrix} \\
-        &= \nu^\dg\b{\sigma}^\mu\nu(gW_\mu^3 - g'B_\mu) + \sqrt{2}W_\mu^+\nu^\dg\b{\sigma}^\mu \ell_L \\
-        &+ \sqrt{2}W_\mu^-e^\dg_L\b{\sigma}^\mu\nu - (gW_\mu^3 + g'B_\mu)e^\dg_L\b{\sigma}^\mu \ell_L.
+        &= -\frac{1}{2}\nu^\dg\b{\sigma}^\mu\nu(gW_\mu^3 - g'B_\mu) - \frac{g}{\sqrt{2}}W_\mu^+\nu^\dg\b{\sigma}^\mu \ell_L \\
+        &- \frac{g}{\sqrt{2}}W_\mu^-\ell^\dg_L\b{\sigma}^\mu\nu + \frac{1}{2}(gW_\mu^3 + g'B_\mu)\ell^\dg_L\b{\sigma}^\mu \ell_L.
     \end{split}
 \end{equation}
 Thus, the leptonic contribution is the negative-charged current
 \begin{equation}
-    J_\mu^- \propto \nu^\dg\b{\sigma}^\mu \ell_L.
+    J_{L,\mu}^- = \nu_L^\dg\b{\sigma}^\mu \ell_L.
 \end{equation}
 Clearly, the positive-charged current is the hermitian conjugate of the latter. Thus, the Lagrangian contains 
 \begin{equation}
     \begin{split}
-        \Lag &\supset iL^\dg\b{\sigma}^\mu \p_\mu L + \frac{ig}{\sqrt{2}}W_\mu^+J_{L,\mu}^- + h.c + \frac{i\sqrt{g^2 + (g')^2}}{2}\nu_L^\dg\b{\sigma}^\mu\nu_L Z_\mu \\
-        &- ie \ell_L^\dg\b{\sigma}^\mu \ell_L A_\mu - \frac{i}{2}\ell_L^\dg\b{\sigma}^\mu \ell_L Z_\mu(g\cos{(\theta_W)} - g'\sin{(\theta_W)}),
+        \Lag_L &= iL^\dg\b{\sigma}^\mu \p_\mu L - \frac{g}{\sqrt{2}}W_\mu^+J_L^{\mu-} + h.c - \frac{\sqrt{g^2 + (g')^2}}{2}\nu_L^\dg\b{\sigma}^\mu\nu_L Z_\mu \\
+        &+ e \ell_L^\dg\b{\sigma}^\mu \ell_L A_\mu + \frac{1}{2}[g\cos{(\theta_W)} - g'\sin{(\theta_W)}]\ell_L^\dg\b{\sigma}^\mu \ell_L Z_\mu,
     \end{split}
 \end{equation}
-where we have set $g\sin{\theta_W} = e$, and we can see that $Z_\mu$ is the field associated to neutral processes. Considering the right-handed leptons, we have 
+where we have set $e = g\sin{\theta_W} = g'\cos{\theta_W}$, and we can see that $Z_\mu$ is the field associated to neutral processes. Considering the right-handed leptons, we have 
 \begin{equation}
     \begin{split}
-        i\ell_R^\dg \sigma^\mu D_\mu\ell_R &= i\ell_R^\dg\sigma^\mu\p_\mu\ell_R - ig'\ell_R^\dg\sigma^\mu\ell_R[\cos{(\theta_W)}A_\mu - \sin{(\theta_W)}Z_\mu] \\
-        &= i\ell_R^\dg\sigma^\mu\p_\mu\ell_R -ie\ell_R^\dg\sigma^\mu\ell_R A_\mu + ig'\sin{(\theta_W)}\ell_R^\dg\sigma^\mu\ell_RZ_\mu.
+        \Lag_R &= i\ell_R^\dg \sigma^\mu D_\mu\ell_R \\
+        &= i\ell_R^\dg\sigma^\mu\p_\mu\ell_R + g'\ell_R^\dg\sigma^\mu\ell_R[\cos{(\theta_W)}A_\mu - \sin{(\theta_W)}Z_\mu] \\
+        &= i\ell_R^\dg\sigma^\mu\p_\mu\ell_R + e\ell_R^\dg\sigma^\mu\ell_R A_\mu - g'\sin{(\theta_W)}\ell_R^\dg\sigma^\mu\ell_RZ_\mu.
     \end{split}
 \end{equation}
 Putting the left-handed side together with the right-handed one, yields to 
 \begin{equation}
     \begin{split}
-        \Lag &= iL^\dg\b{\sigma}^\mu D_\mu L + i\ell_R^\dg\sigma^\mu D_\mu\ell_R \\
-        &= L^\dg\b{\sigma}^\mu \p_\mu L + \frac{ig}{\sqrt{2}}W_\mu^+J_{L,\mu}^- + h.c + \frac{i\sqrt{g^2 + (g')^2}}{2}\nu_L^\dg\b{\sigma}^\mu\nu_L Z_\mu \\
-        &- ie \ell_L^\dg\b{\sigma}^\mu \ell_L A_\mu - \frac{i}{2}\ell_L^\dg\b{\sigma}^\mu \ell_L Z_\mu(g\cos{(\theta_W)} - g'\sin{(\theta_W)}) \\
-        &+ i\ell_R^\dg\sigma^\mu\p_\mu\ell_R -ie\ell_R^\dg\sigma^\mu\ell_R A_\mu + ig'\sin{(\theta_W)}\ell_R^\dg\sigma^\mu\ell_RZ_\mu.
+        \Lag_{\rem{leptons}} &= \Lag_L + \Lag_R \\
+        &= iL^\dg\b{\sigma}^\mu D_\mu L + i\ell_R^\dg\sigma^\mu D_\mu\ell_R \\
+        &= iL^\dg\b{\sigma}^\mu \p_\mu L - \frac{g}{\sqrt{2}}W_\mu^+J_L^{\mu-} + h.c - \frac{\sqrt{g^2 + (g')^2}}{2}\nu_L^\dg\b{\sigma}^\mu\nu_L Z_\mu \\
+        &+ e \ell_L^\dg\b{\sigma}^\mu \ell_L A_\mu + \frac{1}{2}[g\cos{(\theta_W)} - g'\sin{(\theta_W)}]\ell_L^\dg\b{\sigma}^\mu \ell_L Z_\mu \\
+        &+ i\ell_R^\dg\sigma^\mu\p_\mu\ell_R + e\ell_R^\dg\sigma^\mu\ell_R A_\mu - g'\sin{(\theta_W)}\ell_R^\dg\sigma^\mu\ell_RZ_\mu
     \end{split}
 \end{equation}
 Looking at the coupling with the electromagnetic field, we have 
 \begin{equation}
-    -ie(\ell_L^\dg\b{\sigma}^\mu \ell_L + \ell_R^\dg\b{\sigma}^\mu \ell_R)A_\mu \equiv -ie\b{\psi}_\ell\gamma^\mu \psi_e A_\mu,\quad \psi_\ell \equiv 
+    e(\ell_L^\dg\b{\sigma}^\mu \ell_L + \ell_R^\dg\b{\sigma}^\mu \ell_R)A_\mu \equiv e\b{\psi}_\ell\gamma^\mu \psi_\ell A_\mu,\quad \psi_\ell \equiv 
     \begin{pmatrix}
         \ell_L \\
         \ell_R
@@ -638,27 +658,29 @@ Looking at the coupling with the electromagnetic field, we have
 \end{equation}
 where we see that the coupling for $\ell_L$ and $\ell_R$ is the same, according to the fact that the electromagnetic interaction conserves parity, unlike the weak interaction. We now need to give mass to leptons.
 \begin{obs}
-    In the Standard Model, neutrinos are considered massless; however, experiments observed the \emph{neutrino oscillations}, which consists in processes where the flavour of the neutrino changes, which implies that neutrinos have a mass, even though it is very small.
+    In the Standard Model, neutrinos are considered massless; however, experiments observed the \emph{neutrino oscillations}, which consists in processes where the flavour of the neutrino changes. This implies that neutrinos have a mass, even though it is very small.
 \end{obs}
-To do this, we need to find a term which is Poincaré-invariant and that is conserves the $\group{U}{1}_Y$ symmetry. The invariant desired is $L^\dg H \ell_R$, together with its complex conjugate. In the vacuum, we have 
+In order to give mass to the charged leptons, we need to find a term which is Poincaré-invariant and that it conserves the $\group{U}{1}_Y$ symmetry. The invariant desired is $L^\dg \vmedio{H} \ell_R$, together with its complex conjugate. In the vacuum, we have 
 \begin{equation}
-    GL^\dg\vmedio{H}\ell_R = g\begin{pmatrix}
-        \nu_L^\dg & \ell_R^\dg
+    GL^\dg\vmedio{H}\ell_R = G\begin{pmatrix}
+        \nu_L^\dg & \ell_L^\dg
     \end{pmatrix}
     \begin{pmatrix}
         0 \\
         v
-    \end{pmatrix} = Gv\ell_L^\dg\ell_R,
+    \end{pmatrix}\ell_R = Gv\ell_L^\dg\ell_R,
 \end{equation}
 where $G$ is the Yukawa's dimensionless coupling constant, plus excitations. In the Lagrangian, we then insert 
 \begin{equation}
-    GL^\dg H \ell_R + G\ell_R^\dg H L.
+    - GL^\dg H \ell_R - G^*\ell_R^\dg H^\dg L.
 \end{equation}
 The Lagrangian that we have obtained for now is 
-\begin{equation}
-    \Lag = -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^aW^{a\mu\nu} + \nsum_a(iL_a^\dg \b{\sigma}^\mu D_\mu L_a + i\ell_{R,a}\sigma^\mu D_\mu \ell_{R,a}),
-\end{equation}
-where the index $a = \{e,\mu,\tau\}$ in the leptonic term labels the corresponding leptonic family. In the Sixties and the Seventies it was understood that hadrons, like the proton and the neutron, were not elementary particles, instead they were made from smaller constituents called \emph{quarks}. Initially, there were two quarks: the \emph{up quark} $u$ and the \emph{down quark} $d$, which are organized in a left-handed doublet 
+\begin{multline}
+    \Lag = -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^aW^{a\mu\nu} + {} \\
+    + \nsum_a(iL_a^\dg \b{\sigma}^\mu D_\mu L_a + i\ell_{R,a}^\dg\sigma^\mu D_\mu \ell_{R,a}) - {} \\ 
+    - \nsum_a(G_a L_a^\dg H\ell_{R,a} + G_a^*\ell_{R,a}^\dg H^\dg L_a),
+\end{multline}
+where the index $a = \{1,2,3\} \equiv \{e,\mu,\tau\}$ in the leptonic term labels the corresponding leptonic family. In the Sixties and the Seventies it was understood that hadrons, like the proton and the neutron, were not elementary particles, instead they were made from smaller constituents called \emph{quarks}. Initially, there were two quarks: the \emph{up quark} $u$ and the \emph{down quark} $d$, which are organized in a left-handed $\group{SU}{2}$ doublet 
 \begin{equation}
     Q_L := 
     \begin{pmatrix}
@@ -666,7 +688,7 @@ where the index $a = \{e,\mu,\tau\}$ in the leptonic term labels the correspondi
         d
     \end{pmatrix}_L,
 \end{equation}
-together with the associated right-handed singlet, since quarks are fermions. Since they make up hadrons, their charge must be fractional, in fact 
+together with the associated right-handed singlets. Since they make up hadrons, their charge must be fractional, in fact 
 \begin{equation}
     Q_u = \frac{2}{3},\quad Q_d = -\frac{1}{3},
 \end{equation}
@@ -684,7 +706,7 @@ We can now write the covariant derivatives
 \begin{equation}
     D_\mu d_R = \bigg(\p_\mu - \frac{i}{3}g'B_\mu\bigg)d_R.
 \end{equation}
-As one can imagine, there are not only up and down quarks, but there are three quark families, in perfect symmetry to the three leptonic families. They are 
+As one can imagine, there are not only up and down quarks, but there are three quark families, in analogy with the three leptonic families. They are 
 \begin{equation}
     \begin{pmatrix}
         u \\
@@ -703,13 +725,14 @@ together with the right-handed singlets. The Lagrangian can now be updated with 
 \begin{equation}
     \begin{split}
         \Lag &= -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^aW^{a\mu\nu} + \nsum_a(iL_a^\dg \b{\sigma}^\mu D_\mu L_a + i\ell_{R,a}^\dg\sigma^\mu D_\mu \ell_{R,a}) \\
+        &- \nsum_a(G_a L_a^\dg H\ell_{R,a} + G_a^*\ell_{R,a}^\dg H^\dg L_a) \\
         &+ \nsum_a(iQ_{L,a}^\dg \b{\sigma}^\mu D_\mu Q_{L,a} + iu_{R,a}^\dg\sigma^\mu D_\mu u_{R,a} + id_{R,a}^\dg\sigma^\mu D_\mu d_{R,a}).
     \end{split}
 \end{equation}
 As we did for leptons, we can find the quark current from 
 \begin{equation}
     \begin{split}
-        \nsum_a iQ_{L,a}^\dg\b{\sigma}^\mu D_\mu Q_{L,a} &= \nsum_a i \begin{pmatrix} u_L^\dg & d_L^\dg \end{pmatrix} \b{\sigma}^\mu \bigg(-\frac{ig}{2}\bigg)
+        \nsum_a iQ_{L,a}^\dg\b{\sigma}^\mu D_\mu Q_{L,a} &= \nsum_a \begin{pmatrix} u_L^\dg & d_L^\dg \end{pmatrix}_a \b{\sigma}^\mu \bigg(-\frac{g}{2}\bigg)
         \begin{pmatrix}
             0 & \sqrt{2}W_\mu^+ \\
             0 & 0
@@ -719,49 +742,83 @@ As we did for leptons, we can find the quark current from
             d_L
         \end{pmatrix}_a
         \\
-        &= \frac{g}{\sqrt{2}}\nsum_a u_{L,a}^\dg \b{\sigma}^\mu d_{L,a} W_\mu^+,
+        &= -\frac{g}{\sqrt{2}}\nsum_a u_{L,a}^\dg \b{\sigma}^\mu d_{L,a} W_\mu^+,
     \end{split} 
 \end{equation}
-therefore 
+where we only considered the term proportional to $W_\mu^+$, therefore the negative charged current is 
 \begin{equation}
-    J_{\mu,a} = \frac{g}{\sqrt{2}}u_{L,a}^\dg \b{\sigma}^\mu d_{L,a}.
+    J_{a}^{\mu-} = u_{L,a}^\dg \b{\sigma}^\mu d_{L,a}.
 \end{equation}
-Of course, the positive current $J_{\mu,a}^+$ is obtained considering the hermitian conjugate of the negative current. We can also see how the quarks couple with the neutral currents. To do this, we compute 
-\begin{multline}
-        -i\begin{pmatrix} u_L^\dg\b{\sigma}^\mu & d_L^\dg\b{\sigma}^\mu \end{pmatrix}
-        \begin{pmatrix}
-            \dfrac{g}{2}W_\mu^3 + \dfrac{g'}{6}B_\mu & 0 \\
-            0 & -\dfrac{g}{2}W_\mu^3 + \dfrac{g'}{6}B_\mu
-        \end{pmatrix}
-        \begin{pmatrix}
-            u \\
-            d
-        \end{pmatrix}_L = \\
-        = -\begin{pmatrix} u_L^\dg\b{\sigma}^\mu & d_L^\dg\b{\sigma}^\mu \end{pmatrix}
-        \begin{pmatrix}
-            \bigg[\dfrac{g}{2}W_\mu^3 + \dfrac{g'}{6}B_\mu\bigg]u_L \\
-            \bigg[-\dfrac{g}{2}W_\mu^3 + \dfrac{g'}{6}B_\mu\bigg]d_L
-        \end{pmatrix} = \\
-        = -\bigg[\bigg(\frac{g}{2}W_\mu^3 + \frac{g'}{6}B_\mu\bigg)u_L^\dg\b{\sigma}^\mu u_L + \bigg(-\frac{g}{2}W_\mu^3 + \frac{g'}{6}B_\mu\bigg)d_L^\dg \b{\sigma}^\mu d_L\bigg],
-\end{multline}
+Of course, the positive current $J_{a}^{\mu+}$ is obtained considering the hermitian conjugate of the negative current. We can also see how the quarks couple with the neutral currents. To do this, we compute 
+\begin{equation}
+    \begin{split}
+            \Lag_{0,L} &= -\begin{pmatrix} u_L^\dg\b{\sigma}^\mu & d_L^\dg\b{\sigma}^\mu \end{pmatrix}
+            \begin{pmatrix}
+                \dfrac{g}{2}W_\mu^3 + \dfrac{g'}{6}B_\mu & 0 \\
+                0 & -\dfrac{g}{2}W_\mu^3 + \dfrac{g'}{6}B_\mu
+            \end{pmatrix}
+            \begin{pmatrix}
+                u \\
+                d
+            \end{pmatrix}_L \\
+            &= -\begin{pmatrix} u_L^\dg\b{\sigma}^\mu & d_L^\dg\b{\sigma}^\mu \end{pmatrix}
+            \begin{pmatrix}
+                \bigg[\dfrac{g}{2}W_\mu^3 + \dfrac{g'}{6}B_\mu\bigg]u_L \\
+                \bigg[-\dfrac{g}{2}W_\mu^3 + \dfrac{g'}{6}B_\mu\bigg]d_L
+            \end{pmatrix} \\
+            &= -\bigg[\bigg(\frac{g}{2}W_\mu^3 + \frac{g'}{6}B_\mu\bigg)u_L^\dg\b{\sigma}^\mu u_L + \bigg(-\frac{g}{2}W_\mu^3 + \frac{g'}{6}B_\mu\bigg)d_L^\dg \b{\sigma}^\mu d_L\bigg],
+    \end{split}
+\end{equation}
 from where we can extract the electromagnetic coupling term 
-\begin{multline}
-    -A_\mu\bigg[\bigg(\frac{g}{2}\sin{\theta_W} + \frac{g'}{6}\cos{\theta_W}\bigg)u_L^\dg\b{\sigma}^\mu u_L + \\ 
-    + \bigg(-\frac{g}{2}\sin{\theta_W} + \frac{g'}{6}\cos{\theta_W}\bigg)d_L^\dg \b{\sigma}^\mu d_L\bigg] = \\
-    = -A_\mu\bigg(\frac{2}{3}eu_L^\dg\b{\sigma}^\mu u_L - \frac{1}{3}ed_L^\dg \b{\sigma}^\mu d_L\bigg).
-\end{multline}
-Thus, the neutral leptonic current is 
 \begin{equation}
-    J_0^\mu = K_1u_L^\dg\b{\sigma}^\mu u_L + K_2d_L^\dg\b{\sigma}d_L,
+    \begin{split}
+        \Lag_{\rem{em},L} &= -A_\mu\bigg[\bigg(\frac{g}{2}\sin{\theta_W} + \frac{g'}{6}\cos{\theta_W}\bigg)u_L^\dg\b{\sigma}^\mu u_L \\ 
+        &+ \bigg(-\frac{g}{2}\sin{\theta_W} + \frac{g'}{6}\cos{\theta_W}\bigg)d_L^\dg \b{\sigma}^\mu d_L\bigg] \\
+        &= -eA_\mu\bigg(\frac{2}{3}u_L^\dg\b{\sigma}^\mu u_L - \frac{1}{3}d_L^\dg \b{\sigma}^\mu d_L\bigg).
+    \end{split}
 \end{equation}
-where $K_1$ and $K_2$ are coefficients. The right-handed quarks just to the $\group{U}{1}$ field, therefore they only contribute to the electromagnetic and neutral currents, hence the full neutral current is 
+% Thus, the electromagnetic current of the left-handed quarks is 
+% \begin{equation}
+%     J_{\rem{em}}^\mu = K_1u_L^\dg\b{\sigma}^\mu u_L + K_2d_L^\dg\b{\sigma}^\mu d_L,
+% \end{equation}
+% where $K_1 = 2/3$ and $K_2 = -1/3$. The right-handed quarks just couple to the $\group{U}{1}$ field, therefore they only contribute to the electromagnetic and neutral currents, hence the full neutral current is 
+% \begin{equation}
+%     J_0^\mu = K_1u_L^\dg\b{\sigma}^\mu u_L + K_2d_L^\dg\b{\sigma}d_L + K_3u_R^\dg\sigma^\mu u_R + K_4d_R^\dg\sigma^\mu d_R,
+% \end{equation}
+% where we notice that the coefficients $K_1,K_3$ and $K_2,K_4$ are different since the weak interaction violates parity conservation, instead for the electromagnetic current we would have $K_1 = K_3$ and $K_2 = K_4$ since this interaction preserves parity.
+Thus, the electromagnetic current of the left-handed quarks is
 \begin{equation}
-    J_0^\mu = K_1u_L^\dg\b{\sigma}^\mu u_L + K_2d_L^\dg\b{\sigma}d_L + K_3u_L^\dg\sigma^\mu d_L + K_4d_R^\dg\sigma^\mu d_R,
+    J_{\mathrm{em},L}^\mu =
+    K_1u_L^\dg\b{\sigma}^\mu u_L
+    + K_2d_L^\dg\b{\sigma}^\mu d_L,
 \end{equation}
-where we notice that the coefficients $K_1,K_3$ and $K_2,K_4$ are different since the weak interaction violates parity conservation, instead for the electromagnetic current we would have $K_1 = K_3$ and $K_2 = K_4$ since this interaction preserves parity.
+where $K_1 = 2/3$ and $K_2 = -1/3$. The right-handed quarks also contribute to the electromagnetic current. Therefore, the full electromagnetic current is
+\begin{equation}
+    J_{\mathrm{em}}^\mu =
+    \frac{2}{3}\left(
+    u_L^\dg\b{\sigma}^\mu u_L
+    +u_R^\dg\sigma^\mu u_R
+    \right)
+    -\frac{1}{3}\left(
+    d_L^\dg\b{\sigma}^\mu d_L
+    +d_R^\dg\sigma^\mu d_R
+    \right).
+\end{equation}
+We can also identify the neutral weak current associated with the $Z$ boson. In this case, the left-handed and right-handed quarks have different couplings, since the weak interaction violates parity conservation. Using the electroweak mixing relations, we obtain
+\begin{equation}
+    \begin{split}
+    J_Z^\mu &=
+    -Z_\mu\left(\frac{g}{2}\cos\theta_W-\frac{g'}{6}\sin\theta_W\right)
+    u_L^\dg\b{\sigma}^\mu u_L\\
+    &- \left(\frac{g}{2}\cos\theta_W+\frac{g'}{6}\sin\theta_W\right)
+    d_L^\dg\b{\sigma}^\mu d_L\\
+    &- \frac{2}{3}g'\sin\theta_W\,u_R^\dg\sigma^\mu u_R + \frac{1}{3}g'\sin\theta_W\,d_R^\dg\sigma^\mu d_R.
+    \end{split}
+\end{equation}
+We notice that the couplings of left-handed and right-handed quarks to the $Z$ boson are different, reflecting the parity-violating nature of the weak interaction. On the other hand, the electromagnetic interaction preserves parity, since left-handed and right-handed quarks with the same electric charge couple to the photon with the same strength.
 
 \section{GIM mechanism}
-Like leptons, quarks appear organized in three families, however, unlike leptons, quarks can mix, as it is observed in experiments. In fact, we see that the flavour of leptons is conserved, but for the weak interaction, which involves hadrons, the flavour in general is not conserved. In the Sixties, there were discovered processes that yield to the formation of the strange quark. What was observed was a \emph{strangeness violation}, or more generally a \emph{flavour changing process}. To model this phenomenon and include the strange quark, initially was proposed to write 
+Like leptons, quarks appear organized in three families. However, unlike the electromagnetic and strong interactions, weak charged-current interactions can change quark flavour. In particular, experiments have observed processes in which strangeness is not conserved, indicating the existence of flavour-changing weak interactions. In the Sixties, there were discovered processes that yield to the formation of the strange quark. What was observed was a \emph{strangeness violation}, or more generally a \emph{flavour changing process}. To model this phenomenon and include the strange quark, initially was proposed to write 
 \begin{equation}
     \begin{pmatrix}
         u \\
@@ -772,7 +829,7 @@ Like leptons, quarks appear organized in three families, however, unlike leptons
         d_L\cos{\theta_\rem{C}} + s_L\sin{\theta_\rem{C}}
     \end{pmatrix},
 \end{equation}
-where $\theta_\rem{C}$ is the \emph{Cabibbo's angle}. In this way, the charged current turns out to be  
+where $\theta_\rem{C}$ is \emph{Cabibbo's angle}. In this way, the charged current turns out to be  
 \begin{equation}
     J_\mu^+ = u^\dg_L\b{\sigma}^\mu d_L\cos{\theta_\rem{C}} + u^\dg_L\b{\sigma}^\mu s_L\sin{\theta_\rem{C}}.
 \end{equation}
@@ -781,7 +838,7 @@ This implies the existence of $W^+$ vertices, while the neutral current, which a
     J_0^\mu \supset d_L^\dg\b{\sigma}^\mu d_L\cos^2{\theta_\rem{c}} + s_L^\dg\b{\sigma}^\mu s_L\sin^2{\theta_\rem{c}} + {} \\
     + \sin{\theta_\rem{C}}\cos{\theta_\rem{c}}(d_L^\dg\b{\sigma}^\mu s_L + s_L^\dg\b{\sigma}^\mu d_L),
 \end{multline}
-which implies the existence of $Z$ vertices. However, experimentally is observed that processes with $\Delta Q = 0$ and $\Delta s = 2$ are heavily suppressed and cannot be justified by the initial guess of Cabibbo. 
+which implies the existence of $Z$ vertices. However, experimentally is observed that processes with $\Delta Q = 0$ and $\Delta S = 2$ are heavily suppressed and cannot be justified by the initial guess of Cabibbo. 
 
 In the Seventies, the Glashow-Iliopoulos-Maiani (GIM) mechanism was proposed. For this method to work, the existence of a fourth quark was required, which should have formed the doublet 
 \begin{equation}
@@ -795,9 +852,9 @@ Introducing this doublet in the neutral processes, we have
     J_0^\mu \supset d_L^\dg\b{\sigma}^\mu d_L\cos^2{\theta_\rem{c}} + s_L^\dg\b{\sigma}^\mu s_L\sin^2{\theta_\rem{c}} + {} \\
     + \sin{\theta_\rem{C}}\cos{\theta_\rem{c}}(d_L^\dg\b{\sigma}^\mu s_L + s_L^\dg\b{\sigma}^\mu d_L) + {} \\
     + d_L^\dg\b{\sigma}^\mu d_L\sin^2{\theta_{\rem{C}}} + s_L^\dg\b{\sigma}^\mu s_L\cos^2{\theta_{\rem{C}}} - {} \\
-    - \sin{\theta_\rem{C}}\cos{\theta_\rem{c}}(d_L^\dg\b{\sigma}^\mu s_L + s_L^\dg\b{\sigma}^\mu d_L), 
+    - \sin{\theta_\rem{C}}\cos{\theta_\rem{c}}(d_L^\dg\b{\sigma}^\mu s_L + s_L^\dg\b{\sigma}^\mu d_L).
 \end{multline}
-where we can clearly see that the terms that mix the flavour cancels out, implying that in neutral processes there is no flavour changing. 
+The flavour-changing terms cancel exactly, so that the neutral current remains flavour-diagonal. This is the GIM mechanism. The introduction of the charm quark therefore suppresses flavour-changing neutral currents at tree level.
 
 However, things are more complicated than this, since after a while other two quarks were discovered. Thus, we can generalize the quarks with 
 \begin{equation}
@@ -807,17 +864,17 @@ However, things are more complicated than this, since after a while other two qu
         d_{L,i}
     \end{pmatrix},\quad u_{R,i},\, d_{R,i},
 \end{equation}
-so with three families, since $i = \{1,2,3\}$, that do not represent physical quarks but, as the GIM mechanism says, linear combination of them. In fact, the doublets of $\group{SU}{2}$ written using Cabibbo's angle implies that the two components are not mass eigenstates, since their high components are identified, but the down component mix different quarks. For this reason, we can say that the mass term is not diagonal. In order to give mass to both up and down quarks we need to define a $\group{SU}{2}$ doublet where the components are exchanged, that is
+so that, for three families, $i = \{1,2,3\}$, the fields \(Q_{L,i}\) are defined in the weak interaction basis and do not generally coincide with the mass eigenstates. As we have seen in the GIM mechanism, the upper components can be identified with the up-type quarks, whereas the lower components are linear combinations of down-type quarks. In fact, the doublets of $\group{SU}{2}$ written using Cabibbo's angle implies that the two components are not mass eigenstates, since their upper components are identified, but the down component mix different quarks. Consequently, the quark mass matrices are not diagonal in the weak interaction basis. In order to give mass to both up and down quarks we need to define a $\group{SU}{2}$ doublet where the components are exchanged, that is
 \begin{equation}
     \t{H} := i\sigma_2 H^*,
 \end{equation}
 which transforms exactly as $H$. The mass term for the quarks can be then written as 
 \begin{equation}
-    \Lag_{quark\,mass} = \sum_{a,b=1}^3G_{ab}^{(up)} Q_{L,a}^\dg Hd_{R,b} + h.c. + G_{ab}^{(down)}Q_{L,a}^\dg \t{H} u_{R,b} + h.c.,
+    \Lag_{quark\,mass} = \sum_{a,b=1}^3G_{ab}^{(down)} Q_{L,a}^\dg Hd_{R,b} + h.c. + G_{ab}^{(up)}Q_{L,a}^\dg \t{H} u_{R,b} + h.c.,
 \end{equation}
 which in the vacuum yields to 
 \begin{equation}
-    \frac{v}{\sqrt{2}}(d^\dg_{L,a}G^{(down)}d_{R,b} + u_{L,a}^\dg G_{ab}^{(up)}u_{R,b} + h.c.),
+    \Lag_{quark\,mass} = -\frac{v}{\sqrt{2}}\sum_{a,b=1}^3(d^\dg_{L,a}G_{ab}^{(down)}d_{R,b} + u_{L,a}^\dg G_{ab}^{(up)}u_{R,b} + h.c.),
 \end{equation}
 but the matrices $G_{ab}$ are not diagonal. Thus, the next step is to diagonalize the mass term. Recalling the fact that a generic complex matrix $G$ can be diagonalized with real and positive eigenvalues through a bi-unitary transformation, we write 
 \begin{equation}
@@ -837,15 +894,15 @@ so that we also obtain the transformations
         \t{d}_{L,a} = D_{L,ab}d_{L,b}
     \end{cases}.
 \end{equation}
-The matrices $U_{R,L}$ and $D_{R,L}$ are unitary matrices, while $M^{(up)}$ and $M^{(down)}$ are matrices with real and positive eigenvalues of the physical particles $\t{q}$, which are mass eigenstates, while the original quarks are linear combinations of such states. We can now look at the currents. For the neutral current we have 
+The matrices $U_{R,L}$ and $D_{R,L}$ are unitary matrices, while $M^{(up)}$ and $M^{(down)}$ are diagonal matrices containing the physical quark masses. The fields $\t{q}$ therefore describe the mass eigenstates, whereas the original fields are linear combinations of them. We can now look at the currents. For the neutral current we have 
 \begin{equation}
     \begin{split}
-        Q_{L,a}^\dg\b{\sigma}^\mu D_\mu Q_{L,a} &= \begin{pmatrix}
+        J_{0,L}^\mu = Q_{L,a}^\dg\b{\sigma}^\mu D_\mu Q_{L,a} &= \begin{pmatrix}
             u_i^\dg & d^\dg_i
         \end{pmatrix}_L\b{\sigma}^\mu 
         \begin{pmatrix}
-            \# & 0 \\
-            0 & \#
+            Z_1 & 0 \\
+            0 & Z_2
         \end{pmatrix}
         \begin{pmatrix}
             u_i \\
@@ -856,15 +913,22 @@ The matrices $U_{R,L}$ and $D_{R,L}$ are unitary matrices, while $M^{(up)}$ and 
         &= Z_\mu(\t{u}_{L,a}\b{\sigma}^\mu \t{u}_{L,a} + \t{d}_{L,a}\b{\sigma}^\mu \t{d}_{L,a}),
     \end{split}
 \end{equation}
-where we can see that there is no flavour changing in neutral interactions. On the other hand, for the charged current we have 
+where
+\begin{equation}
+    Z_1 = -\frac{g}{\cos{\theta_W}}\bigg(\frac{1}{2} - \frac{2}{3}\sin^2{\theta_W}\bigg)Z_\mu,
+\end{equation}
+\begin{equation}
+    Z_2 = -\frac{g}{\cos{\theta_W}}\bigg(\frac{1}{2} + \frac{1}{3}\sin^2{\theta_W}\bigg)Z_\mu,
+\end{equation}
+also we can see that there is no flavour changing in neutral interactions. On the other hand, for the positive charged current we have 
 \begin{equation}
     \begin{split}
-        Q_{L,a}^\dg\b{\sigma}^\mu D_\mu Q_{L,a} &= \begin{pmatrix}
+        J_{L}^{\mu +} = Q_{L,a}^\dg\b{\sigma}^\mu D_\mu Q_{L,a} &= \begin{pmatrix}
             u_a^\dg & d_a^\dg
         \end{pmatrix}_L
         \b{\sigma}^\mu  
         \begin{pmatrix}
-            0 & \# \\
+            0 & (g/\sqrt{2})W_\mu^+ \\
             0 & 0
         \end{pmatrix}
         \begin{pmatrix}
@@ -886,20 +950,22 @@ which is a $3 \times 3$ unitary complex matrix. This matrix can be seen as a gen
 \end{equation}
 thus 
 \begin{equation}
-    V_{\rem{CKM}} = R_1\Phi R_2\Phi^*\Phi_3,
+    V_{\rem{CKM}} = R_1\Phi R_2\Phi^*R_3,
 \end{equation}
-where $R_i$ are parametrized by one of the three angles $\theta_i$. If $\delta = 0$m then the CKM matrix would be a real matrix, but if $\delta \neq 0$ then the CKM matrix would be complex, which would imply the violation of the \emph{CP symmetry}. Indeed, experimentally we measure a value for $\delta$ different from zero, and therefore the CKM matrix is complex, and the weak interaction violates the CP symmetry. This means that said matrix transforms as $V_{\rem{CKM}} \mapsto V_{\rem{CKM}}$ resulting in a non-invariant Lagrangian. 
+where $R_i$ are parametrized by one of the three angles $\theta_i$. If $\delta = 0$, then the CKM matrix would be a real matrix, but if $\delta \neq 0$ then the CKM matrix would be complex, which would imply the violation of the \emph{CP symmetry}. Indeed, experimentally we measure a value for $\delta$ different from zero, and therefore the CKM matrix is complex, and the weak interaction violates the CP symmetry. This means that said matrix transforms as $V_{\rem{CKM}} \mapsto V_{\rem{CKM}}^*$ resulting in a non-invariant Lagrangian. 
 \begin{obs}
-    Note that we did not talk in any way about strong interactions. Just as an observation, the strong interaction is the force responsible for the stability of matter since it is the one that holds together the quarks. It is described by the $\group{SU}{3}$ gauge group and the charge is the \emph{colour}, which can assume the states \emph{red} $r$, \emph{green} $g$, and \emph{blue} $b$. The particle that mediates the interaction is called the \emph{gluon}, and it also has a colour charge, as quarks also do. However, colour is not a measurable quantity since every particle ever observed is \emph{colourless}, which means that the colour combination of the single constituents does not give a net colour charge. Moreover, quarks can not be observed as free states because of the phenomenon of \emph{confinement}, which is caused by the fact that the strength of the strong interaction grows with distance. Thus, the gauge group of the Standard Model is $\group{U}{1}_{Y} \times \group{SU}{2}_{I} \times \group{SU}{3}_c$.
+    Note that we have not discussed strong interactions so far. The strong interaction is responsible for confining quarks into hadrons and plays a fundamental role in the stability of atomic nuclei. It is described by the gauge group $\group{SU}{3}_c$, whose associated charge is called colour. Quarks can carry one of three colour charges, conventionally labelled red $r$, green $g$, and blue $b$. The particles mediating the strong interaction are called gluons, which also carry colour charge. However, observable states are colour singlets, meaning that their constituents combine to form an overall colour-neutral state. Consequently, quarks cannot be observed as free particles, a phenomenon known as confinement. This is related to the behaviour of the strong interaction, whose strength increases with distance at large separations. At very short distances, on the other hand, the interaction becomes weaker, a property known as asymptotic freedom. The gauge group of the Standard Model is therefore $\group{U}{1}_{Y} \times \group{SU}{2}_{I} \times \group{SU}{3}_c$.
 \end{obs}
-
-In the end, the Lagrangian of the Standard Model that we are able to write is 
+In the end, the Lagrangian of the Standard Model that we are able to write (neglecting the strong interaction) is 
 \begin{equation}
     \begin{split}
-        \Lag_{SM} &= -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^aW^{a\mu\nu} + \nsum_a(iL_a^\dg \b{\sigma}^\mu D_\mu L_a + i\ell_{R,a}^\dg\sigma^\mu D_\mu \ell_{R,a}) \\
-        &+ \nsum_a(iQ_{L,a}^\dg \b{\sigma}^\mu D_\mu Q_{L,a} + iu_{R,a}^\dg\sigma^\mu D_\mu u_{R,a} + id_{R,a}^\dg\sigma^\mu D_\mu d_{R,a}) \\
-        &+ (D_\mu H)^\dg(D_\mu H) - \frac{\lambda}{4}\bigg(H^\dg H - \frac{v^2}{2}\bigg)^2 \\
-        &+ \sum_{a,b=1}^3 G_{ab}^{(up)} Q_{L,a}^\dg Hd_{R,b} + h.c. + \sum_{a,b=1}^3 G_{ab}^{(down)}Q_{L,a}^\dg \t{H} u_{R,b} + h.c.
+        \Lag_{SM} &= -\frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{4}W_{\mu\nu}^aW^{a\mu\nu} \\
+        &+ \sum_{a=1}^3(iL_a^\dg \b{\sigma}^\mu D_\mu L_a + i\ell_{R,a}^\dg\sigma^\mu D_\mu \ell_{R,a}) \\
+        &+ \sum_{a=1}^3(iQ_{L,a}^\dg \b{\sigma}^\mu D_\mu Q_{L,a} + iu_{R,a}^\dg\sigma^\mu D_\mu u_{R,a} + id_{R,a}^\dg\sigma^\mu D_\mu d_{R,a}) \\
+        &+ (D_\mu H)^\dg(D^\mu H) - \frac{\lambda}{4}\bigg(H^\dg H - \frac{v^2}{2}\bigg)^2 \\
+        &- \sum_{a,b=1}^3 (G_{ab}^{(down)} Q_{L,a}^\dg Hd_{R,b} + G_{ab}^{(up)}Q_{L,a}^\dg \t{H} u_{R,b} + h.c ) \\
+        &- \sum_{a,b=1}^3
+        (G_{ab}^{(\ell)}L_a^\dg H\ell_{R,b} + h.c. ).
     \end{split}
 \end{equation}
 \begin{table}[htbp]
